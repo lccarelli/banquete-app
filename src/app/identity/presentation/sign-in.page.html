@@ -1,0 +1,40 @@
+<ion-content class="ion-padding">
+  <main class="sign-in">
+    <h1>Banquete</h1>
+    <p class="tagline">Tu recetario, compartido</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <ion-input
+        formControlName="identifier"
+        label="Usuario o correo"
+        labelPlacement="floating"
+        fill="outline"
+        autocomplete="username"
+        errorText="Ingresá tu usuario o correo"
+      />
+      <ion-input
+        formControlName="password"
+        type="password"
+        label="Clave"
+        labelPlacement="floating"
+        fill="outline"
+        autocomplete="current-password"
+        errorText="Ingresá tu clave"
+      >
+        <ion-input-password-toggle slot="end" />
+      </ion-input>
+
+      @if (errorMessage(); as message) {
+        <ion-note color="danger" role="alert">{{ message }}</ion-note>
+      }
+
+      <ion-button type="submit" expand="block" [disabled]="submitting()">
+        @if (submitting()) {
+          <ion-spinner name="dots" />
+        } @else {
+          Ingresar
+        }
+      </ion-button>
+    </form>
+  </main>
+</ion-content>

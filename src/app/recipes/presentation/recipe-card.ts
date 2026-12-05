@@ -1,0 +1,44 @@
+import { DatePipe } from '@angular/common';
+import { Component, input, output } from '@angular/core';
+import {
+  IonAvatar,
+  IonButton,
+  IonCard,
+  IonCardContent,
+  IonCardHeader,
+  IonCardSubtitle,
+  IonCardTitle,
+  IonIcon,
+  IonItem,
+  IonLabel,
+} from '@ionic/angular';
+import { addIcons } from 'ionicons';
+import { chatbubbleOutline, heart, heartOutline } from 'ionicons/icons';
+import { Recipe } from '../domain/recipe';
+
+@Component({
+  selector: 'app-recipe-card',
+  imports: [
+    DatePipe,
+    IonCard,
+    IonCardHeader,
+    IonCardTitle,
+    IonCardSubtitle,
+    IonCardContent,
+    IonItem,
+    IonAvatar,
+    IonLabel,
+    IonButton,
+    IonIcon,
+  ],
+  templateUrl: './recipe-card.html',
+  styleUrl: './recipe-card.scss',
+})
+export class RecipeCard {
+  readonly recipe = input.required<Recipe>();
+  readonly likeToggled = output<void>();
+
+  constructor() {
+    addIcons({ heart, heartOutline, chatbubbleOutline });
+  }
+}

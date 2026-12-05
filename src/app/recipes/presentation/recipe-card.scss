@@ -1,0 +1,19 @@
+.cover {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+ion-card-subtitle {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  text-transform: none;
+}
+
+.actions {
+  display: flex;
+  gap: 4px;
+  padding-top: 0;
+}

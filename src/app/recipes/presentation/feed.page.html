@@ -1,0 +1,37 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Recetas</ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-segment [value]="store.order()" (ionChange)="changeOrder($any($event.detail.value))">
+      <ion-segment-button value="newest"><ion-label>Recientes</ion-label></ion-segment-button>
+      <ion-segment-button value="most-liked"><ion-label>Más queridas</ion-label></ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="refresh($event)">
+    <ion-refresher-content />
+  </ion-refresher>
+
+  @for (recipe of store.recipes(); track recipe.id) {
+    <app-recipe-card [recipe]="recipe" (likeToggled)="store.toggleLike(recipe)" />
+  }
+
+  @if (store.isEmpty()) {
+    <p class="empty">Todavía no hay recetas. ¡Publicá la primera!</p>
+  }
+
+  <ion-infinite-scroll [disabled]="!store.hasMore()" (ionInfinite)="loadMore($event)">
+    <ion-infinite-scroll-content />
+  </ion-infinite-scroll>
+
+  <ion-toast
+    [isOpen]="store.errorMessage() !== null"
+    [message]="store.errorMessage()"
+    [duration]="3000"
+    color="danger"
+    (didDismiss)="store.dismissError()"
+  />
+</ion-content>
