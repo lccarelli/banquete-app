@@ -1,0 +1,73 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isSelf(cookId) {
+      return signedIn() && request.auth.uid == cookId;
+    }
+
+    function cookPath(cookId) {
+      return /databases/$(database)/documents/cooks/$(cookId);
+    }
+
+    function usernamePath(username) {
+      return /databases/$(database)/documents/usernames/$(username);
+    }
+
+    function recipePath(recipeId) {
+      return /databases/$(database)/documents/recipes/$(recipeId);
+    }
+
+    function myLikePath(recipeId) {
+      return /databases/$(database)/documents/recipes/$(recipeId)/likes/$(request.auth.uid);
+    }
+
+    function likeCountMovesWithMyLike(recipeId) {
+      let delta = request.resource.data.likeCount - resource.data.likeCount;
+      let likeBefore = exists(myLikePath(recipeId));
+      let likeAfter = existsAfter(myLikePath(recipeId));
+      return (delta == 1 && !likeBefore && likeAfter) || (delta == -1 && likeBefore && !likeAfter);
+    }
+
+    match /cooks/{cookId} {
+      allow read: if signedIn();
+      allow create: if isSelf(cookId)
+        && request.resource.data.keys().hasOnly(['username', 'displayName', 'avatarUrl', 'role'])
+        && request.resource.data.role == 'cook'
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() > 0
+        && request.resource.data.displayName.size() <= 60
+        && getAfter(usernamePath(request.resource.data.username)).data.cookId == cookId;
+    }
+
+    match /usernames/{username} {
+      allow get: if signedIn();
+      allow create: if signedIn()
+        && username.matches('^[a-z0-9_.]{3,30}$')
+        && request.resource.data.keys().hasOnly(['cookId'])
+        && request.resource.data.cookId == request.auth.uid
+        && getAfter(cookPath(request.auth.uid)).data.username == username;
+    }
+
+    match /recipes/{recipeId} {
+      allow read: if signedIn();
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likeCount'])
+        && likeCountMovesWithMyLike(recipeId);
+
+      match /likes/{cookId} {
+        allow get: if isSelf(cookId);
+        allow create: if isSelf(cookId)
+          && request.resource.data.keys().hasOnly(['likedAt'])
+          && request.resource.data.likedAt == request.time
+          && getAfter(recipePath(recipeId)).data.likeCount == get(recipePath(recipeId)).data.likeCount + 1;
+        allow delete: if isSelf(cookId)
+          && getAfter(recipePath(recipeId)).data.likeCount == get(recipePath(recipeId)).data.likeCount - 1;
+      }
+    }
+  }
+}

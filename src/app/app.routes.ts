@@ -1,18 +1,36 @@
 import { Routes } from '@angular/router';
 import { guestGuard } from '@identity/presentation/guest.guard';
 import { sessionGuard } from '@identity/presentation/session.guard';
+import { Tabs } from './shell/tabs';
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: 'recipes' },
   {
     path: 'sign-in',
     canActivate: [guestGuard],
     loadComponent: () => import('@identity/presentation/sign-in.page').then((m) => m.SignInPage),
   },
   {
-    path: 'recipes',
-    canActivate: [sessionGuard],
-    loadChildren: () => import('@recipes/presentation/recipes.routes').then((m) => m.recipesRoutes),
+    path: 'sign-up',
+    canActivate: [guestGuard],
+    loadComponent: () => import('@identity/presentation/sign-up.page').then((m) => m.SignUpPage),
   },
-  { path: '**', redirectTo: 'recipes' },
+  {
+    path: '',
+    component: Tabs,
+    canActivate: [sessionGuard],
+    children: [
+      { path: '', pathMatch: 'full', redirectTo: 'recipes' },
+      {
+        path: 'recipes',
+        loadChildren: () =>
+          import('@recipes/presentation/recipes.routes').then((m) => m.recipesRoutes),
+      },
+      {
+        path: 'account',
+        loadComponent: () =>
+          import('@identity/presentation/account.page').then((m) => m.AccountPage),
+      },
+    ],
+  },
+  { path: '**', redirectTo: '' },
 ];

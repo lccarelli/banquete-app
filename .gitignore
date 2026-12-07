@@ -39,3 +39,7 @@ Thumbs.db
 *.jks
 *.keystore
 key.properties
+
+firebase-debug.log
+firestore-debug.log
+ui-debug.log

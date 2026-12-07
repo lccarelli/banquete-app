@@ -1,16 +1,17 @@
 <ion-content class="ion-padding">
-  <main class="sign-in">
+  <main class="auth">
     <h1>Banquete</h1>
     <p class="tagline">Tu recetario, compartido</p>
 
     <form [formGroup]="form" (ngSubmit)="submit()">
       <ion-input
-        formControlName="identifier"
-        label="Usuario o correo"
+        formControlName="email"
+        type="email"
+        label="Correo"
         labelPlacement="floating"
         fill="outline"
-        autocomplete="username"
-        errorText="Ingresá tu usuario o correo"
+        autocomplete="email"
+        errorText="Ingresá un correo válido"
       />
       <ion-input
         formControlName="password"
@@ -24,17 +25,18 @@
         <ion-input-password-toggle slot="end" />
       </ion-input>
 
-      @if (errorMessage(); as message) {
+      @if (submission.errorMessage(); as message) {
         <ion-note color="danger" role="alert">{{ message }}</ion-note>
       }
 
-      <ion-button type="submit" expand="block" [disabled]="submitting()">
-        @if (submitting()) {
+      <ion-button type="submit" expand="block" [disabled]="submission.submitting()">
+        @if (submission.submitting()) {
           <ion-spinner name="dots" />
         } @else {
           Ingresar
         }
       </ion-button>
+      <ion-button fill="clear" expand="block" routerLink="/sign-up">Crear una cuenta</ion-button>
     </form>
   </main>
 </ion-content>

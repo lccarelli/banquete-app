@@ -1,0 +1,59 @@
+import { initializeApp } from 'firebase-admin/app';
+import { getAuth } from 'firebase-admin/auth';
+import { Timestamp, getFirestore } from 'firebase-admin/firestore';
+
+process.env.FIRESTORE_EMULATOR_HOST ??= 'localhost:8080';
+process.env.FIREBASE_AUTH_EMULATOR_HOST ??= 'localhost:9099';
+
+const TEST_PASSWORD = 'banquete123';
+const COOKS = [
+  { uid: 'cook-laura', email: 'laura@banquete.test', username: 'laura', displayName: 'Laura' },
+  { uid: 'cook-ana', email: 'ana@banquete.test', username: 'ana.cocina', displayName: 'Ana' },
+];
+const DISHES = [
+  ['recipe', 'Tarta de acelga', 'La de mi abuela, con mucha cebolla.'],
+  ['recipe', 'Ñoquis del 29', 'Papa, harina y paciencia.'],
+  ['tip', 'Cebolla sin lágrimas', 'Cuchillo bien afilado y la cebolla fría.'],
+  ['experience', 'Mi primer pan', 'Salió chato pero rico.'],
+  ['recipe', 'Guiso de lentejas', 'Mejor al día siguiente.'],
+  ['recipe', 'Flan casero', 'Baño María y nada de apuro.'],
+  ['tip', 'Arroz suelto', 'Lavalo hasta que el agua salga clara.'],
+  ['recipe', 'Empanadas salteñas', 'Carne cortada a cuchillo.'],
+  ['experience', 'Asado en el balcón', 'Los vecinos no opinaron lo mismo.'],
+  ['recipe', 'Pastel de papa', 'Puré bien cremoso arriba.'],
+  ['recipe', 'Chipá', 'Queso, almidón y horno fuerte.'],
+  ['tip', 'Milanesas crocantes', 'Doble pasada de pan rallado.'],
+];
+
+const app = initializeApp({ projectId: 'demo-banquete' });
+const auth = getAuth(app);
+const firestore = getFirestore(app);
+
+async function seedCook({ uid, email, username, displayName }) {
+  await auth.deleteUser(uid).catch(() => undefined);
+  await auth.createUser({ uid, email, password: TEST_PASSWORD, displayName });
+  await firestore.doc(`usernames/${username}`).set({ cookId: uid });
+  await firestore.doc(`cooks/${uid}`).set({ username, displayName, role: 'cook' });
+}
+
+async function seedRecipes() {
+  const batch = firestore.batch();
+  DISHES.forEach(([kind, title, note], index) => {
+    const cook = COOKS[index % COOKS.length];
+    batch.set(firestore.doc(`recipes/recipe-${index + 1}`), {
+      kind,
+      title,
+      note,
+      publishedAt: Timestamp.fromMillis(Date.now() - index * 3_600_000),
+      author: { id: cook.uid, username: cook.username, displayName: cook.displayName },
+      likeCount: (index * 7) % 11,
+      commentCount: index % 4,
+    });
+  });
+  await batch.commit();
+}
+
+await Promise.all(COOKS.map(seedCook));
+await seedRecipes();
+console.log(`Seeded ${COOKS.length} cooks and ${DISHES.length} recipes`);
+console.log(`Sign in with ${COOKS[0].email} / ${TEST_PASSWORD}`);

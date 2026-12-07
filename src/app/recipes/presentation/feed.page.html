@@ -5,7 +5,9 @@
   <ion-toolbar>
     <ion-segment [value]="store.order()" (ionChange)="changeOrder($any($event.detail.value))">
       <ion-segment-button value="newest"><ion-label>Recientes</ion-label></ion-segment-button>
-      <ion-segment-button value="most-liked"><ion-label>Más queridas</ion-label></ion-segment-button>
+      <ion-segment-button value="most-liked"
+        ><ion-label>Más queridas</ion-label></ion-segment-button
+      >
     </ion-segment>
   </ion-toolbar>
 </ion-header>

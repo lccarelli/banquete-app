@@ -1,6 +1,6 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import {
   IonButton,
   IonContent,
@@ -9,15 +9,14 @@ import {
   IonNote,
   IonSpinner,
 } from '@ionic/angular';
-import { DomainError } from '@shared/domain/domain-error';
+import { FormSubmission } from '@shared/presentation/form-submission';
 import { SignIn } from '../application/sign-in.use-case';
-
-const UNEXPECTED_ERROR = 'No pudimos conectarnos. Probá de nuevo en un momento.';
 
 @Component({
   selector: 'app-sign-in',
   imports: [
     ReactiveFormsModule,
+    RouterLink,
     IonContent,
     IonInput,
     IonInputPasswordToggle,
@@ -26,33 +25,26 @@ const UNEXPECTED_ERROR = 'No pudimos conectarnos. Probá de nuevo en un momento.
     IonSpinner,
   ],
   templateUrl: './sign-in.page.html',
-  styleUrl: './sign-in.page.scss',
+  styleUrl: './auth-form.scss',
 })
 export class SignInPage {
   private readonly signIn = inject(SignIn);
   private readonly router = inject(Router);
 
   protected readonly form = inject(NonNullableFormBuilder).group({
-    identifier: ['', [Validators.required, Validators.maxLength(30)]],
-    password: ['', [Validators.required, Validators.maxLength(12)]],
+    email: ['', [Validators.required, Validators.email]],
+    password: ['', Validators.required],
   });
-  protected readonly submitting = signal(false);
-  protected readonly errorMessage = signal<string | null>(null);
+  protected readonly submission = new FormSubmission();
 
-  protected async submit(): Promise<void> {
-    if (this.form.invalid || this.submitting()) {
+  protected submit(): void {
+    if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
-    this.submitting.set(true);
-    this.errorMessage.set(null);
-    try {
+    void this.submission.run(async () => {
       await this.signIn.execute(this.form.getRawValue());
       await this.router.navigateByUrl('/recipes', { replaceUrl: true });
-    } catch (error) {
-      this.errorMessage.set(error instanceof DomainError ? error.message : UNEXPECTED_ERROR);
-    } finally {
-      this.submitting.set(false);
-    }
+    });
   }
 }

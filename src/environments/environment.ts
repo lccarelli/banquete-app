@@ -1,3 +1,14 @@
-export const environment = {
-  apiUrl: 'https://laura-carelli-tp2-prog4-2026-c2.onrender.com',
+import { FirebaseSettings } from '@shared/infrastructure/firebase';
+
+export const environment: { firebase: FirebaseSettings } = {
+  firebase: {
+    options: {
+      apiKey: '',
+      authDomain: '',
+      projectId: '',
+      storageBucket: '',
+      appId: '',
+    },
+    useEmulators: false,
+  },
 };

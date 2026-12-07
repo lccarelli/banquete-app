@@ -1,0 +1,59 @@
+<ion-content class="ion-padding">
+  <main class="auth">
+    <h1>Sumate</h1>
+    <p class="tagline">Armá tu recetario y compartilo</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <ion-input
+        formControlName="displayName"
+        label="Nombre"
+        labelPlacement="floating"
+        fill="outline"
+        autocomplete="name"
+        errorText="Contanos cómo te llamás"
+      />
+      <ion-input
+        formControlName="username"
+        label="Usuario"
+        labelPlacement="floating"
+        fill="outline"
+        autocomplete="username"
+        helperText="De 3 a 30 letras, números, puntos o guiones bajos"
+        errorText="De 3 a 30 letras, números, puntos o guiones bajos"
+      />
+      <ion-input
+        formControlName="email"
+        type="email"
+        label="Correo"
+        labelPlacement="floating"
+        fill="outline"
+        autocomplete="email"
+        errorText="Ingresá un correo válido"
+      />
+      <ion-input
+        formControlName="password"
+        type="password"
+        label="Clave"
+        labelPlacement="floating"
+        fill="outline"
+        autocomplete="new-password"
+        errorText="Al menos 6 caracteres"
+      >
+        <ion-input-password-toggle slot="end" />
+      </ion-input>
+
+      @if (submission.errorMessage(); as message) {
+        <ion-note color="danger" role="alert">{{ message }}</ion-note>
+      }
+
+      <ion-button type="submit" expand="block" [disabled]="submission.submitting()">
+        @if (submission.submitting()) {
+          <ion-spinner name="dots" />
+        } @else {
+          Crear cuenta
+        }
+      </ion-button>
+      <ion-button fill="clear" expand="block" routerLink="/sign-in">Ya tengo cuenta</ion-button>
+    </form>
+  </main>
+</ion-content>

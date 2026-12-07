@@ -1,16 +1,16 @@
 # Arquitectura
 
-Banquete móvil es un cliente Ionic + Angular + Capacitor del backend NestJS de Banquete. Se organiza por **contextos delimitados** y, dentro de cada uno, por **capas**. Cada caso de uso vive en su propio archivo.
+Banquete móvil es una app Ionic + Angular + Capacitor sobre Firebase (Auth y Firestore), sin servidor propio. Se organiza por **contextos delimitados** y, dentro de cada uno, por **capas**. Cada caso de uso vive en su propio archivo.
 
 ## Contextos
 
 | Contexto | Responsabilidad | Lenguaje |
 | --- | --- | --- |
-| `identity` | Ingresar, salir y recordar la sesión del cocinero | Cook, Session |
+| `identity` | Crear la cuenta, ingresar, salir y recordar la sesión | Cook, Username, CookProfile |
 | `recipes` | Recorrer el feed y dar o quitar el me gusta | Recipe, Likes, Author, FeedOrder |
-| `shared` | Núcleo compartido mínimo: `DomainError` y `API_URL` | |
+| `shared` | Núcleo compartido mínimo: `DomainError`, la conexión a Firebase y `FormSubmission` | |
 
-Un contexto **nunca** importa otro. Cada uno tiene su propio modelo: el autor de una receta es un `Author` en `recipes` y un `Cook` en `identity`, aunque los dos vengan del mismo usuario del backend. La unión ocurre solo en la raíz de composición (`app.config.ts`, `app.routes.ts`).
+Un contexto **nunca** importa otro. Cada uno tiene su propio modelo: el autor de una receta es un `Author` en `recipes` y un `Cook` en `identity`, aunque los dos describan a la misma persona. La unión ocurre solo en la raíz de composición: `app.config.ts`, `app.routes.ts` y `shell/` (las pestañas).
 
 ## Capas
 
@@ -18,19 +18,19 @@ Un contexto **nunca** importa otro. Cada uno tiene su propio modelo: el autor de
 src/app/<contexto>/
 ├── domain/          entidades, value objects, errores y puertos de repositorio
 ├── application/     casos de uso, comandos, queries y puertos de servicios externos
-├── infrastructure/  adaptadores HTTP y de almacenamiento, mapeo de la API y providers
+├── infrastructure/  adaptadores de Firebase, mapeo de documentos y providers
 ├── presentation/    páginas, componentes, stores de signals y guards
 └── testing/         dobles de prueba y constructores de datos
 ```
 
 | Capa | Puede depender de | No puede |
 | --- | --- | --- |
-| domain | su propio domain y `shared/domain` | Angular, RxJS, Capacitor ni ningún otro paquete |
-| application | domain y `@angular/core` (solo DI y signals) | HTTP, Ionic, Capacitor |
+| domain | su propio domain y `shared/domain` | Angular, Firebase ni ningún otro paquete |
+| application | domain y `@angular/core` (solo DI y signals) | Firebase, Ionic, Capacitor |
 | infrastructure | domain, application y cualquier paquete | presentation |
-| presentation | domain, application e Ionic | infrastructure |
+| presentation | domain, application, `shared/presentation` e Ionic | infrastructure |
 
-`npm run check:architecture` hace cumplir estas reglas y además controla que ningún archivo pase de 130 líneas ni tenga comentarios. `npm run check` corre ese chequeo, los tests y el build.
+`npm run check:architecture` hace cumplir estas reglas y además controla que ningún archivo pase de 130 líneas ni tenga comentarios. `npm run check` corre ese chequeo, los tests de la app, los tests de las reglas de Firestore y el build.
 
 ## Comandos y queries
 
@@ -42,16 +42,18 @@ src/app/<contexto>/
 Los puertos son clases abstractas, porque en Angular sirven como token de inyección. Cada contexto los conecta en su `provideXxx()`:
 
 ```ts
-{ provide: RecipeRepository, useClass: HttpRecipeRepository }
+{ provide: RecipeRepository, useClass: FirestoreRecipeRepository }
 ```
 
-Los repositorios de agregados van en `domain/`. Los demás servicios externos (autenticación, almacenamiento de la sesión) van en `application/ports/`.
+Los repositorios de agregados van en `domain/`. Los demás servicios externos (como la autenticación) van en `application/ports/`.
 
-La traducción del vocabulario de la API (`publicaciones`, `meGusta`, `titulo`) al del dominio ocurre en un solo lugar por contexto: `infrastructure/to-*.ts`.
+Los documentos de Firestore (`RecipeDocument`, `CookDocument`) se traducen al dominio en un solo lugar: `infrastructure/to-*.ts`. Los errores de Firebase se traducen a errores del dominio en `to-domain-error.ts`.
+
+El cursor de paginación (`FeedCursor`) es opaco para el dominio: por dentro es el último documento de Firestore, pero nadie fuera de infraestructura lo sabe.
 
 ## Estado de pantalla
 
-Cada página tiene su store de signals (`FeedStore`), provisto en el propio componente, así que vive mientras la página está abierta. El store orquesta casos de uso y no conoce HTTP.
+Cada página tiene su store de signals (`FeedStore`), provisto en el propio componente, así que vive mientras la página está abierta. El store orquesta casos de uso y no conoce Firebase.
 
 ## Cómo agregar una funcionalidad
 
@@ -59,9 +61,10 @@ Ejemplo: guardar una receta en el recetario.
 
 1. **Dominio:** el comportamiento va en el agregado (`recipe.save()`) y en un value object si tiene regla (`Saves`), con su error (`RecipeAlreadySaved`). El repositorio suma `addSave(id)`. Test del dominio.
 2. **Aplicación:** `save-recipe.command.ts` + `save-recipe.use-case.ts`. Test del caso de uso con `InMemoryRecipeRepository`.
-3. **Infraestructura:** se implementa `addSave` en `HttpRecipeRepository` (`POST /publicaciones/:id/guardar`) y el mapeo en `to-recipe.ts`.
-4. **Presentación:** el store suma `toggleSave` y la tarjeta, el botón.
-5. `npm run check`.
+3. **Infraestructura:** se implementa `addSave` en `FirestoreRecipeRepository` (un documento en `recipes/{id}/saves/{cookId}` y el contador en el mismo batch) y el mapeo en `to-recipe.ts`.
+4. **Reglas:** se agrega la regla en `firebase/firestore.rules` y su test en `firestore.rules.spec.ts`. Si el test no falla con la regla sacada, el test no sirve.
+5. **Presentación:** el store suma `toggleSave` y la tarjeta, el botón.
+6. `npm run check`.
 
 Un contexto nuevo (por ejemplo `comments`) copia la misma estructura de carpetas, suma su alias en `tsconfig.json` y en `scripts/check-architecture.mjs`, y registra su `provideComments()` en `app.config.ts`.
 
@@ -70,3 +73,4 @@ Un contexto nuevo (por ejemplo `comments`) copia la misma estructura de carpetas
 - [ADR 0001: Ionic + Angular + Capacitor](adr/0001-ionic-angular-capacitor.md)
 - [ADR 0002: Contextos y capas verificados](adr/0002-contextos-y-capas.md)
 - [ADR 0003: Comandos y queries](adr/0003-comandos-y-queries.md)
+- [ADR 0004: Firebase sin servidor propio](adr/0004-firebase-sin-servidor.md)

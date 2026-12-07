@@ -1,14 +1,14 @@
 import { Injectable, inject } from '@angular/core';
 import { CurrentSession } from './current-session';
-import { SessionStore } from './ports/session-store';
+import { AuthenticationGateway } from './ports/authentication-gateway';
 
 @Injectable({ providedIn: 'root' })
 export class SignOut {
-  private readonly store = inject(SessionStore);
+  private readonly authentication = inject(AuthenticationGateway);
   private readonly currentSession = inject(CurrentSession);
 
   async execute(): Promise<void> {
-    await this.store.clear();
+    await this.authentication.signOut();
     this.currentSession.end();
   }
 }

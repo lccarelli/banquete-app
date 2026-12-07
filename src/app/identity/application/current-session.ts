@@ -1,19 +1,18 @@
 import { Injectable, computed, signal } from '@angular/core';
-import { Session } from '../domain/session';
+import { Cook } from '../domain/cook';
 
 @Injectable({ providedIn: 'root' })
 export class CurrentSession {
-  private readonly session = signal<Session | null>(null);
+  private readonly signedInCook = signal<Cook | null>(null);
 
-  readonly value = this.session.asReadonly();
-  readonly isActive = computed(() => this.session() !== null);
-  readonly token = computed(() => this.session()?.token ?? null);
+  readonly cook = this.signedInCook.asReadonly();
+  readonly isActive = computed(() => this.signedInCook() !== null);
 
-  start(session: Session): void {
-    this.session.set(session);
+  start(cook: Cook): void {
+    this.signedInCook.set(cook);
   }
 
   end(): void {
-    this.session.set(null);
+    this.signedInCook.set(null);
   }
 }

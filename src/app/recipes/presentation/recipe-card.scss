@@ -4,12 +4,15 @@
   object-fit: cover;
 }
 
-ion-card-subtitle {
+ion-card-header {
+  padding-bottom: 4px;
+}
+
+.note {
   display: -webkit-box;
   overflow: hidden;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
-  text-transform: none;
 }
 
 .actions {

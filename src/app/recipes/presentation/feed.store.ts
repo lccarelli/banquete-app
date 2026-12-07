@@ -4,6 +4,7 @@ import { LikeRecipe } from '../application/like-recipe.use-case';
 import { UnlikeRecipe } from '../application/unlike-recipe.use-case';
 import { FeedOrder } from '../domain/feed-order';
 import { Recipe } from '../domain/recipe';
+import { FeedCursor } from '../domain/recipe-page';
 
 const LOAD_ERROR = 'No pudimos traer las recetas.';
 const LIKE_ERROR = 'No pudimos guardar tu me gusta.';
@@ -15,7 +16,7 @@ export class FeedStore {
   private readonly unlikeRecipe = inject(UnlikeRecipe);
 
   private readonly recipeList = signal<readonly Recipe[]>([]);
-  private readonly nextOffset = signal(0);
+  private readonly next = signal<FeedCursor | null>(null);
 
   readonly recipes = this.recipeList.asReadonly();
   readonly order = signal<FeedOrder>('newest');
@@ -27,7 +28,7 @@ export class FeedStore {
   async reload(order: FeedOrder = this.order()): Promise<void> {
     this.order.set(order);
     this.recipeList.set([]);
-    this.nextOffset.set(0);
+    this.next.set(null);
     this.hasMore.set(true);
     await this.loadMore();
   }
@@ -38,10 +39,10 @@ export class FeedStore {
     }
     this.loading.set(true);
     try {
-      const page = await this.getFeed.execute({ order: this.order(), offset: this.nextOffset() });
+      const page = await this.getFeed.execute({ order: this.order(), after: this.next() });
       this.recipeList.update((recipes) => [...recipes, ...page.recipes]);
-      this.nextOffset.set(page.nextOffset);
-      this.hasMore.set(page.hasMore);
+      this.next.set(page.next);
+      this.hasMore.set(page.next !== null);
     } catch {
       this.errorMessage.set(LOAD_ERROR);
     } finally {

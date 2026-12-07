@@ -2,16 +2,20 @@
 
 App de Banquete para iOS y Android: recetas de todos los días.
 
-Ionic 9 · Angular 22 · Capacitor 9 · Vitest
+Ionic 9 · Angular 22 · Capacitor 9 · Firebase (Auth y Firestore) · Vitest
 
-## Correr
+## Correr en local
+
+Necesita Java 21 para los emuladores de Firebase.
 
 ```bash
 npm install
+npm run emulators
+npm run seed
 npm start
 ```
 
-En desarrollo usa el backend local en `http://localhost:3001`. El backend acepta el origen `http://localhost:4200`, que es el puerto del servidor de desarrollo.
+`npm run seed` carga dos cocineros y doce recetas en el emulador, y muestra el correo y la clave de prueba. La consola de los emuladores queda en `http://localhost:4000`.
 
 ## Verificar
 
@@ -19,7 +23,7 @@ En desarrollo usa el backend local en `http://localhost:3001`. El backend acepta
 npm run check
 ```
 
-Corre el chequeo de arquitectura, los tests y el build.
+Corre el chequeo de arquitectura, los tests de la app, los tests de las reglas de Firestore y el build.
 
 ## Dispositivos
 

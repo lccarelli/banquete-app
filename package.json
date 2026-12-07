@@ -8,7 +8,10 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test --watch=false",
     "check:architecture": "node scripts/check-architecture.mjs",
-    "check": "npm run check:architecture && npm test && npm run build"
+    "check": "npm run check:architecture && npm test && npm run test:rules && npm run build",
+    "emulators": "firebase emulators:start --project demo-banquete",
+    "seed": "node scripts/seed-emulator.mjs",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-banquete \"vitest run --config vitest.rules.config.mts\""
   },
   "private": true,
   "packageManager": "npm@11.17.0",
@@ -22,8 +25,8 @@
     "@capacitor/android": "^9.1.0",
     "@capacitor/core": "^9.1.0",
     "@capacitor/ios": "^9.1.0",
-    "@capacitor/preferences": "^9.0.2",
     "@ionic/angular": "^9.0.15",
+    "firebase": "^13.4.0",
     "ionicons": "^8.1.1",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
@@ -33,6 +36,9 @@
     "@angular/cli": "^22.1.5",
     "@angular/compiler-cli": "^22.1.0",
     "@capacitor/cli": "^9.1.0",
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "firebase-admin": "^14.5.1",
+    "firebase-tools": "^15.38.1",
     "jsdom": "^28.0.0",
     "prettier": "^3.8.1",
     "typescript": "~6.0.2",

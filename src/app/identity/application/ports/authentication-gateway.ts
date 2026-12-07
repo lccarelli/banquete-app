@@ -1,5 +1,8 @@
-import { Session } from '../../domain/session';
+import { Cook, CookProfile } from '../../domain/cook';
 
 export abstract class AuthenticationGateway {
-  abstract signIn(identifier: string, password: string): Promise<Session>;
+  abstract signIn(email: string, password: string): Promise<Cook>;
+  abstract signUp(email: string, password: string, profile: CookProfile): Promise<Cook>;
+  abstract signOut(): Promise<void>;
+  abstract restore(): Promise<Cook | null>;
 }

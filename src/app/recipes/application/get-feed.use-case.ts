@@ -8,6 +8,6 @@ export class GetFeed {
   private readonly recipes = inject(RecipeRepository);
 
   execute(query: GetFeedQuery): Promise<RecipePage> {
-    return this.recipes.findFeedPage(query.order, query.offset);
+    return this.recipes.findFeedPage(query.order, query.after);
   }
 }

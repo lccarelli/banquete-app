@@ -5,6 +5,7 @@ const ROOT = resolve(import.meta.dirname, '..');
 const APP = join(ROOT, 'src', 'app');
 const MAX_LINES = 130;
 const SHARED_KERNEL = 'shared';
+const COMPOSITION_ROOT = 'shell';
 const ALIASES = {
   '@shared/': join(APP, 'shared'),
   '@identity/': join(APP, 'identity'),
@@ -56,9 +57,12 @@ const isPackageAllowed = (rule, specifier) =>
 
 function architectureViolations(file) {
   const origin = locate(file);
+  if (origin.context === COMPOSITION_ROOT || origin.layer === undefined) {
+    return [];
+  }
   const rules = ALLOWED_LAYERS[origin.layer];
   if (!rules) {
-    return [];
+    return [`unknown layer ${origin.layer}`];
   }
   const isSpec = file.endsWith('.spec.ts');
   return importsOf(readFileSync(file, 'utf8')).flatMap((specifier) => {
@@ -105,11 +109,12 @@ function styleViolations(file) {
   return commented >= 0 ? [...violations, `comment at line ${commented + 1}`] : violations;
 }
 
-const files = [...filesUnder(join(ROOT, 'src')), ...filesUnder(join(ROOT, 'scripts'))];
+const files = ['src', 'scripts', 'firebase'].flatMap((folder) => filesUnder(join(ROOT, folder)));
 const report = files.flatMap((file) =>
-  [...(file.endsWith('.ts') ? architectureViolations(file) : []), ...styleViolations(file)].map(
-    (violation) => `${relative(ROOT, file)}: ${violation}`,
-  ),
+  [
+    ...(file.startsWith(APP) && file.endsWith('.ts') ? architectureViolations(file) : []),
+    ...styleViolations(file),
+  ].map((violation) => `${relative(ROOT, file)}: ${violation}`),
 );
 
 if (report.length > 0) {
