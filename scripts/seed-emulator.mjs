@@ -4,6 +4,7 @@ import { Timestamp, getFirestore } from 'firebase-admin/firestore';
 
 process.env.FIRESTORE_EMULATOR_HOST ??= 'localhost:8080';
 process.env.FIREBASE_AUTH_EMULATOR_HOST ??= 'localhost:9099';
+process.env.METADATA_SERVER_DETECTION ??= 'none';
 
 const TEST_PASSWORD = 'banquete123';
 const COOKS = [
