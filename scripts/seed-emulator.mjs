@@ -26,6 +26,22 @@ const DISHES = [
   ['tip', 'Milanesas crocantes', 'Doble pasada de pan rallado.'],
 ];
 
+const TARTA_DE_ACELGA = {
+  ingredients: [
+    { name: 'Acelga', quantity: 1, unit: 'kg' },
+    { name: 'Cebolla', quantity: 2, unit: 'unit' },
+    { name: 'Huevos', quantity: 3, unit: 'unit' },
+    { name: 'Sal', unit: 'to-taste' },
+  ],
+  steps: [
+    { title: 'Relleno', text: 'Rehogar la cebolla y sumar la acelga picada.' },
+    { text: 'Fuera del fuego, mezclar con los huevos.' },
+    { text: 'Rellenar la masa y hornear 40 minutos.' },
+  ],
+  facts: { yield: { amount: 6, per: 'servings' }, preparationMinutes: 60, cost: 2 },
+};
+const EMPTY_BODY = { ingredients: [], steps: [], facts: {} };
+
 const app = initializeApp({ projectId: 'demo-banquete' });
 const auth = getAuth(app);
 const firestore = getFirestore(app);
@@ -45,6 +61,7 @@ async function seedRecipes() {
       kind,
       title,
       note,
+      ...(index === 0 ? TARTA_DE_ACELGA : EMPTY_BODY),
       publishedAt: Timestamp.fromMillis(Date.now() - index * 3_600_000),
       author: { id: cook.uid, username: cook.username, displayName: cook.displayName },
       likeCount: (index * 7) % 11,

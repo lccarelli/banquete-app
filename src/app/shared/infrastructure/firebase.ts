@@ -6,7 +6,7 @@ import {
   indexedDBLocalPersistence,
   initializeAuth,
 } from 'firebase/auth';
-import { Firestore, connectFirestoreEmulator, getFirestore } from 'firebase/firestore';
+import { Firestore, connectFirestoreEmulator, initializeFirestore } from 'firebase/firestore';
 
 export interface FirebaseSettings {
   readonly options: FirebaseOptions;
@@ -23,7 +23,7 @@ const FIRESTORE_EMULATOR_PORT = 8080;
 export function provideFirebase(settings: FirebaseSettings): EnvironmentProviders {
   const app = initializeApp(settings.options);
   const auth = initializeAuth(app, { persistence: indexedDBLocalPersistence });
-  const firestore = getFirestore(app);
+  const firestore = initializeFirestore(app, { ignoreUndefinedProperties: true });
   if (settings.useEmulators) {
     connectAuthEmulator(auth, `http://${EMULATOR_HOST}:${AUTH_EMULATOR_PORT}`, {
       disableWarnings: true,

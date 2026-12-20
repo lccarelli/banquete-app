@@ -1,13 +1,10 @@
 import { Author } from './author';
 import { Likes } from './likes';
-import { RecipeKind } from './recipe-kind';
+import { NewRecipe } from './new-recipe';
 
 export type RecipeId = string & { readonly brand: 'RecipeId' };
 
-export interface RecipeContent {
-  readonly kind: RecipeKind;
-  readonly title: string;
-  readonly note: string;
+export interface RecipeContent extends NewRecipe {
   readonly coverUrl?: string;
   readonly publishedAt: Date;
 }

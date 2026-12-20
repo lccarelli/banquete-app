@@ -2,6 +2,9 @@ import { Component, OnInit, inject } from '@angular/core';
 import {
   InfiniteScrollCustomEvent,
   IonContent,
+  IonFab,
+  IonFabButton,
+  IonIcon,
   IonHeader,
   IonInfiniteScroll,
   IonInfiniteScrollContent,
@@ -13,10 +16,14 @@ import {
   IonTitle,
   IonToast,
   IonToolbar,
+  ModalController,
   RefresherCustomEvent,
 } from '@ionic/angular';
+import { addIcons } from 'ionicons';
+import { add } from 'ionicons/icons';
 import { FeedOrder } from '../domain/feed-order';
 import { FeedStore } from './feed.store';
+import { PUBLISHED, PublishRecipePage } from './publish-recipe.page';
 import { RecipeCard } from './recipe-card';
 
 @Component({
@@ -29,11 +36,17 @@ import { RecipeCard } from './recipe-card';
     IonSegmentButton,
     IonLabel,
     IonContent,
+    IonFab,
+    IonFabButton,
+    IonIcon,
     IonRefresher,
     IonRefresherContent,
     IonInfiniteScroll,
     IonInfiniteScrollContent,
     IonToast,
+    IonFab,
+    IonFabButton,
+    IonIcon,
     RecipeCard,
   ],
   providers: [FeedStore],
@@ -42,6 +55,11 @@ import { RecipeCard } from './recipe-card';
 })
 export class FeedPage implements OnInit {
   protected readonly store = inject(FeedStore);
+  private readonly modals = inject(ModalController);
+
+  constructor() {
+    addIcons({ add });
+  }
 
   ngOnInit(): void {
     void this.store.reload();
@@ -49,6 +67,15 @@ export class FeedPage implements OnInit {
 
   protected changeOrder(order: FeedOrder): void {
     void this.store.reload(order);
+  }
+
+  protected async compose(): Promise<void> {
+    const modal = await this.modals.create({ component: PublishRecipePage });
+    await modal.present();
+    const { role } = await modal.onWillDismiss();
+    if (role === PUBLISHED) {
+      await this.store.reload('newest');
+    }
   }
 
   protected async refresh(event: RefresherCustomEvent): Promise<void> {

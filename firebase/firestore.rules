@@ -33,6 +33,40 @@ service cloud.firestore {
       return (delta == 1 && !likeBefore && likeAfter) || (delta == -1 && likeBefore && !likeAfter);
     }
 
+    function textUpTo(value, maxLength) {
+      return value is string && value.size() > 0 && value.size() <= maxLength;
+    }
+
+    function isMeAsAuthor(author) {
+      let cook = get(cookPath(request.auth.uid)).data;
+      return author.keys().hasOnly(['id', 'username', 'displayName'])
+        && author.id == request.auth.uid
+        && author.username == cook.username
+        && author.displayName == cook.displayName;
+    }
+
+    function hasRecipeBody(recipe) {
+      return recipe.ingredients is list && recipe.ingredients.size() <= 40
+        && recipe.steps is list && recipe.steps.size() <= 40
+        && recipe.facts is map
+        && recipe.facts.keys().hasOnly(['yield', 'preparationMinutes', 'cost', 'caloriesPerServing'])
+        && (recipe.kind == 'recipe'
+          || (recipe.ingredients.size() == 0 && recipe.steps.size() == 0 && recipe.facts.size() == 0));
+    }
+
+    function isNewRecipe(recipe) {
+      let fields = ['kind', 'title', 'note', 'ingredients', 'steps', 'facts', 'publishedAt', 'author', 'likeCount', 'commentCount'];
+      return recipe.keys().hasOnly(fields)
+        && recipe.kind in ['recipe', 'tip', 'experience']
+        && textUpTo(recipe.title, 55)
+        && textUpTo(recipe.note, 2000)
+        && recipe.publishedAt == request.time
+        && recipe.likeCount == 0
+        && recipe.commentCount == 0
+        && isMeAsAuthor(recipe.author)
+        && hasRecipeBody(recipe);
+    }
+
     match /cooks/{cookId} {
       allow read: if signedIn();
       allow create: if isSelf(cookId)
@@ -55,6 +89,7 @@ service cloud.firestore {
 
     match /recipes/{recipeId} {
       allow read: if signedIn();
+      allow create: if signedIn() && isNewRecipe(request.resource.data);
       allow update: if signedIn()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likeCount'])
         && likeCountMovesWithMyLike(recipeId);

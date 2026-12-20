@@ -1,0 +1,36 @@
+ion-list {
+  margin-bottom: 16px;
+  background: transparent;
+}
+
+.row {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+  align-items: center;
+}
+
+.name {
+  flex: 1;
+}
+
+.quantity {
+  max-width: 72px;
+}
+
+.unit {
+  max-width: 120px;
+}
+
+.step {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 8px 0;
+}
+
+.position {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ion-color-primary);
+}

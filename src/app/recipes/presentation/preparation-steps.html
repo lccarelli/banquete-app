@@ -1,0 +1,39 @@
+<ion-list lines="full">
+  <ion-list-header><ion-label>Preparación</ion-label></ion-list-header>
+  <ion-reorder-group [disabled]="false" (ionReorderEnd)="move($event)">
+    @for (step of steps().controls; track step; let index = $index) {
+      <ion-item [formGroup]="step">
+        <div class="step">
+          <span class="position">Paso {{ index + 1 }}</span>
+          <ion-input
+            formControlName="title"
+            aria-label="Título del paso {{ index + 1 }}"
+            placeholder="Título (opcional)"
+            [maxlength]="80"
+          />
+          <ion-textarea
+            formControlName="text"
+            aria-label="Descripción del paso {{ index + 1 }}"
+            placeholder="Qué hay que hacer"
+            [autoGrow]="true"
+            [maxlength]="2000"
+          />
+        </div>
+        <ion-button
+          slot="end"
+          fill="clear"
+          color="medium"
+          aria-label="Quitar paso {{ index + 1 }}"
+          (click)="remove(index)"
+        >
+          <ion-icon slot="icon-only" name="remove-circle-outline" />
+        </ion-button>
+        <ion-reorder slot="end" />
+      </ion-item>
+    }
+  </ion-reorder-group>
+  <ion-button fill="clear" [disabled]="steps().length >= maxSteps" (click)="add()">
+    <ion-icon slot="start" name="add-circle-outline" />
+    Sumar paso
+  </ion-button>
+</ion-list>

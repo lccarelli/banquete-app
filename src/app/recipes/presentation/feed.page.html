@@ -29,6 +29,12 @@
     <ion-infinite-scroll-content />
   </ion-infinite-scroll>
 
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button aria-label="Publicar" (click)="compose()">
+      <ion-icon name="add" />
+    </ion-fab-button>
+  </ion-fab>
+
   <ion-toast
     [isOpen]="store.errorMessage() !== null"
     [message]="store.errorMessage()"

@@ -1,18 +1,21 @@
-import { Timestamp } from 'firebase/firestore';
-import { RecipeKind } from '../domain/recipe-kind';
+import { FieldValue, Timestamp } from 'firebase/firestore';
+import { NewRecipe } from '../domain/new-recipe';
 
-export interface RecipeDocument {
-  readonly kind: RecipeKind;
-  readonly title: string;
-  readonly note: string;
+export interface AuthorDocument {
+  readonly id: string;
+  readonly username: string;
+  readonly displayName: string;
+  readonly avatarUrl?: string;
+}
+
+export interface RecipeDocument extends NewRecipe {
   readonly coverUrl?: string;
   readonly publishedAt: Timestamp;
-  readonly author: {
-    readonly id: string;
-    readonly username: string;
-    readonly displayName: string;
-    readonly avatarUrl?: string;
-  };
+  readonly author: AuthorDocument;
   readonly likeCount: number;
   readonly commentCount: number;
 }
+
+export type NewRecipeDocument = Omit<RecipeDocument, 'publishedAt'> & {
+  readonly publishedAt: FieldValue;
+};

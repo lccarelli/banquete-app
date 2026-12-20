@@ -22,6 +22,8 @@
     <p class="note">{{ current.content.note }}</p>
   </ion-card-content>
 
+  <app-recipe-details [recipe]="current" />
+
   <ion-card-content class="actions">
     <ion-button
       fill="clear"

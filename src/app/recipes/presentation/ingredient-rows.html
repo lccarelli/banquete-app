@@ -1,0 +1,44 @@
+<ion-list lines="full">
+  <ion-list-header><ion-label>Ingredientes</ion-label></ion-list-header>
+  @for (row of ingredients().controls; track row; let index = $index) {
+    <ion-item [formGroup]="row">
+      <div class="row">
+        <ion-input
+          class="name"
+          formControlName="name"
+          aria-label="Ingrediente {{ index + 1 }}"
+          placeholder="Ingrediente"
+          [maxlength]="100"
+        />
+        @if (row.controls.unit.value !== 'to-taste') {
+          <ion-input
+            class="quantity"
+            formControlName="quantity"
+            type="number"
+            inputmode="decimal"
+            aria-label="Cantidad"
+            placeholder="Cant."
+          />
+        }
+        <ion-select class="unit" formControlName="unit" aria-label="Medida" interface="popover">
+          @for (unit of units; track unit) {
+            <ion-select-option [value]="unit">{{ unitLabels[unit][1] }}</ion-select-option>
+          }
+        </ion-select>
+      </div>
+      <ion-button
+        slot="end"
+        fill="clear"
+        color="medium"
+        aria-label="Quitar ingrediente {{ index + 1 }}"
+        (click)="remove(index)"
+      >
+        <ion-icon slot="icon-only" name="remove-circle-outline" />
+      </ion-button>
+    </ion-item>
+  }
+  <ion-button fill="clear" [disabled]="ingredients().length >= maxRows" (click)="add()">
+    <ion-icon slot="start" name="add-circle-outline" />
+    Sumar ingrediente
+  </ion-button>
+</ion-list>

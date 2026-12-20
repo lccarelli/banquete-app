@@ -7,7 +7,7 @@ Banquete móvil es una app Ionic + Angular + Capacitor sobre Firebase (Auth y Fi
 | Contexto | Responsabilidad | Lenguaje |
 | --- | --- | --- |
 | `identity` | Crear la cuenta, ingresar, salir y recordar la sesión | Cook, Username, CookProfile |
-| `recipes` | Recorrer el feed y dar o quitar el me gusta | Recipe, Likes, Author, FeedOrder |
+| `recipes` | Publicar, recorrer el feed y dar o quitar el me gusta | Recipe, NewRecipe, Ingredient, PreparationStep, RecipeFacts, Likes, Author, FeedOrder |
 | `shared` | Núcleo compartido mínimo: `DomainError`, la conexión a Firebase y `FormSubmission` | |
 
 Un contexto **nunca** importa otro. Cada uno tiene su propio modelo: el autor de una receta es un `Author` en `recipes` y un `Cook` en `identity`, aunque los dos describan a la misma persona. La unión ocurre solo en la raíz de composición: `app.config.ts`, `app.routes.ts` y `shell/` (las pestañas).
@@ -48,6 +48,8 @@ Los puertos son clases abstractas, porque en Angular sirven como token de inyecc
 Los repositorios de agregados van en `domain/`. Los demás servicios externos (como la autenticación) van en `application/ports/`.
 
 Los documentos de Firestore (`RecipeDocument`, `CookDocument`) se traducen al dominio en un solo lugar: `infrastructure/to-*.ts`. Los errores de Firebase se traducen a errores del dominio en `to-domain-error.ts`.
+
+Las reglas de Firestore no pueden recorrer listas: controlan el autor, los campos, los textos, los topes de 40 ingredientes y pasos y que solo una receta lleve cuerpo. Cada ingrediente y cada paso los valida el dominio (`toNewRecipe`).
 
 El cursor de paginación (`FeedCursor`) es opaco para el dominio: por dentro es el último documento de Firestore, pero nadie fuera de infraestructura lo sabe.
 

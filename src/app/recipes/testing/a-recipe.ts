@@ -4,7 +4,15 @@ import { Recipe, RecipeId } from '../domain/recipe';
 export function aRecipe(overrides: { id?: string; likes?: Likes } = {}): Recipe {
   return new Recipe(
     (overrides.id ?? 'recipe-1') as RecipeId,
-    { kind: 'recipe', title: 'Tarta de acelga', note: 'La de mi abuela', publishedAt: new Date() },
+    {
+      kind: 'recipe',
+      title: 'Tarta de acelga',
+      note: 'La de mi abuela',
+      ingredients: [],
+      steps: [],
+      facts: {},
+      publishedAt: new Date(),
+    },
     { username: 'laura', displayName: 'Laura Carelli' },
     overrides.likes ?? new Likes(0, false),
     0,

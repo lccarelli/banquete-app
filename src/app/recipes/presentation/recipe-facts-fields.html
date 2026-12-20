@@ -1,0 +1,48 @@
+<ion-list lines="full" [formGroup]="facts()">
+  <ion-list-header><ion-label>Ficha</ion-label></ion-list-header>
+  <ion-item>
+    <div class="row">
+      <ion-input
+        class="name"
+        formControlName="yieldAmount"
+        type="number"
+        inputmode="numeric"
+        label="Rinde"
+        placeholder="Opcional"
+        errorText="De 1 a 100"
+      />
+      <ion-select class="unit" formControlName="yieldPer" aria-label="Rinde en" interface="popover">
+        <ion-select-option value="servings">{{ yieldLabels.servings }}</ion-select-option>
+        <ion-select-option value="units">{{ yieldLabels.units }}</ion-select-option>
+      </ion-select>
+    </div>
+  </ion-item>
+  <ion-item>
+    <ion-input
+      formControlName="preparationMinutes"
+      type="number"
+      inputmode="numeric"
+      label="Tiempo en minutos"
+      placeholder="Opcional"
+      errorText="De 1 a 10080"
+    />
+  </ion-item>
+  <ion-item>
+    <ion-select formControlName="cost" label="Costo" placeholder="Opcional" interface="popover">
+      <ion-select-option [value]="null">Sin indicar</ion-select-option>
+      @for (level of costLevels; track level) {
+        <ion-select-option [value]="level">{{ costLabel(level) }}</ion-select-option>
+      }
+    </ion-select>
+  </ion-item>
+  <ion-item>
+    <ion-input
+      formControlName="caloriesPerServing"
+      type="number"
+      inputmode="numeric"
+      label="Calorías por porción"
+      placeholder="Opcional"
+      errorText="De 1 a 10000"
+    />
+  </ion-item>
+</ion-list>

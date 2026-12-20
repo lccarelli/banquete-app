@@ -1,23 +1,14 @@
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-import {
-  RulesTestEnvironment,
-  assertFails,
-  assertSucceeds,
-  initializeTestEnvironment,
-} from '@firebase/rules-unit-testing';
+import { RulesTestEnvironment, assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
 import { doc, getDoc, increment, serverTimestamp, writeBatch } from 'firebase/firestore';
 import { afterAll, beforeAll, beforeEach, describe, it } from 'vitest';
+import { startRulesTestEnvironment } from './rules-test-environment';
 
 let environment: RulesTestEnvironment;
 
 const RECIPE = 'recipe-1';
 
 beforeAll(async () => {
-  environment = await initializeTestEnvironment({
-    projectId: 'demo-banquete',
-    firestore: { rules: readFileSync(resolve(import.meta.dirname, 'firestore.rules'), 'utf8') },
-  });
+  environment = await startRulesTestEnvironment();
 });
 
 beforeEach(async () => {

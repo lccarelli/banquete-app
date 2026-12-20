@@ -14,6 +14,7 @@ import {
 import { addIcons } from 'ionicons';
 import { chatbubbleOutline, heart, heartOutline } from 'ionicons/icons';
 import { Recipe } from '../domain/recipe';
+import { RecipeDetails } from './recipe-details';
 
 @Component({
   selector: 'app-recipe-card',
@@ -28,6 +29,7 @@ import { Recipe } from '../domain/recipe';
     IonLabel,
     IonButton,
     IonIcon,
+    RecipeDetails,
   ],
   templateUrl: './recipe-card.html',
   styleUrl: './recipe-card.scss',

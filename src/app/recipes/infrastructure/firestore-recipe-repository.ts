@@ -10,16 +10,19 @@ import {
   orderBy,
   query,
   serverTimestamp,
+  setDoc,
   startAfter,
   writeBatch,
 } from 'firebase/firestore';
 import { FIREBASE_AUTH, FIRESTORE } from '@shared/infrastructure/firebase';
 import { FeedOrder } from '../domain/feed-order';
+import { NewRecipe } from '../domain/new-recipe';
 import { RecipeId } from '../domain/recipe';
 import { FeedCursor, RecipePage } from '../domain/recipe-page';
 import { RecipeRepository } from '../domain/recipe-repository';
-import { RecipeDocument } from './recipe-document';
+import { AuthorDocument, RecipeDocument } from './recipe-document';
 import { toRecipe } from './to-recipe';
+import { toRecipeDocument } from './to-recipe-document';
 
 const PAGE_SIZE = 10;
 
@@ -52,6 +55,12 @@ export class FirestoreRecipeRepository implements RecipeRepository {
     };
   }
 
+  async publish(recipe: NewRecipe): Promise<RecipeId> {
+    const reference = doc(collection(this.firestore, 'recipes'));
+    await setDoc(reference, toRecipeDocument(recipe, await this.signedInAuthor()));
+    return reference.id as RecipeId;
+  }
+
   async addLike(id: RecipeId): Promise<void> {
     const batch = writeBatch(this.firestore);
     batch.set(this.likeRef(id), { likedAt: serverTimestamp() });
@@ -72,6 +81,12 @@ export class FirestoreRecipeRepository implements RecipeRepository {
 
   private likeRef(id: string) {
     return doc(this.firestore, 'recipes', id, 'likes', this.signedInCookId());
+  }
+
+  private async signedInAuthor(): Promise<AuthorDocument> {
+    const id = this.signedInCookId();
+    const cook = (await getDoc(doc(this.firestore, 'cooks', id))).data() as AuthorDocument;
+    return { id, username: cook.username, displayName: cook.displayName };
   }
 
   private signedInCookId(): string {
