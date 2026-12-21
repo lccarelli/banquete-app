@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ReactiveFormsModule } from '@angular/forms';
 import {
@@ -22,7 +22,9 @@ import { PublishRecipe } from '../application/publish-recipe.use-case';
 import { IngredientRows } from './ingredient-rows';
 import { PhotoPicker, SelectedPhoto } from './photo-picker';
 import { PreparationSteps } from './preparation-steps';
-import { newPublishRecipeForm, toPublishRecipeCommand } from './publish-recipe.form';
+import { newPublishRecipeForm } from './publish-recipe.form';
+import { RecipeDraftAutosave } from './recipe-draft-autosave';
+import { toPublishRecipeCommand } from './recipe-draft.mapping';
 import { RecipeFactsFields } from './recipe-facts-fields';
 import { KIND_LABELS } from './recipe-labels';
 
@@ -53,7 +55,7 @@ export const PUBLISHED = 'published';
   templateUrl: './publish-recipe.page.html',
   styleUrl: './publish-recipe.page.scss',
 })
-export class PublishRecipePage {
+export class PublishRecipePage implements OnInit {
   private readonly publishRecipe = inject(PublishRecipe);
   private readonly modals = inject(ModalController);
 
@@ -61,9 +63,18 @@ export class PublishRecipePage {
   protected readonly photos = signal<readonly SelectedPhoto[]>([]);
   protected readonly kindLabels = KIND_LABELS;
   protected readonly submission = new FormSubmission();
+  protected readonly draft = new RecipeDraftAutosave(
+    this.form,
+    this.photos,
+    this.submission.submitting,
+  );
   protected readonly kind = toSignal(this.form.controls.kind.valueChanges, {
     initialValue: this.form.controls.kind.value,
   });
+
+  ngOnInit(): void {
+    void this.draft.start();
+  }
 
   protected cancel(): void {
     void this.modals.dismiss(null, 'cancel');

@@ -31,6 +31,15 @@
 
 <ion-content class="ion-padding">
   <form [formGroup]="form" (ngSubmit)="submit()">
+    @if (draft.restored()) {
+      <div class="draft-notice">
+        <span>Seguís con tu borrador.</span>
+        <ion-button fill="clear" size="small" (click)="draft.startOver()">
+          Empezar de cero
+        </ion-button>
+      </div>
+    }
+
     <ion-input
       formControlName="title"
       label="Nombre"

@@ -1,11 +1,10 @@
 import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
-import { PublishRecipeCommand } from '../application/publish-recipe.command';
 import { MeasureUnit } from '../domain/measure-unit';
 import { YieldKind } from '../domain/recipe-facts';
 import { RecipeKind } from '../domain/recipe-kind';
 
-const text = (maxLength: number, required = false) =>
-  new FormControl('', {
+const text = (maxLength: number, required = false, initial = '') =>
+  new FormControl(initial, {
     nonNullable: true,
     validators: [Validators.maxLength(maxLength), ...(required ? [Validators.required] : [])],
   });
@@ -13,14 +12,24 @@ const text = (maxLength: number, required = false) =>
 const wholeNumber = (max: number) =>
   new FormControl<number | null>(null, [Validators.min(1), Validators.max(max)]);
 
-export const newIngredientForm = () =>
+export interface IngredientValue {
+  readonly name: string;
+  readonly quantity: number | null;
+  readonly unit: MeasureUnit;
+}
+
+const EMPTY_INGREDIENT: IngredientValue = { name: '', quantity: null, unit: 'g' };
+const EMPTY_STEP = { title: '', text: '' };
+
+export const newIngredientForm = (value: IngredientValue = EMPTY_INGREDIENT) =>
   new FormGroup({
-    name: text(100),
-    quantity: new FormControl<number | null>(null, Validators.min(0.01)),
-    unit: new FormControl<MeasureUnit>('g', { nonNullable: true }),
+    name: text(100, false, value.name),
+    quantity: new FormControl<number | null>(value.quantity, Validators.min(0.01)),
+    unit: new FormControl<MeasureUnit>(value.unit, { nonNullable: true }),
   });
 
-export const newStepForm = () => new FormGroup({ title: text(80), text: text(2000) });
+export const newStepForm = (value = EMPTY_STEP) =>
+  new FormGroup({ title: text(80, false, value.title), text: text(2000, false, value.text) });
 
 export const newFactsForm = () =>
   new FormGroup({
@@ -45,31 +54,3 @@ export type IngredientForm = ReturnType<typeof newIngredientForm>;
 export type StepForm = ReturnType<typeof newStepForm>;
 export type FactsForm = ReturnType<typeof newFactsForm>;
 export type PublishRecipeForm = ReturnType<typeof newPublishRecipeForm>;
-
-const optional = (value: number | null): number | undefined => value ?? undefined;
-
-export function toPublishRecipeCommand(
-  form: PublishRecipeForm,
-  photos: readonly Blob[],
-): PublishRecipeCommand {
-  const value = form.getRawValue();
-  const base = { kind: value.kind, title: value.title, note: value.note, photos };
-  if (value.kind !== 'recipe') {
-    return { ...base, ingredients: [], steps: [], facts: {} };
-  }
-  const { facts } = value;
-  return {
-    ...base,
-    ingredients: value.ingredients
-      .filter((ingredient) => ingredient.name.trim() !== '' || ingredient.quantity !== null)
-      .map((ingredient) => ({ ...ingredient, quantity: optional(ingredient.quantity) })),
-    steps: value.steps.filter((step) => step.title.trim() !== '' || step.text.trim() !== ''),
-    facts: {
-      yield:
-        facts.yieldAmount === null ? undefined : { amount: facts.yieldAmount, per: facts.yieldPer },
-      preparationMinutes: optional(facts.preparationMinutes),
-      cost: optional(facts.cost),
-      caloriesPerServing: optional(facts.caloriesPerServing),
-    },
-  };
-}

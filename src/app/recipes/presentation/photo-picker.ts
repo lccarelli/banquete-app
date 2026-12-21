@@ -10,6 +10,11 @@ export interface SelectedPhoto {
   readonly previewUrl: string;
 }
 
+export const toSelectedPhoto = (content: Blob): SelectedPhoto => ({
+  content,
+  previewUrl: URL.createObjectURL(content),
+});
+
 @Component({
   selector: 'app-photo-picker',
   imports: [IonButton, IonIcon, IonSpinner],
@@ -36,8 +41,7 @@ export class PhotoPicker {
     this.preparing.set(true);
     const shrunk = await Promise.all(files.map(shrinkPhoto));
     this.preparing.set(false);
-    const added = shrunk.map((content) => ({ content, previewUrl: URL.createObjectURL(content) }));
-    this.photos.update((photos) => [...photos, ...added]);
+    this.photos.update((photos) => [...photos, ...shrunk.map(toSelectedPhoto)]);
   }
 
   protected remove(removed: SelectedPhoto): void {

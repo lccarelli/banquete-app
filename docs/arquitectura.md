@@ -53,6 +53,8 @@ Las reglas de Firestore no pueden recorrer listas: controlan el autor, los campo
 
 Las fotos se achican en el dispositivo (`shrink-photo.ts`, 1600 px en JPEG) y se suben a Storage en `cooks/{cookId}/recipes/{recipeId}/` antes de crear el documento. `firebase/storage.rules` limita la carpeta a su dueño, 2 MB e imágenes; `firestore.rules` exige que cada URL de `photoUrls` apunte a esa carpeta. Se eligen con un `input type="file"`, que en iOS y Android ya ofrece cámara o galería sin plugin.
 
+El borrador de una publicación se guarda solo en el dispositivo, en IndexedDB y por cocinero, con sus fotos (puerto `RecipeDrafts`, adaptador `IndexedDbRecipeDrafts`). `RecipeDraftAutosave` lo recupera al abrir la pantalla y lo guarda mientras se escribe; `PublishRecipe` lo descarta al publicar.
+
 El cursor de paginación (`FeedCursor`) es opaco para el dominio: por dentro es el último documento de Firestore, pero nadie fuera de infraestructura lo sabe.
 
 ## Estado de pantalla

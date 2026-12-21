@@ -5,3 +5,13 @@ form {
   max-width: 640px;
   margin: 0 auto;
 }
+
+.draft-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 12px;
+  font-size: 0.9rem;
+  border-radius: 8px;
+  background: rgba(var(--ion-color-primary-rgb), 0.1);
+}
