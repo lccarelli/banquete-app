@@ -2,7 +2,12 @@ import { Likes } from '../domain/likes';
 import { Recipe, RecipeId } from '../domain/recipe';
 import { RecipeDocument } from './recipe-document';
 
-export function toRecipe(id: string, document: RecipeDocument, likedByMe: boolean): Recipe {
+export interface MyMarks {
+  readonly liked: boolean;
+  readonly saved: boolean;
+}
+
+export function toRecipe(id: string, document: RecipeDocument, mine: MyMarks): Recipe {
   return new Recipe(
     id as RecipeId,
     {
@@ -21,7 +26,8 @@ export function toRecipe(id: string, document: RecipeDocument, likedByMe: boolea
       displayName: document.author.displayName,
       avatarUrl: document.author.avatarUrl,
     },
-    new Likes(document.likeCount, likedByMe),
+    new Likes(document.likeCount, mine.liked),
     document.commentCount,
+    mine.saved,
   );
 }

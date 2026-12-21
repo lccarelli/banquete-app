@@ -4,7 +4,8 @@ Lo que quedó afuera a propósito o falta verificar. Cuando algo se resuelve, se
 
 ## Del TP2, todavía sin pasar
 
-- Recetas guardadas y compartidas.
+- Recetas compartidas.
+- Orden "más guardadas" en el feed: hace falta un contador de guardadas en la receta.
 - Buscador.
 - Notificaciones (la campanita).
 - Ingreso con Google.

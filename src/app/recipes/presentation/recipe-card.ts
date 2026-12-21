@@ -13,7 +13,14 @@ import {
   IonLabel,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { chatbubbleOutline, heart, heartOutline, trashOutline } from 'ionicons/icons';
+import {
+  bookmark,
+  bookmarkOutline,
+  chatbubbleOutline,
+  heart,
+  heartOutline,
+  trashOutline,
+} from 'ionicons/icons';
 import { Recipe } from '../domain/recipe';
 import { RecipeDetails } from './recipe-details';
 
@@ -41,9 +48,10 @@ export class RecipeCard {
   readonly full = input(false);
   readonly removable = input(false);
   readonly likeToggled = output<void>();
+  readonly saveToggled = output<void>();
   readonly removeRequested = output<void>();
 
   constructor() {
-    addIcons({ heart, heartOutline, chatbubbleOutline, trashOutline });
+    addIcons({ heart, heartOutline, chatbubbleOutline, bookmark, bookmarkOutline, trashOutline });
   }
 }

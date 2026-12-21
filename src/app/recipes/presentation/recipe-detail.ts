@@ -5,7 +5,9 @@ import { GetRecipe } from '../application/get-recipe.use-case';
 import { LikeRecipe } from '../application/like-recipe.use-case';
 import { CurrentCook } from '../application/ports/current-cook';
 import { RemoveRecipe } from '../application/remove-recipe.use-case';
+import { SaveRecipe } from '../application/save-recipe.use-case';
 import { UnlikeRecipe } from '../application/unlike-recipe.use-case';
+import { UnsaveRecipe } from '../application/unsave-recipe.use-case';
 import { Recipe } from '../domain/recipe';
 import { RecipeNotFound } from '../domain/recipe-not-found';
 import { Remover } from '../domain/remover';
@@ -25,6 +27,7 @@ const LOAD_ERROR = 'No pudimos traer la receta.';
         [full]="true"
         [removable]="current.canBeRemovedBy(remover())"
         (likeToggled)="toggleLike(current)"
+        (saveToggled)="toggleSave(current)"
         (removeRequested)="remove(current)"
       />
     } @else if (errorMessage(); as message) {
@@ -50,6 +53,8 @@ export class RecipeDetail implements OnInit {
   private readonly getRecipe = inject(GetRecipe);
   private readonly likeRecipe = inject(LikeRecipe);
   private readonly unlikeRecipe = inject(UnlikeRecipe);
+  private readonly saveRecipe = inject(SaveRecipe);
+  private readonly unsaveRecipe = inject(UnsaveRecipe);
   private readonly removeRecipe = inject(RemoveRecipe);
   private readonly currentCook = inject(CurrentCook);
   private readonly removedRecipes = inject(RemovedRecipes);
@@ -95,6 +100,13 @@ export class RecipeDetail implements OnInit {
     const updated = recipe.likes.givenByMe
       ? await this.unlikeRecipe.execute({ recipe })
       : await this.likeRecipe.execute({ recipe });
+    this.recipe.set(updated);
+  }
+
+  protected async toggleSave(recipe: Recipe): Promise<void> {
+    const updated = recipe.savedByMe
+      ? await this.unsaveRecipe.execute({ recipe })
+      : await this.saveRecipe.execute({ recipe });
     this.recipe.set(updated);
   }
 }

@@ -1,6 +1,8 @@
 import { Author } from './author';
 import { Likes } from './likes';
 import { RecipeBody } from './recipe-body';
+import { RecipeAlreadySaved } from './recipe-already-saved';
+import { RecipeNotSaved } from './recipe-not-saved';
 import { RecipeNotYours } from './recipe-not-yours';
 import { Remover } from './remover';
 
@@ -18,6 +20,7 @@ export class Recipe {
     readonly author: Author,
     readonly likes: Likes,
     readonly commentCount: number,
+    readonly savedByMe: boolean,
   ) {}
 
   canBeRemovedBy(remover: Remover | null): boolean {
@@ -31,14 +34,35 @@ export class Recipe {
   }
 
   like(): Recipe {
-    return this.withLikes(this.likes.add());
+    return this.with({ likes: this.likes.add() });
   }
 
   unlike(): Recipe {
-    return this.withLikes(this.likes.remove());
+    return this.with({ likes: this.likes.remove() });
   }
 
-  private withLikes(likes: Likes): Recipe {
-    return new Recipe(this.id, this.content, this.author, likes, this.commentCount);
+  save(): Recipe {
+    if (this.savedByMe) {
+      throw new RecipeAlreadySaved();
+    }
+    return this.with({ savedByMe: true });
+  }
+
+  unsave(): Recipe {
+    if (!this.savedByMe) {
+      throw new RecipeNotSaved();
+    }
+    return this.with({ savedByMe: false });
+  }
+
+  private with(changes: { likes?: Likes; savedByMe?: boolean }): Recipe {
+    return new Recipe(
+      this.id,
+      this.content,
+      this.author,
+      changes.likes ?? this.likes,
+      this.commentCount,
+      changes.savedByMe ?? this.savedByMe,
+    );
   }
 }

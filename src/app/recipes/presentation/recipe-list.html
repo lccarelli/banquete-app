@@ -1,11 +1,10 @@
 <section class="recipes">
-  <h2>Recetas</h2>
-
   @for (recipe of store.recipes(); track recipe.id) {
     <app-recipe-card
       [recipe]="recipe"
       [removable]="store.canRemove(recipe)"
       (likeToggled)="store.toggleLike(recipe)"
+      (saveToggled)="store.toggleSave(recipe)"
       (removeRequested)="remove(recipe)"
     />
   }
@@ -13,7 +12,7 @@
   @if (store.loading()) {
     <p class="state"><ion-spinner name="dots" /></p>
   } @else if (store.isEmpty()) {
-    <p class="state">Todavía no publicó recetas.</p>
+    <p class="state">{{ emptyMessage() }}</p>
   } @else if (store.hasMore()) {
     <ion-button fill="clear" expand="block" (click)="store.loadMore()">Cargar más</ion-button>
   }

@@ -20,12 +20,13 @@ const document: RecipeDocument = {
 
 describe('toRecipe', () => {
   it('builds the aggregate from the stored document', () => {
-    const recipe = toRecipe('recipe-1', document, true);
+    const recipe = toRecipe('recipe-1', document, { liked: true, saved: true });
 
     expect(recipe.id).toBe('recipe-1');
     expect(recipe.content.title).toBe('Mi primer pan');
     expect(recipe.author.displayName).toBe('Laura Carelli');
     expect(recipe.likes).toEqual(new Likes(7, true));
+    expect(recipe.savedByMe).toBe(true);
     expect(recipe.content.publishedAt.toISOString()).toBe('2026-11-01T12:00:00.000Z');
   });
 });

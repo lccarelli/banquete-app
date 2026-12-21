@@ -1,28 +1,26 @@
 import { Component, OnInit, inject, input } from '@angular/core';
 import { AlertController, IonButton, IonSpinner, IonToast } from '@ionic/angular';
-import { GetCookRecipes } from '../application/get-cook-recipes.use-case';
 import { Recipe } from '../domain/recipe';
 import { confirmRemoval } from './confirm-removal';
 import { RecipeCard } from './recipe-card';
-import { RecipeListStore } from './recipe-list.store';
+import { RecipeListStore, RecipeSource } from './recipe-list.store';
 
 @Component({
-  selector: 'app-cook-recipes',
+  selector: 'app-recipe-list',
   imports: [RecipeCard, IonButton, IonSpinner, IonToast],
   providers: [RecipeListStore],
-  templateUrl: './cook-recipes.html',
-  styleUrl: './cook-recipes.scss',
+  templateUrl: './recipe-list.html',
+  styleUrl: './recipe-list.scss',
 })
-export class CookRecipes implements OnInit {
+export class RecipeList implements OnInit {
   protected readonly store = inject(RecipeListStore);
-  private readonly getCookRecipes = inject(GetCookRecipes);
   private readonly alerts = inject(AlertController);
 
-  readonly username = input.required<string>();
+  readonly source = input.required<RecipeSource>();
+  readonly emptyMessage = input.required<string>();
 
   ngOnInit(): void {
-    const username = this.username();
-    void this.store.reload((after) => this.getCookRecipes.execute({ username, after }));
+    void this.store.reload(this.source());
   }
 
   protected async remove(recipe: Recipe): Promise<void> {

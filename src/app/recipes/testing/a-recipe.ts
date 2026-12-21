@@ -1,7 +1,9 @@
 import { Likes } from '../domain/likes';
 import { Recipe, RecipeId } from '../domain/recipe';
 
-export function aRecipe(overrides: { id?: string; likes?: Likes } = {}): Recipe {
+export function aRecipe(
+  overrides: { id?: string; likes?: Likes; savedByMe?: boolean } = {},
+): Recipe {
   return new Recipe(
     (overrides.id ?? 'recipe-1') as RecipeId,
     {
@@ -17,5 +19,6 @@ export function aRecipe(overrides: { id?: string; likes?: Likes } = {}): Recipe 
     { id: 'cook-laura', username: 'laura', displayName: 'Laura Carelli' },
     overrides.likes ?? new Likes(0, false),
     0,
+    overrides.savedByMe ?? false,
   );
 }

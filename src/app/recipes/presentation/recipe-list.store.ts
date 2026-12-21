@@ -3,7 +3,9 @@ import { DomainError } from '@shared/domain/domain-error';
 import { CurrentCook } from '../application/ports/current-cook';
 import { RemoveRecipe } from '../application/remove-recipe.use-case';
 import { LikeRecipe } from '../application/like-recipe.use-case';
+import { SaveRecipe } from '../application/save-recipe.use-case';
 import { UnlikeRecipe } from '../application/unlike-recipe.use-case';
+import { UnsaveRecipe } from '../application/unsave-recipe.use-case';
 import { Recipe } from '../domain/recipe';
 import { FeedCursor, RecipePage } from '../domain/recipe-page';
 import { Remover } from '../domain/remover';
@@ -11,6 +13,7 @@ import { RemovedRecipes } from './removed-recipes';
 
 const LOAD_ERROR = 'No pudimos traer las recetas.';
 const LIKE_ERROR = 'No pudimos guardar tu me gusta.';
+const SAVE_ERROR = 'No pudimos guardar la receta.';
 const REMOVE_ERROR = 'No pudimos borrar la receta.';
 
 export type RecipeSource = (after: FeedCursor | null) => Promise<RecipePage>;
@@ -19,6 +22,8 @@ export type RecipeSource = (after: FeedCursor | null) => Promise<RecipePage>;
 export class RecipeListStore {
   private readonly likeRecipe = inject(LikeRecipe);
   private readonly unlikeRecipe = inject(UnlikeRecipe);
+  private readonly saveRecipe = inject(SaveRecipe);
+  private readonly unsaveRecipe = inject(UnsaveRecipe);
   private readonly removeRecipe = inject(RemoveRecipe);
   private readonly currentCook = inject(CurrentCook);
   private readonly removedRecipes = inject(RemovedRecipes);
@@ -67,9 +72,20 @@ export class RecipeListStore {
       const updated = recipe.likes.givenByMe
         ? await this.unlikeRecipe.execute({ recipe })
         : await this.likeRecipe.execute({ recipe });
-      this.recipeList.update((recipes) => recipes.map((r) => (r.id === updated.id ? updated : r)));
+      this.replace(updated);
     } catch {
       this.errorMessage.set(LIKE_ERROR);
+    }
+  }
+
+  async toggleSave(recipe: Recipe): Promise<void> {
+    try {
+      const updated = recipe.savedByMe
+        ? await this.unsaveRecipe.execute({ recipe })
+        : await this.saveRecipe.execute({ recipe });
+      this.replace(updated);
+    } catch {
+      this.errorMessage.set(SAVE_ERROR);
     }
   }
 
@@ -88,5 +104,9 @@ export class RecipeListStore {
 
   dismissError(): void {
     this.errorMessage.set(null);
+  }
+
+  private replace(updated: Recipe): void {
+    this.recipeList.update((recipes) => recipes.map((r) => (r.id === updated.id ? updated : r)));
   }
 }

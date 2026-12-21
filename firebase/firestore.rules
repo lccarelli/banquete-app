@@ -134,6 +134,14 @@ service cloud.firestore {
       allow update: if isSelf(cookId)
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'bio', 'avatarUrl'])
         && isProfileEdit(request.resource.data);
+
+      match /saved/{recipeId} {
+        allow read, delete: if isSelf(cookId);
+        allow create: if isSelf(cookId)
+          && request.resource.data.keys().hasOnly(['savedAt'])
+          && request.resource.data.savedAt == request.time
+          && get(recipePath(recipeId)).data.removed == false;
+      }
     }
 
     match /usernames/{username} {

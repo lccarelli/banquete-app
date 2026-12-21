@@ -60,6 +60,14 @@
         {{ current.commentCount }}
       </ion-button>
     }
+    <ion-button
+      fill="clear"
+      [attr.aria-label]="current.savedByMe ? 'Quitar de guardadas' : 'Guardar receta'"
+      [attr.aria-pressed]="current.savedByMe"
+      (click)="saveToggled.emit()"
+    >
+      <ion-icon slot="icon-only" [name]="current.savedByMe ? 'bookmark' : 'bookmark-outline'" />
+    </ion-button>
     @if (removable()) {
       <ion-button
         class="remove"

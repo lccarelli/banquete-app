@@ -11,7 +11,9 @@ Banquete móvil es una app Ionic + Angular + Capacitor sobre Firebase (Auth, Fir
 | `comments` | Escribir, editar y listar los comentarios de una receta | Comment, CommentAuthor, CurrentCook |
 | `shared` | Núcleo compartido mínimo: `DomainError`, la conexión a Firebase, el autor con sesión y `FormSubmission` | |
 
-Un contexto **nunca** importa otro. Cada uno tiene su propio modelo: el autor de una receta es un `Author` en `recipes` y un `Cook` en `identity`, aunque los dos describan a la misma persona. La unión ocurre solo en la raíz de composición: `app.config.ts`, `app.routes.ts` y `shell/` (las pestañas; la página de la receta, que junta `RecipeDetail` de `recipes` con `CommentsSection` de `comments`; y las de perfil, que juntan `CookProfileHeader` de `identity` con `CookRecipes` de `recipes`, unidas por el nombre de usuario, que no cambia).
+Un contexto **nunca** importa otro. Cada uno tiene su propio modelo: el autor de una receta es un `Author` en `recipes` y un `Cook` en `identity`, aunque los dos describan a la misma persona. La unión ocurre solo en la raíz de composición: `app.config.ts`, `app.routes.ts` y `shell/` (las pestañas; la página de la receta, que junta `RecipeDetail` de `recipes` con `CommentsSection` de `comments`; y las de perfil, que juntan `CookProfileHeader` de `identity` con `RecipeList` de `recipes`, unidas por el nombre de usuario, que no cambia).
+
+Las recetas guardadas viven en `cooks/{uid}/saved/{recipeId}` con `savedAt`; solo las lee y escribe su dueño, y solo se guarda una receta publicada. Mi recetario las muestra en la solapa "Guardadas" y saltea las que después se borraron.
 
 ## Capas
 
