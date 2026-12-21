@@ -1,6 +1,6 @@
 @let current = recipe();
 <ion-card>
-  <ion-item lines="none">
+  <ion-item lines="none" detail="false" [routerLink]="['/recipes/cook', current.author.username]">
     <ion-avatar slot="start">
       <img [src]="current.author.avatarUrl ?? 'avatar.svg'" [alt]="current.author.displayName" />
     </ion-avatar>

@@ -4,7 +4,7 @@ Lo que quedó afuera a propósito o falta verificar. Cuando algo se resuelve, se
 
 ## Del TP2, todavía sin pasar
 
-- Perfil propio, editar perfil y perfil de otro cocinero.
+- Editar perfil.
 - Recetas guardadas y compartidas.
 - Buscador.
 - Notificaciones (la campanita).

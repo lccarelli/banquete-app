@@ -1,0 +1,21 @@
+@if (profile(); as cook) {
+  <header class="profile">
+    <ion-avatar>
+      <img [src]="cook.avatarUrl ?? 'avatar.svg'" [alt]="cook.displayName" />
+    </ion-avatar>
+    <h1>{{ cook.displayName }}</h1>
+    <p class="username">&#64;{{ cook.username }}</p>
+    @if (cook.bio) {
+      <p class="bio">{{ cook.bio }}</p>
+    }
+    @if (mine()) {
+      <div class="actions">
+        <ion-button fill="outline" size="small" color="medium" (click)="leave()">Salir</ion-button>
+      </div>
+    }
+  </header>
+} @else if (errorMessage(); as message) {
+  <p class="state">{{ message }}</p>
+} @else {
+  <p class="state"><ion-spinner name="dots" /></p>
+}

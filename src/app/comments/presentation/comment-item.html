@@ -1,7 +1,9 @@
 @let current = comment();
 <article class="comment">
   <header>
-    <strong>{{ current.author.displayName }}</strong>
+    <a class="author" [routerLink]="['/recipes/cook', current.author.username]">{{
+      current.author.displayName
+    }}</a>
     <span class="meta">
       {{ current.writtenAt | date: 'd MMM, HH:mm' }}
       @if (current.editedAt) {

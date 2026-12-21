@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { IonIcon, IonLabel, IonTabBar, IonTabButton, IonTabs } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { personCircleOutline, restaurantOutline } from 'ionicons/icons';
+import { bookOutline, restaurantOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-tabs',
@@ -14,8 +14,8 @@ import { personCircleOutline, restaurantOutline } from 'ionicons/icons';
           <ion-label>Recetas</ion-label>
         </ion-tab-button>
         <ion-tab-button tab="account">
-          <ion-icon name="person-circle-outline" />
-          <ion-label>Mi cuenta</ion-label>
+          <ion-icon name="book-outline" />
+          <ion-label>Mi recetario</ion-label>
         </ion-tab-button>
       </ion-tab-bar>
     </ion-tabs>
@@ -23,6 +23,6 @@ import { personCircleOutline, restaurantOutline } from 'ionicons/icons';
 })
 export class Tabs {
   constructor() {
-    addIcons({ restaurantOutline, personCircleOutline });
+    addIcons({ restaurantOutline, bookOutline });
   }
 }

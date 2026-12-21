@@ -21,6 +21,10 @@ export const routes: Routes = [
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'recipes' },
       {
+        path: 'recipes/cook/:username',
+        loadComponent: () => import('./shell/cook.page').then((m) => m.CookPage),
+      },
+      {
         path: 'recipes/:recipeId',
         loadComponent: () => import('./shell/recipe.page').then((m) => m.RecipePage),
       },
@@ -31,8 +35,7 @@ export const routes: Routes = [
       },
       {
         path: 'account',
-        loadComponent: () =>
-          import('@identity/presentation/account.page').then((m) => m.AccountPage),
+        loadComponent: () => import('./shell/my-recipe-book.page').then((m) => m.MyRecipeBookPage),
       },
     ],
   },

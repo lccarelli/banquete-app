@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import {
   InfiniteScrollCustomEvent,
   IonContent,
@@ -22,10 +22,11 @@ import {
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { add } from 'ionicons/icons';
+import { GetFeed } from '../application/get-feed.use-case';
 import { FeedOrder } from '../domain/feed-order';
 import { Recipe } from '../domain/recipe';
 import { confirmRemoval } from './confirm-removal';
-import { FeedStore } from './feed.store';
+import { RecipeListStore } from './recipe-list.store';
 import { PUBLISHED, PublishRecipePage } from './publish-recipe.page';
 import { RecipeCard } from './recipe-card';
 
@@ -52,12 +53,14 @@ import { RecipeCard } from './recipe-card';
     IonIcon,
     RecipeCard,
   ],
-  providers: [FeedStore],
+  providers: [RecipeListStore],
   templateUrl: './feed.page.html',
   styleUrl: './feed.page.scss',
 })
 export class FeedPage implements OnInit {
-  protected readonly store = inject(FeedStore);
+  protected readonly store = inject(RecipeListStore);
+  private readonly getFeed = inject(GetFeed);
+  protected readonly order = signal<FeedOrder>('newest');
   private readonly modals = inject(ModalController);
   private readonly alerts = inject(AlertController);
 
@@ -66,11 +69,12 @@ export class FeedPage implements OnInit {
   }
 
   ngOnInit(): void {
-    void this.store.reload();
+    void this.showFeed('newest');
   }
 
-  protected changeOrder(order: FeedOrder): void {
-    void this.store.reload(order);
+  protected showFeed(order: FeedOrder): Promise<void> {
+    this.order.set(order);
+    return this.store.reload((after) => this.getFeed.execute({ order, after }));
   }
 
   protected async compose(): Promise<void> {
@@ -78,7 +82,7 @@ export class FeedPage implements OnInit {
     await modal.present();
     const { role } = await modal.onWillDismiss();
     if (role === PUBLISHED) {
-      await this.store.reload('newest');
+      await this.showFeed('newest');
     }
   }
 

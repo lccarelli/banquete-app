@@ -9,8 +9,12 @@ export interface CookProfile {
   readonly displayName: string;
 }
 
-export interface Cook extends CookProfile {
+export interface PublicProfile extends CookProfile {
   readonly id: CookId;
+  readonly bio?: string;
   readonly avatarUrl?: string;
+}
+
+export interface Cook extends PublicProfile {
   readonly role: CookRole;
 }

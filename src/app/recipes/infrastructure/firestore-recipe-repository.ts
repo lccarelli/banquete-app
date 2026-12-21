@@ -1,5 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import {
+  QueryConstraint,
   QueryDocumentSnapshot,
   collection,
   doc,
@@ -48,16 +49,28 @@ export class FirestoreRecipeRepository implements RecipeRepository {
   private readonly auth = inject(FIREBASE_AUTH);
   private readonly photoStorage = inject(RecipePhotoStorage);
 
-  async findFeedPage(order: FeedOrder, after: FeedCursor | null): Promise<RecipePage> {
+  findFeedPage(order: FeedOrder, after: FeedCursor | null): Promise<RecipePage> {
+    return this.findPage([orderBy(SORT_FIELDS[order], 'desc')], after);
+  }
+
+  findByAuthor(username: string, after: FeedCursor | null): Promise<RecipePage> {
+    const byAuthor = [where('author.username', '==', username), orderBy('publishedAt', 'desc')];
+    return this.findPage(byAuthor, after);
+  }
+
+  private async findPage(
+    constraints: QueryConstraint[],
+    after: FeedCursor | null,
+  ): Promise<RecipePage> {
     const cursor = after ? [startAfter(after as unknown as QueryDocumentSnapshot)] : [];
-    const feedQuery = query(
+    const pageQuery = query(
       collection(this.firestore, 'recipes'),
       where('removed', '==', false),
-      orderBy(SORT_FIELDS[order], 'desc'),
+      ...constraints,
       ...cursor,
       limit(PAGE_SIZE + 1),
     );
-    const { docs } = await getDocs(feedQuery);
+    const { docs } = await getDocs(pageQuery);
     const pageDocs = docs.slice(0, PAGE_SIZE);
     const likedFlags = await Promise.all(pageDocs.map((snapshot) => this.isLikedByMe(snapshot.id)));
     return {

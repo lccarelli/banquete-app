@@ -5,6 +5,7 @@ import { FeedCursor, RecipePage } from './recipe-page';
 
 export abstract class RecipeRepository {
   abstract findFeedPage(order: FeedOrder, after: FeedCursor | null): Promise<RecipePage>;
+  abstract findByAuthor(username: string, after: FeedCursor | null): Promise<RecipePage>;
   abstract findById(id: RecipeId): Promise<Recipe | null>;
   abstract publish(recipe: NewRecipe): Promise<RecipeId>;
   abstract remove(id: RecipeId): Promise<void>;

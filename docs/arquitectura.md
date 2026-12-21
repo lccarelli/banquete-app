@@ -6,12 +6,12 @@ Banquete móvil es una app Ionic + Angular + Capacitor sobre Firebase (Auth, Fir
 
 | Contexto | Responsabilidad | Lenguaje |
 | --- | --- | --- |
-| `identity` | Crear la cuenta, ingresar, salir y recordar la sesión | Cook, Username, CookProfile |
+| `identity` | Crear la cuenta, ingresar, salir, recordar la sesión y mostrar el perfil de un cocinero | Cook, Username, CookProfile |
 | `recipes` | Publicar, recorrer el feed, ver una receta, dar o quitar el me gusta y borrar | Recipe, NewRecipe, Ingredient, PreparationStep, RecipeFacts, Likes, Author, FeedOrder |
 | `comments` | Escribir, editar y listar los comentarios de una receta | Comment, CommentAuthor, CurrentCook |
 | `shared` | Núcleo compartido mínimo: `DomainError`, la conexión a Firebase, el autor con sesión y `FormSubmission` | |
 
-Un contexto **nunca** importa otro. Cada uno tiene su propio modelo: el autor de una receta es un `Author` en `recipes` y un `Cook` en `identity`, aunque los dos describan a la misma persona. La unión ocurre solo en la raíz de composición: `app.config.ts`, `app.routes.ts` y `shell/` (las pestañas y la página de la receta, que junta `RecipeDetail` de `recipes` con `CommentsSection` de `comments`).
+Un contexto **nunca** importa otro. Cada uno tiene su propio modelo: el autor de una receta es un `Author` en `recipes` y un `Cook` en `identity`, aunque los dos describan a la misma persona. La unión ocurre solo en la raíz de composición: `app.config.ts`, `app.routes.ts` y `shell/` (las pestañas; la página de la receta, que junta `RecipeDetail` de `recipes` con `CommentsSection` de `comments`; y las de perfil, que juntan `CookProfileHeader` de `identity` con `CookRecipes` de `recipes`, unidas por el nombre de usuario, que no cambia).
 
 ## Capas
 
