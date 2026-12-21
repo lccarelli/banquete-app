@@ -11,6 +11,7 @@ import { describeFacts, describeIngredient } from './recipe-labels';
 })
 export class RecipeDetails {
   readonly recipe = input.required<Recipe>();
+  readonly open = input(false);
 
   protected readonly content = computed(() => this.recipe().content);
   protected readonly facts = computed(() => describeFacts(this.content().facts));

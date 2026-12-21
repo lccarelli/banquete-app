@@ -21,6 +21,9 @@
       "@recipes/*": [
         "./src/app/recipes/*"
       ],
+      "@comments/*": [
+        "./src/app/comments/*"
+      ],
       "@environments/*": [
         "./src/environments/*"
       ]

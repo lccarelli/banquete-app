@@ -1,0 +1,49 @@
+<section class="comments">
+  <h2>
+    Comentarios
+    @if (store.total() > 0) {
+      <span class="total">{{ store.total() }}</span>
+    }
+  </h2>
+
+  <form [formGroup]="form" (ngSubmit)="send()">
+    <ion-textarea
+      formControlName="text"
+      aria-label="Tu comentario"
+      placeholder="¿La probaste? Contá cómo te salió"
+      fill="outline"
+      [autoGrow]="true"
+      [counter]="true"
+      [maxlength]="maxLength"
+    />
+    @if (store.writing.errorMessage(); as message) {
+      <ion-note color="danger" role="alert">{{ message }}</ion-note>
+    }
+    <ion-button type="submit" size="small" [disabled]="store.writing.submitting()">
+      @if (store.writing.submitting()) {
+        <ion-spinner name="dots" />
+      } @else {
+        Comentar
+      }
+    </ion-button>
+  </form>
+
+  @for (comment of store.comments(); track comment.id) {
+    <app-comment-item
+      [comment]="comment"
+      [mine]="store.isMine(comment)"
+      (edited)="store.replace($event)"
+    />
+  }
+
+  @if (store.loadFailed()) {
+    <p class="state">No pudimos traer los comentarios.</p>
+    <ion-button fill="clear" expand="block" (click)="store.loadMore()">Reintentar</ion-button>
+  } @else if (store.loading()) {
+    <p class="state"><ion-spinner name="dots" /></p>
+  } @else if (store.comments().length === 0) {
+    <p class="state">Todavía no hay comentarios.</p>
+  } @else if (store.hasMore()) {
+    <ion-button fill="clear" expand="block" (click)="store.loadMore()">Cargar más</ion-button>
+  }
+</section>

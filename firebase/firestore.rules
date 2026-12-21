@@ -26,6 +26,22 @@ service cloud.firestore {
       return /databases/$(database)/documents/recipes/$(recipeId)/likes/$(request.auth.uid);
     }
 
+    function commentPath(recipeId, commentId) {
+      return /databases/$(database)/documents/recipes/$(recipeId)/comments/$(commentId);
+    }
+
+    function commentCountMovesWithNewComment(recipeId) {
+      let commentId = request.resource.data.lastCommentId;
+      return request.resource.data.commentCount == resource.data.commentCount + 1
+        && commentId is string
+        && !exists(commentPath(recipeId, commentId))
+        && existsAfter(commentPath(recipeId, commentId));
+    }
+
+    function isCommentText(text) {
+      return textUpTo(text, 500) && text.trim().size() > 0;
+    }
+
     function likeCountMovesWithMyLike(recipeId) {
       let delta = request.resource.data.likeCount - resource.data.likeCount;
       let likeBefore = exists(myLikePath(recipeId));
@@ -105,9 +121,26 @@ service cloud.firestore {
     match /recipes/{recipeId} {
       allow read: if signedIn();
       allow create: if signedIn() && isNewRecipe(recipeId, request.resource.data);
-      allow update: if signedIn()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likeCount'])
-        && likeCountMovesWithMyLike(recipeId);
+      allow update: if signedIn() && (
+        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likeCount'])
+          && likeCountMovesWithMyLike(recipeId))
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['commentCount', 'lastCommentId'])
+          && commentCountMovesWithNewComment(recipeId)));
+
+      match /comments/{commentId} {
+        allow read: if signedIn();
+        allow create: if signedIn()
+          && request.resource.data.keys().hasOnly(['text', 'author', 'writtenAt'])
+          && isCommentText(request.resource.data.text)
+          && request.resource.data.writtenAt == request.time
+          && isMeAsAuthor(request.resource.data.author)
+          && getAfter(recipePath(recipeId)).data.lastCommentId == commentId;
+        allow update: if signedIn()
+          && resource.data.author.id == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text', 'editedAt'])
+          && isCommentText(request.resource.data.text)
+          && request.resource.data.editedAt == request.time;
+      }
 
       match /likes/{cookId} {
         allow get: if isSelf(cookId);

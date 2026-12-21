@@ -15,7 +15,16 @@ ion-card-header {
   padding-bottom: 4px;
 }
 
+.title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
 .note {
+  white-space: pre-line;
+}
+
+.note.clamped {
   display: -webkit-box;
   overflow: hidden;
   -webkit-line-clamp: 3;

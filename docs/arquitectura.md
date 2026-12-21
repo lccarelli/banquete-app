@@ -8,9 +8,10 @@ Banquete móvil es una app Ionic + Angular + Capacitor sobre Firebase (Auth, Fir
 | --- | --- | --- |
 | `identity` | Crear la cuenta, ingresar, salir y recordar la sesión | Cook, Username, CookProfile |
 | `recipes` | Publicar, recorrer el feed y dar o quitar el me gusta | Recipe, NewRecipe, Ingredient, PreparationStep, RecipeFacts, Likes, Author, FeedOrder |
-| `shared` | Núcleo compartido mínimo: `DomainError`, la conexión a Firebase y `FormSubmission` | |
+| `comments` | Escribir, editar y listar los comentarios de una receta | Comment, CommentAuthor, CurrentCook |
+| `shared` | Núcleo compartido mínimo: `DomainError`, la conexión a Firebase, el autor con sesión y `FormSubmission` | |
 
-Un contexto **nunca** importa otro. Cada uno tiene su propio modelo: el autor de una receta es un `Author` en `recipes` y un `Cook` en `identity`, aunque los dos describan a la misma persona. La unión ocurre solo en la raíz de composición: `app.config.ts`, `app.routes.ts` y `shell/` (las pestañas).
+Un contexto **nunca** importa otro. Cada uno tiene su propio modelo: el autor de una receta es un `Author` en `recipes` y un `Cook` en `identity`, aunque los dos describan a la misma persona. La unión ocurre solo en la raíz de composición: `app.config.ts`, `app.routes.ts` y `shell/` (las pestañas y la página de la receta, que junta `RecipeDetail` de `recipes` con `CommentsSection` de `comments`).
 
 ## Capas
 
@@ -54,6 +55,8 @@ Las reglas de Firestore no pueden recorrer listas: controlan el autor, los campo
 Las fotos se achican en el dispositivo (`shrink-photo.ts`, 1600 px en JPEG) y se suben a Storage en `cooks/{cookId}/recipes/{recipeId}/` antes de crear el documento. `firebase/storage.rules` limita la carpeta a su dueño, 2 MB e imágenes; `firestore.rules` exige que cada URL de `photoUrls` apunte a esa carpeta. Se eligen con un `input type="file"`, que en iOS y Android ya ofrece cámara o galería sin plugin.
 
 El borrador de una publicación se guarda solo en el dispositivo, en IndexedDB y por cocinero, con sus fotos (puerto `RecipeDrafts`, adaptador `IndexedDbRecipeDrafts`). `RecipeDraftAutosave` lo recupera al abrir la pantalla y lo guarda mientras se escribe; `PublishRecipe` lo descarta al publicar.
+
+Un comentario nuevo suma uno a `commentCount` de la receta en el mismo batch y deja su id en `lastCommentId`: así la regla de la receta puede comprobar que el contador sube solo junto con un comentario que no existía.
 
 El cursor de paginación (`FeedCursor`) es opaco para el dominio: por dentro es el último documento de Firestore, pero nadie fuera de infraestructura lo sabe.
 

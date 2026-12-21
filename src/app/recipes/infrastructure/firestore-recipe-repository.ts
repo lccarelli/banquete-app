@@ -15,13 +15,14 @@ import {
   writeBatch,
 } from 'firebase/firestore';
 import { FIREBASE_AUTH, FIRESTORE } from '@shared/infrastructure/firebase';
+import { readSignedInAuthor, signedInCookId } from '@shared/infrastructure/signed-in-author';
 import { FeedOrder } from '../domain/feed-order';
 import { NewRecipe } from '../domain/new-recipe';
-import { RecipeId } from '../domain/recipe';
+import { Recipe, RecipeId } from '../domain/recipe';
 import { FeedCursor, RecipePage } from '../domain/recipe-page';
 import { RecipeRepository } from '../domain/recipe-repository';
 import { RecipePhotoStorage } from './recipe-photo-storage';
-import { AuthorDocument, RecipeDocument } from './recipe-document';
+import { RecipeDocument } from './recipe-document';
 import { toRecipe } from './to-recipe';
 import { toRecipeDocument } from './to-recipe-document';
 
@@ -57,8 +58,16 @@ export class FirestoreRecipeRepository implements RecipeRepository {
     };
   }
 
+  async findById(id: RecipeId): Promise<Recipe | null> {
+    const snapshot = await getDoc(doc(this.firestore, 'recipes', id));
+    if (!snapshot.exists()) {
+      return null;
+    }
+    return toRecipe(id, snapshot.data() as RecipeDocument, await this.isLikedByMe(id));
+  }
+
   async publish(recipe: NewRecipe): Promise<RecipeId> {
-    const author = await this.signedInAuthor();
+    const author = await readSignedInAuthor(this.firestore, this.auth);
     const reference = doc(collection(this.firestore, 'recipes'));
     const photoUrls = await this.photoStorage.upload(author.id, reference.id, recipe.photos);
     await setDoc(reference, toRecipeDocument(recipe, author, photoUrls));
@@ -84,20 +93,6 @@ export class FirestoreRecipeRepository implements RecipeRepository {
   }
 
   private likeRef(id: string) {
-    return doc(this.firestore, 'recipes', id, 'likes', this.signedInCookId());
-  }
-
-  private async signedInAuthor(): Promise<AuthorDocument> {
-    const id = this.signedInCookId();
-    const cook = (await getDoc(doc(this.firestore, 'cooks', id))).data() as AuthorDocument;
-    return { id, username: cook.username, displayName: cook.displayName };
-  }
-
-  private signedInCookId(): string {
-    const user = this.auth.currentUser;
-    if (!user) {
-      throw new Error('There is no signed-in cook');
-    }
-    return user.uid;
+    return doc(this.firestore, 'recipes', id, 'likes', signedInCookId(this.auth));
   }
 }

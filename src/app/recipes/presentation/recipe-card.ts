@@ -1,5 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, input, output } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import {
   IonAvatar,
   IonButton,
@@ -20,6 +21,7 @@ import { RecipeDetails } from './recipe-details';
   selector: 'app-recipe-card',
   imports: [
     DatePipe,
+    RouterLink,
     IonCard,
     IonCardHeader,
     IonCardTitle,
@@ -36,6 +38,7 @@ import { RecipeDetails } from './recipe-details';
 })
 export class RecipeCard {
   readonly recipe = input.required<Recipe>();
+  readonly full = input(false);
   readonly likeToggled = output<void>();
 
   constructor() {

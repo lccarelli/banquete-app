@@ -1,0 +1,39 @@
+@let current = comment();
+<article class="comment">
+  <header>
+    <strong>{{ current.author.displayName }}</strong>
+    <span class="meta">
+      {{ current.writtenAt | date: 'd MMM, HH:mm' }}
+      @if (current.editedAt) {
+        · editado
+      }
+    </span>
+    @if (mine() && !editing()) {
+      <ion-button class="edit" fill="clear" size="small" (click)="startEditing()">
+        Editar
+      </ion-button>
+    }
+  </header>
+
+  @if (editing()) {
+    <ion-textarea
+      [formControl]="text"
+      aria-label="Editar comentario"
+      fill="outline"
+      [autoGrow]="true"
+      [counter]="true"
+      [maxlength]="maxLength"
+    />
+    @if (submission.errorMessage(); as message) {
+      <ion-note color="danger" role="alert">{{ message }}</ion-note>
+    }
+    <div class="edit-actions">
+      <ion-button fill="clear" size="small" (click)="cancel()">Cancelar</ion-button>
+      <ion-button size="small" [disabled]="submission.submitting()" (click)="save()">
+        Guardar
+      </ion-button>
+    </div>
+  } @else {
+    <p class="text">{{ current.text }}</p>
+  }
+</article>

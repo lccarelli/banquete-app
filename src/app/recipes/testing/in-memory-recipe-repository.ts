@@ -16,6 +16,10 @@ export class InMemoryRecipeRepository implements RecipeRepository {
     return { recipes: this.recipes, next: null };
   }
 
+  async findById(id: RecipeId): Promise<Recipe | null> {
+    return this.recipes.find((recipe) => recipe.id === id) ?? null;
+  }
+
   async publish(recipe: NewRecipe): Promise<RecipeId> {
     this.published.push(recipe);
     return `recipe-published-${this.published.length}` as RecipeId;

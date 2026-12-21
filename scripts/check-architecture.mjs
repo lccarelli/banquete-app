@@ -10,6 +10,7 @@ const ALIASES = {
   '@shared/': join(APP, 'shared'),
   '@identity/': join(APP, 'identity'),
   '@recipes/': join(APP, 'recipes'),
+  '@comments/': join(APP, 'comments'),
   '@environments/': join(ROOT, 'src', 'environments'),
 };
 

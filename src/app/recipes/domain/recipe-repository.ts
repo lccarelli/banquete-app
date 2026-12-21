@@ -1,10 +1,11 @@
 import { FeedOrder } from './feed-order';
 import { NewRecipe } from './new-recipe';
-import { RecipeId } from './recipe';
+import { Recipe, RecipeId } from './recipe';
 import { FeedCursor, RecipePage } from './recipe-page';
 
 export abstract class RecipeRepository {
   abstract findFeedPage(order: FeedOrder, after: FeedCursor | null): Promise<RecipePage>;
+  abstract findById(id: RecipeId): Promise<Recipe | null>;
   abstract publish(recipe: NewRecipe): Promise<RecipeId>;
   abstract addLike(id: RecipeId): Promise<void>;
   abstract removeLike(id: RecipeId): Promise<void>;

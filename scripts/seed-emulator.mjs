@@ -40,6 +40,11 @@ const TARTA_DE_ACELGA = {
   ],
   facts: { yield: { amount: 6, per: 'servings' }, preparationMinutes: 60, cost: 2 },
 };
+const COMMENTS = [
+  '¡La probé y salió riquísima!',
+  'Le agregué nuez moscada.',
+  'Mi abuela la hacía igual.',
+];
 const EMPTY_BODY = { ingredients: [], steps: [], facts: {} };
 
 const app = initializeApp({ projectId: 'demo-banquete' });
@@ -67,6 +72,18 @@ async function seedRecipes() {
       author: { id: cook.uid, username: cook.username, displayName: cook.displayName },
       likeCount: (index * 7) % 11,
       commentCount: index % 4,
+    });
+    COMMENTS.slice(0, index % 4).forEach((text, position) => {
+      const commenter = COOKS[(index + 1) % COOKS.length];
+      batch.set(firestore.doc(`recipes/recipe-${index + 1}/comments/comment-${position + 1}`), {
+        text,
+        author: {
+          id: commenter.uid,
+          username: commenter.username,
+          displayName: commenter.displayName,
+        },
+        writtenAt: Timestamp.fromMillis(Date.now() - index * 3_600_000 + (position + 1) * 60_000),
+      });
     });
   });
   await batch.commit();

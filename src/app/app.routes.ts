@@ -21,6 +21,10 @@ export const routes: Routes = [
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'recipes' },
       {
+        path: 'recipes/:recipeId',
+        loadComponent: () => import('./shell/recipe.page').then((m) => m.RecipePage),
+      },
+      {
         path: 'recipes',
         loadChildren: () =>
           import('@recipes/presentation/recipes.routes').then((m) => m.recipesRoutes),

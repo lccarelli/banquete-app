@@ -1,5 +1,5 @@
 @if (hasDetails()) {
-  <ion-accordion-group>
+  <ion-accordion-group [value]="open() ? 'details' : undefined">
     <ion-accordion value="details">
       <ion-item slot="header" lines="none">
         <ion-label color="primary">Ver receta</ion-label>
