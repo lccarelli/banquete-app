@@ -36,4 +36,4 @@ npx cap open ios
 
 ## Arquitectura
 
-Ver [docs/arquitectura.md](docs/arquitectura.md).
+Ver [docs/arquitectura.md](docs/arquitectura.md). Lo que quedó afuera está en [docs/fuera-de-alcance.md](docs/fuera-de-alcance.md).
