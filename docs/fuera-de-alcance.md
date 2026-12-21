@@ -4,13 +4,33 @@ Lo que quedó afuera a propósito o falta verificar. Cuando algo se resuelve, se
 
 ## Del TP2, todavía sin pasar
 
-- Recetas compartidas.
-- Orden "más guardadas" en el feed: hace falta un contador de guardadas en la receta.
-- Buscador.
-- Notificaciones (la campanita).
+Relevado contra el código final del TP2 (rutas del front y módulos del back), no solo contra los documentos de planificación.
+
+Funcionalidades:
+
+- Recetas compartidas: elegir hasta 20 cocineros con un buscador, la solapa "Compartidas" con la marca "Nueva" y el contador de las que no viste.
+- Orden "más guardadas" y "más compartidas" en el feed: hace falta un contador de cada una en la receta.
+- Editar una receta propia (`publicaciones/:id/editar`).
+- Buscador de recetas.
+- Notificaciones (la campanita): comentario, me gusta y compartida, con leer, leer todas y borrar.
+- Avisos push en el dispositivo (en el TP2, Web Push; acá serían avisos nativos).
 - Ingreso con Google.
-- Dashboards de estadísticas y de usuarios.
 - Fotos por paso de la preparación (hasta 5 por paso y 20 por receta).
+- Registro completo: nombre, apellido, fecha de nacimiento, descripción y repetir la clave. Hoy pide correo, clave, usuario y nombre visible.
+- Ingresar con el nombre de usuario además del correo.
+
+Administración:
+
+- Dashboard de usuarios: listado, alta de usuarios con rol (incluida la cuenta docente), habilitar y deshabilitar. Un usuario deshabilitado no ingresa.
+- Dashboard de estadísticas: recetas por cocinero, comentarios por día y por receta, ingresos por usuario, visitas a perfiles y me gusta por día. Hace falta registrar ingresos y visitas.
+
+Propias de la web, a decidir si van en la app:
+
+- Inicio para invitados con recetas de ejemplo y la receta pública sin cuenta (`publico/:id`).
+- Home con tableros y el saludo.
+- Instalar la PWA y el aviso de versión nueva: en la app los reemplazan las tiendas.
+- Inglés además de español.
+- Webhook de notificaciones.
 
 ## Limitaciones conocidas
 
