@@ -12,6 +12,8 @@ import {
   serverTimestamp,
   setDoc,
   startAfter,
+  updateDoc,
+  where,
   writeBatch,
 } from 'firebase/firestore';
 import { FIREBASE_AUTH, FIRESTORE } from '@shared/infrastructure/firebase';
@@ -33,6 +35,13 @@ const SORT_FIELDS: Record<FeedOrder, keyof RecipeDocument> = {
   'most-liked': 'likeCount',
 };
 
+const nullWhenHidden = (error: { code?: string }): null => {
+  if (error.code === 'permission-denied') {
+    return null;
+  }
+  throw error;
+};
+
 @Injectable()
 export class FirestoreRecipeRepository implements RecipeRepository {
   private readonly firestore = inject(FIRESTORE);
@@ -43,6 +52,7 @@ export class FirestoreRecipeRepository implements RecipeRepository {
     const cursor = after ? [startAfter(after as unknown as QueryDocumentSnapshot)] : [];
     const feedQuery = query(
       collection(this.firestore, 'recipes'),
+      where('removed', '==', false),
       orderBy(SORT_FIELDS[order], 'desc'),
       ...cursor,
       limit(PAGE_SIZE + 1),
@@ -59,8 +69,8 @@ export class FirestoreRecipeRepository implements RecipeRepository {
   }
 
   async findById(id: RecipeId): Promise<Recipe | null> {
-    const snapshot = await getDoc(doc(this.firestore, 'recipes', id));
-    if (!snapshot.exists()) {
+    const snapshot = await getDoc(doc(this.firestore, 'recipes', id)).catch(nullWhenHidden);
+    if (!snapshot?.exists()) {
       return null;
     }
     return toRecipe(id, snapshot.data() as RecipeDocument, await this.isLikedByMe(id));
@@ -72,6 +82,13 @@ export class FirestoreRecipeRepository implements RecipeRepository {
     const photoUrls = await this.photoStorage.upload(author.id, reference.id, recipe.photos);
     await setDoc(reference, toRecipeDocument(recipe, author, photoUrls));
     return reference.id as RecipeId;
+  }
+
+  async remove(id: RecipeId): Promise<void> {
+    await updateDoc(doc(this.firestore, 'recipes', id), {
+      removed: true,
+      removedAt: serverTimestamp(),
+    });
   }
 
   async addLike(id: RecipeId): Promise<void> {

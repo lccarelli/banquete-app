@@ -16,6 +16,7 @@ export function toRecipe(id: string, document: RecipeDocument, likedByMe: boolea
       publishedAt: document.publishedAt.toDate(),
     },
     {
+      id: document.author.id,
       username: document.author.username,
       displayName: document.author.displayName,
       avatarUrl: document.author.avatarUrl,

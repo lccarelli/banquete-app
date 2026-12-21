@@ -14,7 +14,7 @@ export function aRecipe(overrides: { id?: string; likes?: Likes } = {}): Recipe 
       photoUrls: [],
       publishedAt: new Date(),
     },
-    { username: 'laura', displayName: 'Laura Carelli' },
+    { id: 'cook-laura', username: 'laura', displayName: 'Laura Carelli' },
     overrides.likes ?? new Likes(0, false),
     0,
   );

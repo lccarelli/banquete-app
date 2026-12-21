@@ -7,7 +7,7 @@ Banquete móvil es una app Ionic + Angular + Capacitor sobre Firebase (Auth, Fir
 | Contexto | Responsabilidad | Lenguaje |
 | --- | --- | --- |
 | `identity` | Crear la cuenta, ingresar, salir y recordar la sesión | Cook, Username, CookProfile |
-| `recipes` | Publicar, recorrer el feed y dar o quitar el me gusta | Recipe, NewRecipe, Ingredient, PreparationStep, RecipeFacts, Likes, Author, FeedOrder |
+| `recipes` | Publicar, recorrer el feed, ver una receta, dar o quitar el me gusta y borrar | Recipe, NewRecipe, Ingredient, PreparationStep, RecipeFacts, Likes, Author, FeedOrder |
 | `comments` | Escribir, editar y listar los comentarios de una receta | Comment, CommentAuthor, CurrentCook |
 | `shared` | Núcleo compartido mínimo: `DomainError`, la conexión a Firebase, el autor con sesión y `FormSubmission` | |
 
@@ -57,6 +57,8 @@ Las fotos se achican en el dispositivo (`shrink-photo.ts`, 1600 px en JPEG) y se
 El borrador de una publicación se guarda solo en el dispositivo, en IndexedDB y por cocinero, con sus fotos (puerto `RecipeDrafts`, adaptador `IndexedDbRecipeDrafts`). `RecipeDraftAutosave` lo recupera al abrir la pantalla y lo guarda mientras se escribe; `PublishRecipe` lo descarta al publicar.
 
 Un comentario nuevo suma uno a `commentCount` de la receta en el mismo batch y deja su id en `lastCommentId`: así la regla de la receta puede comprobar que el contador sube solo junto con un comentario que no existía.
+
+Borrar una receta es una baja: `removed` pasa a `true` con `removedAt`. Las reglas la esconden de toda lectura (el feed filtra `removed == false`, con índices compuestos en `firestore.indexes.json`) y la puede bajar quien la publicó o un cocinero con rol `admin`. `RemovedRecipes` avisa al feed guardado en memoria para que la saque sin recargar.
 
 El cursor de paginación (`FeedCursor`) es opaco para el dominio: por dentro es el último documento de Firestore, pero nadie fuera de infraestructura lo sabe.
 

@@ -18,7 +18,12 @@
   </ion-refresher>
 
   @for (recipe of store.recipes(); track recipe.id) {
-    <app-recipe-card [recipe]="recipe" (likeToggled)="store.toggleLike(recipe)" />
+    <app-recipe-card
+      [recipe]="recipe"
+      [removable]="store.canRemove(recipe)"
+      (likeToggled)="store.toggleLike(recipe)"
+      (removeRequested)="remove(recipe)"
+    />
   }
 
   @if (store.isEmpty()) {

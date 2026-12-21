@@ -19,5 +19,6 @@ export function toRecipeDocument(
     author,
     likeCount: 0,
     commentCount: 0,
+    removed: false,
   };
 }

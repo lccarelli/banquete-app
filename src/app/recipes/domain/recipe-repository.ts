@@ -7,6 +7,7 @@ export abstract class RecipeRepository {
   abstract findFeedPage(order: FeedOrder, after: FeedCursor | null): Promise<RecipePage>;
   abstract findById(id: RecipeId): Promise<Recipe | null>;
   abstract publish(recipe: NewRecipe): Promise<RecipeId>;
+  abstract remove(id: RecipeId): Promise<void>;
   abstract addLike(id: RecipeId): Promise<void>;
   abstract removeLike(id: RecipeId): Promise<void>;
 }

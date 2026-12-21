@@ -1,6 +1,8 @@
 import { Author } from './author';
 import { Likes } from './likes';
 import { RecipeBody } from './recipe-body';
+import { RecipeNotYours } from './recipe-not-yours';
+import { Remover } from './remover';
 
 export type RecipeId = string & { readonly brand: 'RecipeId' };
 
@@ -17,6 +19,16 @@ export class Recipe {
     readonly likes: Likes,
     readonly commentCount: number,
   ) {}
+
+  canBeRemovedBy(remover: Remover | null): boolean {
+    return remover !== null && (remover.isAdmin || remover.id === this.author.id);
+  }
+
+  assertRemovableBy(remover: Remover | null): void {
+    if (!this.canBeRemovedBy(remover)) {
+      throw new RecipeNotYours();
+    }
+  }
 
   like(): Recipe {
     return this.withLikes(this.likes.add());

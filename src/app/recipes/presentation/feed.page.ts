@@ -16,12 +16,15 @@ import {
   IonTitle,
   IonToast,
   IonToolbar,
+  AlertController,
   ModalController,
   RefresherCustomEvent,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { add } from 'ionicons/icons';
 import { FeedOrder } from '../domain/feed-order';
+import { Recipe } from '../domain/recipe';
+import { confirmRemoval } from './confirm-removal';
 import { FeedStore } from './feed.store';
 import { PUBLISHED, PublishRecipePage } from './publish-recipe.page';
 import { RecipeCard } from './recipe-card';
@@ -56,6 +59,7 @@ import { RecipeCard } from './recipe-card';
 export class FeedPage implements OnInit {
   protected readonly store = inject(FeedStore);
   private readonly modals = inject(ModalController);
+  private readonly alerts = inject(AlertController);
 
   constructor() {
     addIcons({ add });
@@ -75,6 +79,12 @@ export class FeedPage implements OnInit {
     const { role } = await modal.onWillDismiss();
     if (role === PUBLISHED) {
       await this.store.reload('newest');
+    }
+  }
+
+  protected async remove(recipe: Recipe): Promise<void> {
+    if (await confirmRemoval(this.alerts, recipe)) {
+      await this.store.remove(recipe);
     }
   }
 

@@ -15,6 +15,7 @@ export const aRecipeDocument = (overrides: Fields = {}): Fields => ({
   author: { id: 'ana', username: 'ana.cocina', displayName: 'Ana' },
   likeCount: 0,
   commentCount: 0,
+  removed: false,
   ...overrides,
 });
 

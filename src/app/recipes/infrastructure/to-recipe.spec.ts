@@ -15,6 +15,7 @@ const document: RecipeDocument = {
   author: { id: 'cook-1', username: 'laura', displayName: 'Laura Carelli' },
   likeCount: 7,
   commentCount: 2,
+  removed: false,
 };
 
 describe('toRecipe', () => {

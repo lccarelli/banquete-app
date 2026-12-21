@@ -60,5 +60,16 @@
         {{ current.commentCount }}
       </ion-button>
     }
+    @if (removable()) {
+      <ion-button
+        class="remove"
+        fill="clear"
+        color="medium"
+        aria-label="Borrar receta"
+        (click)="removeRequested.emit()"
+      >
+        <ion-icon slot="icon-only" name="trash-outline" />
+      </ion-button>
+    }
   </ion-card-content>
 </ion-card>

@@ -16,7 +16,7 @@ beforeEach(async () => {
   await environment.withSecurityRulesDisabled(async (context) => {
     const firestore = context.firestore();
     const batch = writeBatch(firestore);
-    batch.set(doc(firestore, 'recipes', RECIPE), { title: 'Tarta', likeCount: 0 });
+    batch.set(doc(firestore, 'recipes', RECIPE), { title: 'Tarta', likeCount: 0, removed: false });
     batch.set(doc(firestore, 'usernames', 'tomada'), { cookId: 'otra' });
     await batch.commit();
   });

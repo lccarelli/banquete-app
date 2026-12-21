@@ -4,7 +4,6 @@ Lo que quedó afuera a propósito o falta verificar. Cuando algo se resuelve, se
 
 ## Del TP2, todavía sin pasar
 
-- Borrar una receta propia, y un administrador cualquiera.
 - Perfil propio, editar perfil y perfil de otro cocinero.
 - Recetas guardadas y compartidas.
 - Buscador.
@@ -20,6 +19,8 @@ Lo que quedó afuera a propósito o falta verificar. Cuando algo se resuelve, se
 - **Contador del feed:** Ionic deja el feed guardado en memoria, así que al volver de una receta donde comentaste o diste me gusta, la tarjeta muestra el número viejo hasta recargar.
 - **GIF:** al achicar las fotos se pasan a JPEG, así que un GIF animado queda quieto.
 - **Avatar:** las recetas y los comentarios no guardan el avatar del autor.
+- **Administradores:** no hay pantalla para nombrar uno; el rol `admin` se pone a mano en `cooks/{uid}` desde la consola de Firebase. El seed no crea ninguno.
+- **Receta borrada:** sus fotos quedan en Storage y sus me gusta y comentarios en Firestore, ocultos junto con la receta.
 - **`firestore.rules`:** pasa las 130 líneas. El chequeo de arquitectura no revisa archivos `.rules` y Firestore no permite partirlas.
 
 ## Falta verificar

@@ -84,8 +84,18 @@ service cloud.firestore {
         && (urls.size() < 5 || isMyPhoto(recipeId, urls[4]));
     }
 
+    function isAdmin() {
+      return get(cookPath(request.auth.uid)).data.role == 'admin';
+    }
+
+    function isRemovalBy(recipe) {
+      return request.resource.data.removed == true
+        && request.resource.data.removedAt == request.time
+        && (recipe.author.id == request.auth.uid || isAdmin());
+    }
+
     function isNewRecipe(recipeId, recipe) {
-      let fields = ['kind', 'title', 'note', 'ingredients', 'steps', 'facts', 'photoUrls', 'publishedAt', 'author', 'likeCount', 'commentCount'];
+      let fields = ['kind', 'title', 'note', 'ingredients', 'steps', 'facts', 'photoUrls', 'publishedAt', 'author', 'likeCount', 'commentCount', 'removed'];
       return recipe.keys().hasOnly(fields)
         && recipe.kind in ['recipe', 'tip', 'experience']
         && textUpTo(recipe.title, 55)
@@ -93,6 +103,7 @@ service cloud.firestore {
         && recipe.publishedAt == request.time
         && recipe.likeCount == 0
         && recipe.commentCount == 0
+        && recipe.removed == false
         && isMeAsAuthor(recipe.author)
         && hasRecipeBody(recipe)
         && hasMyPhotos(recipeId, recipe.photoUrls);
@@ -119,13 +130,15 @@ service cloud.firestore {
     }
 
     match /recipes/{recipeId} {
-      allow read: if signedIn();
+      allow read: if signedIn() && resource.data.removed == false;
       allow create: if signedIn() && isNewRecipe(recipeId, request.resource.data);
-      allow update: if signedIn() && (
+      allow update: if signedIn() && resource.data.removed == false && (
         (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likeCount'])
           && likeCountMovesWithMyLike(recipeId))
         || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['commentCount', 'lastCommentId'])
-          && commentCountMovesWithNewComment(recipeId)));
+          && commentCountMovesWithNewComment(recipeId))
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['removed', 'removedAt'])
+          && isRemovalBy(resource.data)));
 
       match /comments/{commentId} {
         allow read: if signedIn();
@@ -137,6 +150,7 @@ service cloud.firestore {
           && getAfter(recipePath(recipeId)).data.lastCommentId == commentId;
         allow update: if signedIn()
           && resource.data.author.id == request.auth.uid
+          && get(recipePath(recipeId)).data.removed == false
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text', 'editedAt'])
           && isCommentText(request.resource.data.text)
           && request.resource.data.editedAt == request.time;

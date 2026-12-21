@@ -7,6 +7,7 @@ import { RecipeRepository } from '../domain/recipe-repository';
 export class InMemoryRecipeRepository implements RecipeRepository {
   readonly likedIds = new Set<RecipeId>();
   readonly published: NewRecipe[] = [];
+  readonly removedIds: RecipeId[] = [];
   readonly requestedPages: { order: FeedOrder; after: FeedCursor | null }[] = [];
 
   constructor(private readonly recipes: readonly Recipe[] = []) {}
@@ -23,6 +24,10 @@ export class InMemoryRecipeRepository implements RecipeRepository {
   async publish(recipe: NewRecipe): Promise<RecipeId> {
     this.published.push(recipe);
     return `recipe-published-${this.published.length}` as RecipeId;
+  }
+
+  async remove(id: RecipeId): Promise<void> {
+    this.removedIds.push(id);
   }
 
   async addLike(id: RecipeId): Promise<void> {

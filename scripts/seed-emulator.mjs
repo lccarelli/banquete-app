@@ -72,6 +72,7 @@ async function seedRecipes() {
       author: { id: cook.uid, username: cook.username, displayName: cook.displayName },
       likeCount: (index * 7) % 11,
       commentCount: index % 4,
+      removed: false,
     });
     COMMENTS.slice(0, index % 4).forEach((text, position) => {
       const commenter = COOKS[(index + 1) % COOKS.length];
