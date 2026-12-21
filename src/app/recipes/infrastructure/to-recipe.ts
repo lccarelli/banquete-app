@@ -12,7 +12,7 @@ export function toRecipe(id: string, document: RecipeDocument, likedByMe: boolea
       ingredients: document.ingredients,
       steps: document.steps,
       facts: document.facts,
-      coverUrl: document.coverUrl,
+      photoUrls: document.photoUrls,
       publishedAt: document.publishedAt.toDate(),
     },
     {

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ReactiveFormsModule } from '@angular/forms';
 import {
@@ -20,6 +20,7 @@ import {
 import { FormSubmission } from '@shared/presentation/form-submission';
 import { PublishRecipe } from '../application/publish-recipe.use-case';
 import { IngredientRows } from './ingredient-rows';
+import { PhotoPicker, SelectedPhoto } from './photo-picker';
 import { PreparationSteps } from './preparation-steps';
 import { newPublishRecipeForm, toPublishRecipeCommand } from './publish-recipe.form';
 import { RecipeFactsFields } from './recipe-facts-fields';
@@ -44,6 +45,7 @@ export const PUBLISHED = 'published';
     IonTextarea,
     IonNote,
     IonSpinner,
+    PhotoPicker,
     RecipeFactsFields,
     IngredientRows,
     PreparationSteps,
@@ -56,6 +58,7 @@ export class PublishRecipePage {
   private readonly modals = inject(ModalController);
 
   protected readonly form = newPublishRecipeForm();
+  protected readonly photos = signal<readonly SelectedPhoto[]>([]);
   protected readonly kindLabels = KIND_LABELS;
   protected readonly submission = new FormSubmission();
   protected readonly kind = toSignal(this.form.controls.kind.valueChanges, {
@@ -74,7 +77,12 @@ export class PublishRecipePage {
       return;
     }
     void this.submission.run(async () => {
-      const id = await this.publishRecipe.execute(toPublishRecipeCommand(this.form));
+      const id = await this.publishRecipe.execute(
+        toPublishRecipeCommand(
+          this.form,
+          this.photos().map((photo) => photo.content),
+        ),
+      );
       await this.modals.dismiss(id, PUBLISHED);
     });
   }

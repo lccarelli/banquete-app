@@ -8,6 +8,7 @@ const draft = (overrides: Partial<NewRecipe> = {}): NewRecipe => ({
   ingredients: [{ name: 'Acelga', quantity: 1, unit: 'kg' }],
   steps: [{ title: ' ', text: 'Hervir la acelga' }],
   facts: { yield: { amount: 6, per: 'servings' }, cost: 2 },
+  photos: [],
   ...overrides,
 });
 
@@ -74,5 +75,15 @@ describe('toNewRecipe', () => {
     expect(rejection({ facts: { cost: 5 } })).toThrow('El costo va de $ a $$$$');
     expect(rejection({ facts: { preparationMinutes: 1.5 } })).toThrow(InvalidRecipe);
     expect(rejection({ facts: { yield: { amount: 101, per: 'units' } } })).toThrow('rinde');
+  });
+
+  it('allows up to 5 photos of up to 2 MB in a known format', () => {
+    const photo = (bytes: number, type = 'image/jpeg') =>
+      new Blob([new Uint8Array(bytes)], { type });
+
+    expect(toNewRecipe(draft({ photos: Array(5).fill(photo(10)) })).photos).toHaveLength(5);
+    expect(rejection({ photos: Array(6).fill(photo(10)) })).toThrow('hasta 5 fotos');
+    expect(rejection({ photos: [photo(2 * 1024 * 1024 + 1)] })).toThrow('hasta 2 MB');
+    expect(rejection({ photos: [photo(10, 'image/heic')] })).toThrow('JPG, PNG, WEBP o GIF');
   });
 });

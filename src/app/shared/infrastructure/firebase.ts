@@ -7,6 +7,7 @@ import {
   initializeAuth,
 } from 'firebase/auth';
 import { Firestore, connectFirestoreEmulator, initializeFirestore } from 'firebase/firestore';
+import { FirebaseStorage, connectStorageEmulator, getStorage } from 'firebase/storage';
 
 export interface FirebaseSettings {
   readonly options: FirebaseOptions;
@@ -15,23 +16,28 @@ export interface FirebaseSettings {
 
 export const FIREBASE_AUTH = new InjectionToken<Auth>('FirebaseAuth');
 export const FIRESTORE = new InjectionToken<Firestore>('Firestore');
+export const FIREBASE_STORAGE = new InjectionToken<FirebaseStorage>('FirebaseStorage');
 
 const EMULATOR_HOST = 'localhost';
 const AUTH_EMULATOR_PORT = 9099;
 const FIRESTORE_EMULATOR_PORT = 8080;
+const STORAGE_EMULATOR_PORT = 9199;
 
 export function provideFirebase(settings: FirebaseSettings): EnvironmentProviders {
   const app = initializeApp(settings.options);
   const auth = initializeAuth(app, { persistence: indexedDBLocalPersistence });
   const firestore = initializeFirestore(app, { ignoreUndefinedProperties: true });
+  const storage = getStorage(app);
   if (settings.useEmulators) {
     connectAuthEmulator(auth, `http://${EMULATOR_HOST}:${AUTH_EMULATOR_PORT}`, {
       disableWarnings: true,
     });
     connectFirestoreEmulator(firestore, EMULATOR_HOST, FIRESTORE_EMULATOR_PORT);
+    connectStorageEmulator(storage, EMULATOR_HOST, STORAGE_EMULATOR_PORT);
   }
   return makeEnvironmentProviders([
     { provide: FIREBASE_AUTH, useValue: auth },
     { provide: FIRESTORE, useValue: firestore },
+    { provide: FIREBASE_STORAGE, useValue: storage },
   ]);
 }

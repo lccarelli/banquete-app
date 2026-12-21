@@ -2,7 +2,7 @@
 
 App de Banquete para iOS y Android: recetas de todos los días.
 
-Ionic 9 · Angular 22 · Capacitor 9 · Firebase (Auth y Firestore) · Vitest
+Ionic 9 · Angular 22 · Capacitor 9 · Firebase (Auth, Firestore y Storage) · Vitest
 
 ## Correr en local
 

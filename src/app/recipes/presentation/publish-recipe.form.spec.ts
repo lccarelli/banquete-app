@@ -5,7 +5,7 @@ describe('toPublishRecipeCommand', () => {
     const form = newPublishRecipeForm();
     form.patchValue({ title: 'Flan', note: 'Baño María', facts: { yieldAmount: 8, cost: 2 } });
 
-    const command = toPublishRecipeCommand(form);
+    const command = toPublishRecipeCommand(form, []);
 
     expect(command.ingredients).toEqual([]);
     expect(command.steps).toEqual([]);
@@ -22,7 +22,7 @@ describe('toPublishRecipeCommand', () => {
     form.patchValue({ kind: 'tip', title: 'Arroz suelto', note: 'Lavalo' });
     form.controls.ingredients.at(0).patchValue({ name: 'Arroz', quantity: 1 });
 
-    const command = toPublishRecipeCommand(form);
+    const command = toPublishRecipeCommand(form, []);
 
     expect(command).toEqual({
       kind: 'tip',
@@ -31,6 +31,7 @@ describe('toPublishRecipeCommand', () => {
       ingredients: [],
       steps: [],
       facts: {},
+      photos: [],
     });
   });
 });

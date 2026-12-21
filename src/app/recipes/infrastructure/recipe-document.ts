@@ -1,5 +1,5 @@
 import { FieldValue, Timestamp } from 'firebase/firestore';
-import { NewRecipe } from '../domain/new-recipe';
+import { RecipeBody } from '../domain/recipe-body';
 
 export interface AuthorDocument {
   readonly id: string;
@@ -8,8 +8,8 @@ export interface AuthorDocument {
   readonly avatarUrl?: string;
 }
 
-export interface RecipeDocument extends NewRecipe {
-  readonly coverUrl?: string;
+export interface RecipeDocument extends RecipeBody {
+  readonly photoUrls: readonly string[];
   readonly publishedAt: Timestamp;
   readonly author: AuthorDocument;
   readonly likeCount: number;

@@ -1,6 +1,7 @@
 import { RulesTestEnvironment, assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
-import { addDoc, collection, doc, serverTimestamp, setDoc } from 'firebase/firestore';
+import { addDoc, collection } from 'firebase/firestore';
 import { afterAll, beforeAll, beforeEach, describe, it } from 'vitest';
+import { aRecipeDocument, seedAna } from './recipe-fixtures';
 import { startRulesTestEnvironment } from './rules-test-environment';
 
 let environment: RulesTestEnvironment;
@@ -10,30 +11,14 @@ beforeAll(async () => {
 });
 
 beforeEach(async () => {
-  await environment.clearFirestore();
-  await environment.withSecurityRulesDisabled(async (context) => {
-    const cook = { username: 'ana.cocina', displayName: 'Ana', role: 'cook' };
-    await setDoc(doc(context.firestore(), 'cooks', 'ana'), cook);
-  });
+  await seedAna(environment);
 });
 
 afterAll(async () => {
   await environment.cleanup();
 });
 
-const recipe = (overrides: Record<string, unknown> = {}) => ({
-  kind: 'recipe',
-  title: 'Tarta de acelga',
-  note: 'La de mi abuela',
-  ingredients: [{ name: 'Acelga', quantity: 1, unit: 'kg' }],
-  steps: [{ text: 'Hervir la acelga' }],
-  facts: { cost: 2 },
-  publishedAt: serverTimestamp(),
-  author: { id: 'ana', username: 'ana.cocina', displayName: 'Ana' },
-  likeCount: 0,
-  commentCount: 0,
-  ...overrides,
-});
+const recipe = aRecipeDocument;
 
 const publishAs = (cookId: string, overrides: Record<string, unknown> = {}) =>
   addDoc(

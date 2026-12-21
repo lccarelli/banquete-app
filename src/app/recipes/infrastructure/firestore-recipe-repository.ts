@@ -20,6 +20,7 @@ import { NewRecipe } from '../domain/new-recipe';
 import { RecipeId } from '../domain/recipe';
 import { FeedCursor, RecipePage } from '../domain/recipe-page';
 import { RecipeRepository } from '../domain/recipe-repository';
+import { RecipePhotoStorage } from './recipe-photo-storage';
 import { AuthorDocument, RecipeDocument } from './recipe-document';
 import { toRecipe } from './to-recipe';
 import { toRecipeDocument } from './to-recipe-document';
@@ -35,6 +36,7 @@ const SORT_FIELDS: Record<FeedOrder, keyof RecipeDocument> = {
 export class FirestoreRecipeRepository implements RecipeRepository {
   private readonly firestore = inject(FIRESTORE);
   private readonly auth = inject(FIREBASE_AUTH);
+  private readonly photoStorage = inject(RecipePhotoStorage);
 
   async findFeedPage(order: FeedOrder, after: FeedCursor | null): Promise<RecipePage> {
     const cursor = after ? [startAfter(after as unknown as QueryDocumentSnapshot)] : [];
@@ -56,8 +58,10 @@ export class FirestoreRecipeRepository implements RecipeRepository {
   }
 
   async publish(recipe: NewRecipe): Promise<RecipeId> {
+    const author = await this.signedInAuthor();
     const reference = doc(collection(this.firestore, 'recipes'));
-    await setDoc(reference, toRecipeDocument(recipe, await this.signedInAuthor()));
+    const photoUrls = await this.photoStorage.upload(author.id, reference.id, recipe.photos);
+    await setDoc(reference, toRecipeDocument(recipe, author, photoUrls));
     return reference.id as RecipeId;
   }
 

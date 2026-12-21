@@ -4,7 +4,7 @@ import { RecipeRepository } from '../domain/recipe-repository';
 import { InMemoryRecipeRepository } from '../testing/in-memory-recipe-repository';
 import { PublishRecipe } from './publish-recipe.use-case';
 
-const tip = { kind: 'tip', ingredients: [], steps: [], facts: {} } as const;
+const tip = { kind: 'tip', ingredients: [], steps: [], facts: {}, photos: [] } as const;
 
 describe('PublishRecipe', () => {
   let repository: InMemoryRecipeRepository;

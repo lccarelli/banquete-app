@@ -1,0 +1,31 @@
+<section class="photos">
+  @for (photo of photos(); track photo.previewUrl; let first = $first) {
+    <figure>
+      <img [src]="photo.previewUrl" alt="Foto elegida" />
+      @if (first) {
+        <figcaption>Portada</figcaption>
+      }
+      <ion-button
+        class="remove"
+        fill="clear"
+        size="small"
+        aria-label="Quitar foto"
+        (click)="remove(photo)"
+      >
+        <ion-icon slot="icon-only" name="close-circle" />
+      </ion-button>
+    </figure>
+  }
+  @if (photos().length < maxPhotos) {
+    <label class="add">
+      @if (preparing()) {
+        <ion-spinner name="dots" />
+      } @else {
+        <ion-icon name="camera-outline" />
+        <span>{{ photos().length === 0 ? 'Sumar fotos' : 'Otra foto' }}</span>
+      }
+      <input #picker type="file" accept="image/*" multiple (change)="add(picker)" />
+    </label>
+  }
+</section>
+<p class="hint">Hasta {{ maxPhotos }} fotos tuyas. La primera es la portada.</p>

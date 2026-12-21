@@ -1,6 +1,6 @@
 # Arquitectura
 
-Banquete móvil es una app Ionic + Angular + Capacitor sobre Firebase (Auth y Firestore), sin servidor propio. Se organiza por **contextos delimitados** y, dentro de cada uno, por **capas**. Cada caso de uso vive en su propio archivo.
+Banquete móvil es una app Ionic + Angular + Capacitor sobre Firebase (Auth, Firestore y Storage), sin servidor propio. Se organiza por **contextos delimitados** y, dentro de cada uno, por **capas**. Cada caso de uso vive en su propio archivo.
 
 ## Contextos
 
@@ -50,6 +50,8 @@ Los repositorios de agregados van en `domain/`. Los demás servicios externos (c
 Los documentos de Firestore (`RecipeDocument`, `CookDocument`) se traducen al dominio en un solo lugar: `infrastructure/to-*.ts`. Los errores de Firebase se traducen a errores del dominio en `to-domain-error.ts`.
 
 Las reglas de Firestore no pueden recorrer listas: controlan el autor, los campos, los textos, los topes de 40 ingredientes y pasos y que solo una receta lleve cuerpo. Cada ingrediente y cada paso los valida el dominio (`toNewRecipe`).
+
+Las fotos se achican en el dispositivo (`shrink-photo.ts`, 1600 px en JPEG) y se suben a Storage en `cooks/{cookId}/recipes/{recipeId}/` antes de crear el documento. `firebase/storage.rules` limita la carpeta a su dueño, 2 MB e imágenes; `firestore.rules` exige que cada URL de `photoUrls` apunte a esa carpeta. Se eligen con un `input type="file"`, que en iOS y Android ya ofrece cámara o galería sin plugin.
 
 El cursor de paginación (`FeedCursor`) es opaco para el dominio: por dentro es el último documento de Firestore, pero nadie fuera de infraestructura lo sabe.
 

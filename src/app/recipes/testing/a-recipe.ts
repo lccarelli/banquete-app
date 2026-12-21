@@ -11,6 +11,7 @@ export function aRecipe(overrides: { id?: string; likes?: Likes } = {}): Recipe 
       ingredients: [],
       steps: [],
       facts: {},
+      photoUrls: [],
       publishedAt: new Date(),
     },
     { username: 'laura', displayName: 'Laura Carelli' },

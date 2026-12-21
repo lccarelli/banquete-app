@@ -62,6 +62,7 @@ async function seedRecipes() {
       title,
       note,
       ...(index === 0 ? TARTA_DE_ACELGA : EMPTY_BODY),
+      photoUrls: [],
       publishedAt: Timestamp.fromMillis(Date.now() - index * 3_600_000),
       author: { id: cook.uid, username: cook.username, displayName: cook.displayName },
       likeCount: (index * 7) % 11,

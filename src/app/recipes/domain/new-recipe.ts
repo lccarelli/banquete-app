@@ -1,17 +1,13 @@
-import { Ingredient, toIngredient } from './ingredient';
+import { toIngredient } from './ingredient';
 import { InvalidRecipe } from './invalid-recipe';
-import { PreparationStep, toPreparationStep } from './preparation-step';
-import { RecipeFacts, hasFacts, toRecipeFacts } from './recipe-facts';
-import { RecipeKind } from './recipe-kind';
+import { toPreparationStep } from './preparation-step';
+import { RecipeBody } from './recipe-body';
+import { hasFacts, toRecipeFacts } from './recipe-facts';
+import { toRecipePhotos } from './recipe-photos';
 import { requiredText } from './required-text';
 
-export interface NewRecipe {
-  readonly kind: RecipeKind;
-  readonly title: string;
-  readonly note: string;
-  readonly ingredients: readonly Ingredient[];
-  readonly steps: readonly PreparationStep[];
-  readonly facts: RecipeFacts;
+export interface NewRecipe extends RecipeBody {
+  readonly photos: readonly Blob[];
 }
 
 const TITLE_MAX_LENGTH = 55;
@@ -39,5 +35,6 @@ export function toNewRecipe(draft: NewRecipe): NewRecipe {
     ingredients: draft.ingredients.map((ingredient, index) => toIngredient(ingredient, index + 1)),
     steps: draft.steps.map((step, index) => toPreparationStep(step, index + 1)),
     facts: toRecipeFacts(draft.facts),
+    photos: toRecipePhotos(draft.photos),
   };
 }

@@ -11,7 +11,7 @@
     "check": "npm run check:architecture && npm test && npm run test:rules && npm run build",
     "emulators": "firebase emulators:start --project demo-banquete",
     "seed": "node scripts/seed-emulator.mjs",
-    "test:rules": "firebase emulators:exec --only firestore --project demo-banquete \"vitest run --config vitest.rules.config.mts\""
+    "test:rules": "firebase emulators:exec --only firestore,storage --project demo-banquete \"vitest run --config vitest.rules.config.mts\""
   },
   "private": true,
   "packageManager": "npm@11.17.0",

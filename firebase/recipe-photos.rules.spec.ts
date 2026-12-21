@@ -1,0 +1,98 @@
+import { RulesTestEnvironment, assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
+import { doc, setDoc } from 'firebase/firestore';
+import { afterAll, beforeAll, beforeEach, describe, it } from 'vitest';
+import { aRecipeDocument, seedAna } from './recipe-fixtures';
+import { startRulesTestEnvironment } from './rules-test-environment';
+
+let environment: RulesTestEnvironment;
+
+beforeAll(async () => {
+  environment = await startRulesTestEnvironment();
+});
+
+beforeEach(async () => {
+  await seedAna(environment);
+});
+
+afterAll(async () => {
+  await environment.cleanup();
+});
+
+const BUCKET = 'http://localhost:9199/v0/b/demo-banquete.appspot.com/o';
+const photoUrl = (cookId: string, recipeId: string, name = 'photo-1') =>
+  `${BUCKET}/cooks%2F${cookId}%2Frecipes%2F${recipeId}%2F${name}?alt=media&token=abc`;
+
+const publishWithPhotos = (photoUrls: string[]) =>
+  setDoc(
+    doc(environment.authenticatedContext('ana').firestore(), 'recipes', 'budin'),
+    aRecipeDocument({ photoUrls }),
+  );
+
+let uploadCount = 0;
+let photoPath = '';
+
+beforeEach(() => {
+  uploadCount += 1;
+  photoPath = `cooks/ana/recipes/budin/photo-${uploadCount}`;
+});
+
+const upload = (cookId: string, bytes: number, contentType = 'image/jpeg') =>
+  environment
+    .authenticatedContext(cookId)
+    .storage()
+    .ref(photoPath)
+    .put(new Uint8Array(bytes), { contentType });
+
+describe('recipe photo links', () => {
+  it('lets a cook link up to 5 of their own photos for that recipe', async () => {
+    const photos = [1, 2, 3, 4, 5].map((n) => photoUrl('ana', 'budin', `photo-${n}`));
+
+    await assertSucceeds(publishWithPhotos(photos));
+  });
+
+  it('rejects a sixth photo', async () => {
+    const photos = [1, 2, 3, 4, 5, 6].map((n) => photoUrl('ana', 'budin', `photo-${n}`));
+
+    await assertFails(publishWithPhotos(photos));
+  });
+
+  it('rejects photos of another cook or another recipe', async () => {
+    await assertFails(publishWithPhotos([photoUrl('juan', 'budin')]));
+    await assertFails(publishWithPhotos([photoUrl('ana', 'budin'), photoUrl('ana', 'flan')]));
+  });
+
+  it('rejects links outside the photo storage', async () => {
+    await assertFails(publishWithPhotos(['https://example.com/budin.jpg']));
+  });
+});
+
+describe('recipe photo uploads', () => {
+  it('lets a cook upload an image of up to 2 MB into their own folder', async () => {
+    await assertSucceeds(upload('ana', 2 * 1024 * 1024));
+  });
+
+  it('rejects uploads into the folder of another cook', async () => {
+    await assertFails(upload('juan', 1024));
+  });
+
+  it('rejects files over 2 MB or that are not images', async () => {
+    await assertFails(upload('ana', 2 * 1024 * 1024 + 1));
+    await assertFails(upload('ana', 1024, 'application/pdf'));
+  });
+
+  it('does not let a photo be replaced', async () => {
+    await upload('ana', 1024);
+
+    await assertFails(upload('ana', 1024));
+  });
+
+  it('shows photos only to signed-in cooks', async () => {
+    await upload('ana', 1024);
+    const photo = photoPath;
+
+    await assertFails(environment.unauthenticatedContext().storage().ref(photo).getMetadata());
+    await assertSucceeds(
+      environment.authenticatedContext('juan').storage().ref(photo).getMetadata(),
+    );
+  });
+});

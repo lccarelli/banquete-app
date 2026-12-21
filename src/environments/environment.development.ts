@@ -6,6 +6,7 @@ export const environment: { firebase: FirebaseSettings } = {
       apiKey: 'demo-api-key',
       authDomain: 'demo-banquete.firebaseapp.com',
       projectId: 'demo-banquete',
+      storageBucket: 'demo-banquete.appspot.com',
     },
     useEmulators: true,
   },

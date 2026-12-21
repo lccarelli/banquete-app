@@ -54,8 +54,22 @@ service cloud.firestore {
           || (recipe.ingredients.size() == 0 && recipe.steps.size() == 0 && recipe.facts.size() == 0));
     }
 
-    function isNewRecipe(recipe) {
-      let fields = ['kind', 'title', 'note', 'ingredients', 'steps', 'facts', 'publishedAt', 'author', 'likeCount', 'commentCount'];
+    function isMyPhoto(recipeId, url) {
+      let folder = 'cooks%2F' + request.auth.uid + '%2Frecipes%2F' + recipeId + '%2F';
+      return url is string && url.matches('https?://[^?]+/o/' + folder + '[^/?]+[?]alt=media.*');
+    }
+
+    function hasMyPhotos(recipeId, urls) {
+      return urls is list && urls.size() <= 5
+        && (urls.size() < 1 || isMyPhoto(recipeId, urls[0]))
+        && (urls.size() < 2 || isMyPhoto(recipeId, urls[1]))
+        && (urls.size() < 3 || isMyPhoto(recipeId, urls[2]))
+        && (urls.size() < 4 || isMyPhoto(recipeId, urls[3]))
+        && (urls.size() < 5 || isMyPhoto(recipeId, urls[4]));
+    }
+
+    function isNewRecipe(recipeId, recipe) {
+      let fields = ['kind', 'title', 'note', 'ingredients', 'steps', 'facts', 'photoUrls', 'publishedAt', 'author', 'likeCount', 'commentCount'];
       return recipe.keys().hasOnly(fields)
         && recipe.kind in ['recipe', 'tip', 'experience']
         && textUpTo(recipe.title, 55)
@@ -64,7 +78,8 @@ service cloud.firestore {
         && recipe.likeCount == 0
         && recipe.commentCount == 0
         && isMeAsAuthor(recipe.author)
-        && hasRecipeBody(recipe);
+        && hasRecipeBody(recipe)
+        && hasMyPhotos(recipeId, recipe.photoUrls);
     }
 
     match /cooks/{cookId} {
@@ -89,7 +104,7 @@ service cloud.firestore {
 
     match /recipes/{recipeId} {
       allow read: if signedIn();
-      allow create: if signedIn() && isNewRecipe(request.resource.data);
+      allow create: if signedIn() && isNewRecipe(recipeId, request.resource.data);
       allow update: if signedIn()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likeCount'])
         && likeCountMovesWithMyLike(recipeId);

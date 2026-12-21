@@ -41,6 +41,8 @@
       errorText="Poné un nombre de hasta 55 caracteres"
     />
 
+    <app-photo-picker [(photos)]="photos" />
+
     @if (kind() === 'recipe') {
       <app-recipe-facts-fields [facts]="form.controls.facts" />
       <app-ingredient-rows [ingredients]="form.controls.ingredients" />

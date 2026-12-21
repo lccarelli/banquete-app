@@ -10,8 +10,16 @@
     </ion-label>
   </ion-item>
 
-  @if (current.content.coverUrl; as coverUrl) {
-    <img class="cover" [src]="coverUrl" [alt]="current.content.title" loading="lazy" />
+  @if (current.content.photoUrls.length > 0) {
+    <div class="photos">
+      @for (url of current.content.photoUrls; track url; let position = $index) {
+        <img
+          [src]="url"
+          [alt]="current.content.title + ', foto ' + (position + 1)"
+          loading="lazy"
+        />
+      }
+    </div>
   }
 
   <ion-card-header>

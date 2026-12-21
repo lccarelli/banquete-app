@@ -10,6 +10,7 @@ const document: RecipeDocument = {
   ingredients: [],
   steps: [],
   facts: {},
+  photoUrls: [],
   publishedAt: Timestamp.fromDate(new Date('2026-11-01T12:00:00.000Z')),
   author: { id: 'cook-1', username: 'laura', displayName: 'Laura Carelli' },
   likeCount: 7,

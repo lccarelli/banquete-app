@@ -48,9 +48,12 @@ export type PublishRecipeForm = ReturnType<typeof newPublishRecipeForm>;
 
 const optional = (value: number | null): number | undefined => value ?? undefined;
 
-export function toPublishRecipeCommand(form: PublishRecipeForm): PublishRecipeCommand {
+export function toPublishRecipeCommand(
+  form: PublishRecipeForm,
+  photos: readonly Blob[],
+): PublishRecipeCommand {
   const value = form.getRawValue();
-  const base = { kind: value.kind, title: value.title, note: value.note };
+  const base = { kind: value.kind, title: value.title, note: value.note, photos };
   if (value.kind !== 'recipe') {
     return { ...base, ingredients: [], steps: [], facts: {} };
   }
