@@ -6,7 +6,7 @@ Banquete móvil es una app Ionic + Angular + Capacitor sobre Firebase (Auth, Fir
 
 | Contexto | Responsabilidad | Lenguaje |
 | --- | --- | --- |
-| `identity` | Crear la cuenta, ingresar, salir, recordar la sesión y mostrar el perfil de un cocinero | Cook, Username, CookProfile |
+| `identity` | Crear la cuenta, ingresar, salir, recordar la sesión y mostrar y editar el perfil de un cocinero (nombre, sobre mí y foto en `cooks/{uid}/avatar`) | Cook, Username, CookProfile |
 | `recipes` | Publicar, recorrer el feed, ver una receta, dar o quitar el me gusta y borrar | Recipe, NewRecipe, Ingredient, PreparationStep, RecipeFacts, Likes, Author, FeedOrder |
 | `comments` | Escribir, editar y listar los comentarios de una receta | Comment, CommentAuthor, CurrentCook |
 | `shared` | Núcleo compartido mínimo: `DomainError`, la conexión a Firebase, el autor con sesión y `FormSubmission` | |

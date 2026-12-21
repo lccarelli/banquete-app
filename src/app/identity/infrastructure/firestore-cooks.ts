@@ -1,8 +1,10 @@
 import { Injectable, inject } from '@angular/core';
-import { doc, getDoc, runTransaction } from 'firebase/firestore';
-import { FIRESTORE } from '@shared/infrastructure/firebase';
+import { doc, getDoc, runTransaction, updateDoc } from 'firebase/firestore';
+import { getDownloadURL, ref, uploadBytes } from 'firebase/storage';
+import { FIREBASE_STORAGE, FIRESTORE } from '@shared/infrastructure/firebase';
 import { Cook, CookId, CookProfile, PublicProfile } from '../domain/cook';
-import { CookDirectory } from '../domain/cook-directory';
+import { CookDirectory, EditableProfile } from '../domain/cook-directory';
+import { ProfileChanges } from '../domain/profile-changes';
 import { Username } from '../domain/username';
 import { UsernameTaken } from '../domain/username-taken';
 import { CookDocument, UsernameDocument } from './cook-document';
@@ -10,6 +12,7 @@ import { CookDocument, UsernameDocument } from './cook-document';
 @Injectable({ providedIn: 'root' })
 export class FirestoreCooks implements CookDirectory {
   private readonly firestore = inject(FIRESTORE);
+  private readonly storage = inject(FIREBASE_STORAGE);
 
   async find(id: string): Promise<Cook> {
     const snapshot = await getDoc(doc(this.firestore, 'cooks', id));
@@ -30,6 +33,23 @@ export class FirestoreCooks implements CookDirectory {
       bio: cook.bio,
       avatarUrl: cook.avatarUrl,
     };
+  }
+
+  async update(id: CookId, changes: ProfileChanges): Promise<EditableProfile> {
+    const avatarUrl = changes.avatar ? await this.uploadAvatar(id, changes.avatar) : undefined;
+    const updated: EditableProfile = {
+      displayName: changes.displayName,
+      bio: changes.bio,
+      avatarUrl,
+    };
+    await updateDoc(doc(this.firestore, 'cooks', id), { ...updated });
+    return updated;
+  }
+
+  private async uploadAvatar(id: string, avatar: Blob): Promise<string> {
+    const reference = ref(this.storage, `cooks/${id}/avatar`);
+    await uploadBytes(reference, avatar, { contentType: avatar.type });
+    return getDownloadURL(reference);
   }
 
   async create(id: string, profile: CookProfile): Promise<Cook> {

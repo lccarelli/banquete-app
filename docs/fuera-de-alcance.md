@@ -4,7 +4,6 @@ Lo que quedó afuera a propósito o falta verificar. Cuando algo se resuelve, se
 
 ## Del TP2, todavía sin pasar
 
-- Editar perfil.
 - Recetas guardadas y compartidas.
 - Buscador.
 - Notificaciones (la campanita).
@@ -18,7 +17,7 @@ Lo que quedó afuera a propósito o falta verificar. Cuando algo se resuelve, se
 - **Reglas y listas:** las reglas de Firestore no pueden recorrer listas. Controlan los topes de 40 ingredientes y pasos, pero cada ingrediente y cada paso los valida solo el dominio.
 - **Contador del feed:** Ionic deja el feed guardado en memoria, así que al volver de una receta donde comentaste o diste me gusta, la tarjeta muestra el número viejo hasta recargar.
 - **GIF:** al achicar las fotos se pasan a JPEG, así que un GIF animado queda quieto.
-- **Avatar:** las recetas y los comentarios no guardan el avatar del autor.
+- **Datos del autor copiados:** las recetas y los comentarios guardan el nombre del autor al publicarse y no guardan su foto. Si el cocinero cambia su nombre, lo ya publicado sigue con el nombre viejo; en las tarjetas se ve la foto genérica.
 - **Administradores:** no hay pantalla para nombrar uno; el rol `admin` se pone a mano en `cooks/{uid}` desde la consola de Firebase. El seed no crea ninguno.
 - **Receta borrada:** sus fotos quedan en Storage y sus me gusta y comentarios en Firestore, ocultos junto con la receta.
 - **`firestore.rules`:** pasa las 130 líneas. El chequeo de arquitectura no revisa archivos `.rules` y Firestore no permite partirlas.

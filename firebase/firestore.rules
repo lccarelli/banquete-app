@@ -109,6 +109,19 @@ service cloud.firestore {
         && hasMyPhotos(recipeId, recipe.photoUrls);
     }
 
+    function isMyAvatar(url) {
+      let path = 'cooks%2F' + request.auth.uid + '%2Favatar';
+      return url is string && url.matches('https?://[^?]+/o/' + path + '[?]alt=media.*');
+    }
+
+    function isProfileEdit(cook) {
+      return cook.displayName is string
+        && cook.displayName.trim().size() > 0
+        && cook.displayName.size() <= 60
+        && (!('bio' in cook) || (cook.bio is string && cook.bio.size() <= 160))
+        && (!('avatarUrl' in cook) || isMyAvatar(cook.avatarUrl));
+    }
+
     match /cooks/{cookId} {
       allow read: if signedIn();
       allow create: if isSelf(cookId)
@@ -118,6 +131,9 @@ service cloud.firestore {
         && request.resource.data.displayName.size() > 0
         && request.resource.data.displayName.size() <= 60
         && getAfter(usernamePath(request.resource.data.username)).data.cookId == cookId;
+      allow update: if isSelf(cookId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'bio', 'avatarUrl'])
+        && isProfileEdit(request.resource.data);
     }
 
     match /usernames/{username} {

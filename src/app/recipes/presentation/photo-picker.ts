@@ -3,7 +3,7 @@ import { IonButton, IonIcon, IonSpinner } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { cameraOutline, closeCircle } from 'ionicons/icons';
 import { MAX_PHOTOS } from '../domain/recipe-photos';
-import { shrinkPhoto } from './shrink-photo';
+import { shrinkPhoto } from '@shared/presentation/shrink-photo';
 
 export interface SelectedPhoto {
   readonly content: Blob;
@@ -39,7 +39,7 @@ export class PhotoPicker {
     const files = Array.from(input.files ?? []).slice(0, room);
     input.value = '';
     this.preparing.set(true);
-    const shrunk = await Promise.all(files.map(shrinkPhoto));
+    const shrunk = await Promise.all(files.map((file) => shrinkPhoto(file)));
     this.preparing.set(false);
     this.photos.update((photos) => [...photos, ...shrunk.map(toSelectedPhoto)]);
   }
