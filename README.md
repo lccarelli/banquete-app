@@ -25,6 +25,16 @@ npm run check
 
 Corre el chequeo de arquitectura, los tests de la app, los tests de las reglas de Firestore y el build.
 
+## Ambientes
+
+| Ambiente | Proyecto de Firebase | Build |
+| --- | --- | --- |
+| Local | `demo-banquete` (emuladores) | `ng serve` |
+| Preview de cada PR | `banquete-preview` | `ng build --configuration preview` |
+| Producción | `banquete-app` | `ng build` |
+
+Los dos proyectos reales usan Firestore Standard en `southamerica-east1` y Authentication con correo y clave. Los alias de `.firebaserc` son `production` y `preview`.
+
 ## Dispositivos
 
 ```bash
