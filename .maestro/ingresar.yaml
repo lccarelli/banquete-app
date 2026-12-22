@@ -16,5 +16,5 @@ env:
 - inputText: ${CLAVE}
 - pressKey: Enter
 - extendedWaitUntil:
-    visible: 'Tu cocina'
+    visible: 'Tarta de acelga'
     timeout: 20000

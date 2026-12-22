@@ -1,10 +1,16 @@
 <header class="barra">
-  <a class="enlace-marca" routerLink="/home" aria-label="Banquete, inicio">
+  <a class="enlace-marca" routerLink="/recipes" aria-label="Banquete, inicio">
     <img class="logo" src="favicon.png" alt="" width="44" height="44" />
   </a>
 
   <nav class="barra-nav" [class.oculta]="!scroll.showBars()">
-    <a class="item-nav" routerLink="/home" title="Inicio" routerLinkActive="activo">
+    <a
+      class="item-nav"
+      routerLink="/recipes"
+      title="Inicio"
+      routerLinkActive="activo"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
       <svg
         class="icono"
         viewBox="0 0 24 24"
@@ -19,28 +25,6 @@
         <path d="M10 20v-6h4v6" />
       </svg>
       <span class="etiqueta-nav">Inicio</span>
-    </a>
-    <a
-      class="item-nav"
-      routerLink="/recipes"
-      title="Recetas"
-      routerLinkActive="activo"
-      [routerLinkActiveOptions]="{ exact: true }"
-    >
-      <svg
-        class="icono"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.6"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z" />
-        <path d="M9 8h6M9 12h6" />
-      </svg>
-      <span class="etiqueta-nav">Recetas</span>
     </a>
     <a class="item-nav" routerLink="/account/saved" title="Guardadas" routerLinkActive="activo">
       <app-icon name="bookmark" />

@@ -21,3 +21,10 @@
     transform: translateZ(0);
   }
 }
+
+@layer base {
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}

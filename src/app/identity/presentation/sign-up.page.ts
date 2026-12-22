@@ -34,7 +34,7 @@ export class SignUpPage {
     }
     void this.submission.run(async () => {
       await this.signUp.execute(this.form.getRawValue());
-      await this.router.navigateByUrl('/home', { replaceUrl: true });
+      await this.router.navigateByUrl('/recipes', { replaceUrl: true });
     });
   }
 }
