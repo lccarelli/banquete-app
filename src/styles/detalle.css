@@ -48,23 +48,15 @@
   }
 
   .seccion-detalle {
-    @apply -mx-4 flex flex-col gap-2 px-4 py-4 md:-mx-12 md:px-12;
-  }
-
-  .seccion-celeste .campo-comentario {
-    @apply bg-hoja;
+    @apply -mx-4 flex flex-col gap-2 border-t border-linea px-4 py-4 md:-mx-12 md:px-12;
   }
 
   .pagina-detalle::before {
     @apply fixed inset-x-0 top-0 z-20 h-[env(safe-area-inset-top)] bg-hoja/90 backdrop-blur-md content-[''];
   }
 
-  .seccion-celeste {
-    @apply bg-acento/60;
-  }
-
-  .seccion-detalle .rotulo-publicacion {
-    @apply text-base;
+  .seccion-detalle > .rotulo-publicacion {
+    @apply sticky top-[env(safe-area-inset-top)] z-10 -mx-4 bg-hoja/95 px-4 py-2 font-sans text-xs font-semibold tracking-[0.14em] text-suave uppercase backdrop-blur-md md:-mx-12 md:px-12;
   }
 
   .seccion-detalle .lista-receta {
@@ -83,7 +75,11 @@
 @layer components {
   @media (width < 64rem) {
     .detalle-cuerpo {
-      @apply gap-3 px-4 pb-28;
+      @apply justify-start gap-3 px-4 pb-28;
+    }
+
+    .cerrar-detalle {
+      @apply bg-hoja/90 shadow-hoja backdrop-blur-sm;
     }
 
     .detalle-texto .detalle-cuerpo {
