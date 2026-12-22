@@ -1,0 +1,12 @@
+appId: com.trantor.banquete
+name: Ver el feed
+---
+- launchApp
+- extendedWaitUntil:
+    visible: 'Tarta de acelga'
+    timeout: 20000
+- takeScreenshot: 02-feed
+- scrollUntilVisible:
+    element: 'Flan casero'
+    direction: DOWN
+- takeScreenshot: 03-feed-abajo

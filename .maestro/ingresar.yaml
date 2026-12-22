@@ -1,0 +1,20 @@
+appId: com.trantor.banquete
+name: Ingresar
+env:
+  CORREO: laura@banquete.test
+  CLAVE: banquete123
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: 'Tu recetario, compartido'
+    timeout: 20000
+- takeScreenshot: 01-ingreso
+- tapOn: 'Correo'
+- inputText: ${CORREO}
+- tapOn: 'Clave'
+- inputText: ${CLAVE}
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: 'Tarta de acelga'
+    timeout: 20000
