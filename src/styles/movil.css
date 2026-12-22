@@ -28,3 +28,24 @@
     -webkit-tap-highlight-color: transparent;
   }
 }
+
+@layer base {
+  @media (width < 64rem) {
+    :root {
+      --font-weight-black: 700;
+      --text-5xl: 2.125rem;
+      --text-4xl: 1.875rem;
+      --text-3xl: 1.625rem;
+      --text-2xl: 1.3125rem;
+      --text-xl: 1.125rem;
+      --text-lg: 1rem;
+      --text-base: 0.9375rem;
+      --text-sm: 0.8125rem;
+    }
+
+    body {
+      font-weight: 300;
+      font-size: 0.9375rem;
+    }
+  }
+}
