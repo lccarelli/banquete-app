@@ -61,3 +61,27 @@
     }
   }
 }
+
+@layer components {
+  @media (width < 64rem) {
+    .home {
+      @apply gap-5;
+    }
+
+    .perfil-cabecera {
+      @apply gap-y-3 pt-0;
+    }
+
+    .home-barra .pestana {
+      @apply my-0;
+    }
+
+    .tableros {
+      @apply gap-x-3 gap-y-5;
+    }
+
+    .tablero-titulo {
+      @apply mt-1 text-lg;
+    }
+  }
+}
