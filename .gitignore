@@ -43,3 +43,8 @@ key.properties
 firebase-debug.log
 firestore-debug.log
 ui-debug.log
+
+/banquete-app-*.json
+/banquete-preview-*.json
+*-firebase-adminsdk-*.json
+service-account*.json
