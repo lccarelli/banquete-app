@@ -11,7 +11,7 @@ export function toRecipeDocument(
   return {
     kind: recipe.kind,
     title: recipe.title,
-    searchPrefixes: searchPrefixes([recipe.title]),
+    searchPrefixes: searchPrefixes([recipe.title, author.username, author.displayName]),
     note: recipe.note,
     ingredients: recipe.ingredients,
     steps: recipe.steps,

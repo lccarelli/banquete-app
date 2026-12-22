@@ -94,7 +94,7 @@ export class FirestoreRecipeRepository implements RecipeRepository {
     await updateDoc(doc(this.firestore, 'recipes', id), {
       kind,
       title,
-      searchPrefixes: searchPrefixes([title]),
+      searchPrefixes: searchPrefixes([title, author.username, author.displayName]),
       note,
       ingredients,
       steps,

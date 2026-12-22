@@ -20,3 +20,9 @@ name: Buscar
     visible: '.*Guiso de lentejas.*'
     timeout: 20000
 - takeScreenshot: 09-buscar
+- eraseText: 10
+- inputText: 'laura'
+- extendedWaitUntil:
+    visible: '.*Tarta de acelga.*'
+    timeout: 20000
+- takeScreenshot: 10-buscar-autora

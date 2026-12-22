@@ -71,7 +71,7 @@ async function seedRecipes() {
     batch.set(firestore.doc(`recipes/recipe-${index + 1}`), {
       kind,
       title,
-      searchPrefixes: searchPrefixes([title]),
+      searchPrefixes: searchPrefixes([title, cook.username, cook.displayName]),
       note,
       ...(index === 0 ? TARTA_DE_ACELGA : EMPTY_BODY),
       photoUrls: [],
