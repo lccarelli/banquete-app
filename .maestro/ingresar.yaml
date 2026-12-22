@@ -1,7 +1,7 @@
 appId: com.trantor.banquete
 name: Ingresar
 env:
-  CORREO: laura@banquete.test
+  USUARIO: laura
   CLAVE: banquete123
 ---
 - launchApp:
@@ -10,8 +10,8 @@ env:
     visible: 'Qué bueno verte de nuevo.'
     timeout: 20000
 - takeScreenshot: 01-ingreso
-- tapOn: 'Correo'
-- inputText: ${CORREO}
+- tapOn: 'Correo o usuario'
+- inputText: ${USUARIO}
 - tapOn: 'Clave'
 - inputText: ${CLAVE}
 - pressKey: Enter

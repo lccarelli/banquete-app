@@ -9,9 +9,11 @@
     "test": "ng test --watch=false",
     "check:architecture": "node scripts/check-architecture.mjs",
     "check": "npm run check:architecture && npm test && npm run test:rules && npm run build",
-    "emulators": "firebase emulators:start --project demo-banquete",
+    "emulators": "npm run build:functions && firebase emulators:start --project demo-banquete",
+    "build:functions": "npm --prefix functions run build",
+    "postinstall": "npm --prefix functions ci --no-audit --no-fund",
     "seed": "node scripts/seed-emulator.mjs",
-    "test:rules": "firebase emulators:exec --only firestore,storage --project demo-banquete \"vitest run --config vitest.rules.config.mts\"",
+    "test:rules": "npm run build:functions && firebase emulators:exec --only auth,firestore,storage,functions --project demo-banquete \"vitest run --config vitest.rules.config.mts\"",
     "movil": "node scripts/movil.mjs",
     "e2e:movil": "node scripts/e2e-movil.mjs"
   },

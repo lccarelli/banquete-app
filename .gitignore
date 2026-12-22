@@ -45,3 +45,6 @@ firestore-debug.log
 ui-debug.log
 
 /e2e
+
+/functions/node_modules
+/functions/lib

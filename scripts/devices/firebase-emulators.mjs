@@ -1,6 +1,6 @@
 import { isListening, run, startInBackground, waitUntil } from './processes.mjs';
 
-const PORTS = [9099, 8080, 9199];
+const PORTS = [9099, 8080, 9199, 5001];
 
 export async function ensureFirebaseEmulators() {
   if (await isListening(8080)) {
@@ -8,6 +8,7 @@ export async function ensureFirebaseEmulators() {
     return;
   }
   console.log('Levantando los emuladores de Firebase');
+  run('npm', ['run', 'build:functions']);
   startInBackground(
     'npx',
     ['firebase', 'emulators:start', '--project', 'demo-banquete'],
