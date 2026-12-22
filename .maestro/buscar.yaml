@@ -25,4 +25,5 @@ name: Buscar
 - extendedWaitUntil:
     visible: '.*Tarta de acelga.*'
     timeout: 20000
+- assertVisible: '.*\(vos\).*'
 - takeScreenshot: 10-buscar-autora

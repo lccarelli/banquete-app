@@ -3,7 +3,6 @@ import { CookId, PublicProfile } from '../domain/cook';
 import { CookSearch } from '../domain/cook-search';
 import { Username } from '../domain/username';
 import { LAURA } from '../testing/fake-authentication-gateway';
-import { CurrentSession } from './current-session';
 import { SearchCooks } from './search-cooks.use-case';
 
 const ANA: PublicProfile = {
@@ -30,11 +29,10 @@ describe('SearchCooks', () => {
         },
       ],
     });
-    TestBed.inject(CurrentSession).start(LAURA);
   });
 
-  it('finds other cooks but not the one searching', async () => {
-    expect(await TestBed.inject(SearchCooks).execute('A')).toEqual([ANA]);
+  it('finds people by the normalized words of the text', async () => {
+    expect(await TestBed.inject(SearchCooks).execute('A')).toEqual([ANA, LAURA]);
     expect(asked).toEqual([['a']]);
   });
 

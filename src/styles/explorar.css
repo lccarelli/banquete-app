@@ -123,4 +123,8 @@
   .resultado-titulo {
     @apply truncate font-semibold;
   }
+
+  .resultado-vos {
+    @apply font-normal text-suave;
+  }
 }

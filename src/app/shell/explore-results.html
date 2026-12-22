@@ -13,7 +13,12 @@
           <a class="resultado" [routerLink]="['/recipes/cook', cook.username]">
             <img class="resultado-avatar" [src]="cook.avatarUrl ?? 'avatar.svg'" alt="" />
             <span class="resultado-texto">
-              <span class="resultado-titulo">{{ cook.displayName }}</span>
+              <span class="resultado-titulo"
+                >{{ cook.displayName }}
+                @if (cook.id === me()?.id) {
+                  <span class="resultado-vos">(vos)</span>
+                }
+              </span>
               <span class="meta">&#64;{{ cook.username }}</span>
             </span>
           </a>

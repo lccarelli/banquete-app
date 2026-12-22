@@ -1,5 +1,6 @@
 import { Component, effect, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { CurrentSession } from '@identity/application/current-session';
 import { SearchCooks } from '@identity/application/search-cooks.use-case';
 import { PublicProfile } from '@identity/domain/cook';
 import { SearchRecipes } from '@recipes/application/search-recipes.use-case';
@@ -19,6 +20,8 @@ export class ExploreResults {
   private readonly searchRecipes = inject(SearchRecipes);
 
   readonly text = input.required<string>();
+
+  protected readonly me = inject(CurrentSession).cook;
 
   protected readonly cooks = signal<readonly PublicProfile[]>([]);
   protected readonly recipes = signal<readonly Recipe[]>([]);
