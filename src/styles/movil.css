@@ -7,14 +7,6 @@
     @apply top-[calc(1rem+env(safe-area-inset-top))];
   }
 
-  .detalle-texto .detalle-cuerpo {
-    @apply pt-[calc(1.5rem+env(safe-area-inset-top))];
-  }
-
-  .detalle-texto .titulo-detalle {
-    @apply pr-14;
-  }
-
   .ultima,
   .pin-contenedor,
   .tablero {

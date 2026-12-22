@@ -1,0 +1,93 @@
+@layer components {
+  .detalle-barra {
+    @apply flex min-h-11 flex-wrap items-center justify-between gap-3 pr-14;
+  }
+
+  .detalle-barra .pin-tipo-flotante {
+    @apply static bg-secundario;
+  }
+
+  .detalle-barra .boton-icono-peligro {
+    @apply bg-secundario text-error;
+  }
+
+  .detalle-barra .eliminar-publicacion {
+    @apply w-full;
+  }
+
+  .detalle-autor {
+    @apply flex items-center gap-3;
+  }
+
+  .avatar-detalle {
+    @apply size-10 shrink-0 rounded-full object-cover;
+  }
+
+  .detalle-autor-nombre {
+    @apply block text-sm font-semibold text-tinta anillo-foco hover:underline;
+  }
+
+  .detalle-autor-datos {
+    @apply text-xs text-suave;
+  }
+
+  .detalle-acciones {
+    @apply -ml-2 flex items-center gap-1 text-suave;
+  }
+
+  .detalle-acciones .metrica-comentarios {
+    @apply gap-1.5 px-2 text-sm;
+  }
+
+  .detalle-guardar {
+    @apply ml-auto inline-flex min-h-11 items-center gap-2 rounded-full bg-secundario px-4 text-sm font-medium text-tinta transition-transform anillo-foco active:scale-95;
+  }
+
+  .detalle-guardar.guardada {
+    @apply bg-tinta text-hoja;
+  }
+
+  .seccion-detalle {
+    @apply flex flex-col gap-2 rounded-3xl px-4 py-4;
+  }
+
+  .seccion-celeste .campo-comentario {
+    @apply bg-hoja;
+  }
+
+  .pagina-detalle::before {
+    @apply fixed inset-x-0 top-0 z-20 h-[env(safe-area-inset-top)] bg-hoja/90 backdrop-blur-md content-[''];
+  }
+
+  .seccion-celeste {
+    @apply bg-acento/60;
+  }
+
+  .seccion-detalle .rotulo-publicacion {
+    @apply text-base;
+  }
+
+  .seccion-detalle .lista-receta {
+    @apply gap-1.5;
+  }
+
+  .seccion-detalle .ficha {
+    @apply gap-0.5;
+  }
+
+  .seccion-detalle .ingrediente-medida {
+    @apply min-w-14;
+  }
+}
+
+@layer components {
+  @media (width < 64rem) {
+    .detalle-cuerpo {
+      @apply gap-3 px-3 pb-28;
+    }
+
+    .detalle-texto .detalle-cuerpo {
+      @apply pt-[calc(1rem+env(safe-area-inset-top))];
+    }
+  }
+}
