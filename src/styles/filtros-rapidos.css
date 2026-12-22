@@ -1,0 +1,21 @@
+@layer components {
+  .filtros-rapidos {
+    @apply relative flex items-center;
+  }
+
+  .filtros-rapidos-pista {
+    @apply flex snap-x gap-6 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden;
+  }
+
+  .filtro-rapido {
+    @apply relative shrink-0 snap-start py-2 text-base font-medium whitespace-nowrap text-tinta anillo-foco after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:rounded-full after:bg-transparent hover:text-suave;
+  }
+
+  .filtro-rapido.activo {
+    @apply after:bg-tinta;
+  }
+
+  .filtros-rapidos-siguiente {
+    @apply absolute right-0 grid size-9 place-items-center rounded-full bg-hoja text-tinta shadow-hoja anillo-foco [&_svg]:-rotate-90;
+  }
+}

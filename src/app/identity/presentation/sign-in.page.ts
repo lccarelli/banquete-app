@@ -11,7 +11,7 @@ import { AccessPhotoPanel } from './access-photo-panel';
 @Component({
   selector: 'app-sign-in',
   imports: [ReactiveFormsModule, RouterLink, AccessPhotoPanel, Notice, PasswordField],
-  host: { class: 'overflow-y-auto pt-[env(safe-area-inset-top)]' },
+  host: { class: 'block pt-[env(safe-area-inset-top)]' },
   templateUrl: './sign-in.page.html',
 })
 export class SignInPage {
