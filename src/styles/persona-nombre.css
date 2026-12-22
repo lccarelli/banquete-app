@@ -1,0 +1,124 @@
+@layer components {
+  .persona-nombre {
+    @apply truncate font-semibold;
+  }
+
+  .persona-agregar {
+    @apply flex shrink-0 items-center gap-1 rounded-full bg-secundario px-3 py-1 text-sm font-semibold text-secundario-tinta;
+  }
+
+  .elegidas {
+    @apply flex flex-col gap-2;
+  }
+
+  .destinatarios {
+    @apply flex flex-wrap gap-2;
+  }
+
+  .destinatario {
+    @apply flex items-center gap-2 rounded-full border-2 border-barra bg-secundario py-1 pl-1.5 pr-1 text-sm font-semibold text-secundario-tinta;
+  }
+
+  .destinatario-quitar {
+    @apply grid size-6 place-items-center rounded-full hover:bg-linea;
+  }
+
+  .compartidas {
+    @apply flex flex-col gap-4;
+  }
+
+  .compartida {
+    @apply flex scroll-mt-32 flex-col gap-2;
+  }
+
+  .compartida-destacada {
+    @apply rounded-3xl bg-secundario/40 p-2 ring-2 ring-primario;
+  }
+
+  .compartida-por {
+    @apply flex flex-wrap items-baseline gap-x-2 text-sm text-suave;
+  }
+
+  .modal-acciones {
+    @apply grid grid-cols-2 gap-3;
+  }
+
+  .ver-mas {
+    @apply flex flex-col items-center gap-2;
+  }
+
+  .boton-ver-mas {
+    @apply relative inline-flex min-h-10 items-center justify-center overflow-hidden rounded-full px-5 text-sm font-medium text-suave anillo-foco hover:bg-secundario/60 hover:text-tinta;
+  }
+
+  .boton-ver-mas-relleno {
+    @apply absolute inset-x-5 bottom-1 h-0.5 origin-left scale-x-0 rounded-full bg-primario;
+  }
+
+  .boton-ver-mas.esperando .boton-ver-mas-relleno {
+    @apply motion-safe:animate-[llenar-espera_1.5s_linear_forwards];
+  }
+
+  .boton-ver-mas-texto {
+    @apply relative inline-flex items-center gap-1.5;
+  }
+
+  .estado-vacio {
+    @apply text-center text-suave;
+  }
+
+  .estado-carga {
+    @apply text-center text-suave;
+  }
+
+  .pantalla-carga {
+    @apply fixed inset-0 z-[80] flex flex-col items-center justify-center gap-4 bg-papel p-6 text-center;
+  }
+
+  .cargando-global {
+    @apply fixed inset-0 z-[80] flex flex-col items-center justify-center gap-4 bg-papel/80 p-6 text-center backdrop-blur-sm;
+  }
+
+  .cargando-mensaje {
+    @apply font-serif text-xl font-black text-tinta;
+  }
+
+  .cargando-nota {
+    @apply max-w-sm text-sm text-suave;
+  }
+
+  .logo-cargando {
+    @apply block size-24 shrink-0;
+  }
+
+  .logo-cargando-fondo,
+  .logo-cargando-trazo {
+    fill: var(--color-barra);
+  }
+
+  .logo-cargando-letra {
+    fill: var(--color-hoja);
+  }
+
+  .logo-cargando-aro {
+    stroke: var(--color-primario);
+  }
+
+  .bq-spoon {
+    transform-box: fill-box;
+    transform-origin: 50% 65%;
+    animation: bq-cuchara 2.4s ease-in-out infinite;
+  }
+
+  .bq-dot {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: bq-punto 2.4s ease-in-out infinite;
+  }
+
+  .bq-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: bq-aro 3.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  }
+}

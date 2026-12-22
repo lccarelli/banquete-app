@@ -1,0 +1,13 @@
+@layer components {
+  @media (prefers-reduced-motion: reduce) {
+    .bq-spoon,
+    .bq-dot,
+    .bq-ring {
+      animation: none;
+    }
+  }
+
+  .grafico {
+    @apply relative min-h-64 w-full;
+  }
+}

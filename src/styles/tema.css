@@ -1,0 +1,80 @@
+@theme static {
+  --font-sans: 'Roboto', sans-serif;
+  --font-serif: 'Roboto Serif', serif;
+
+  --color-barra: var(--tema-barra);
+  --color-barra-tinta: var(--tema-barra-tinta);
+  --color-papel: var(--tema-papel);
+  --color-hoja: var(--tema-hoja);
+  --color-marco: var(--tema-marco);
+  --color-tinta: var(--tema-tinta);
+  --color-suave: var(--tema-suave);
+  --color-linea: var(--tema-linea);
+  --color-linea-fuerte: var(--tema-linea-fuerte);
+  --color-primario: var(--tema-primario);
+  --color-sobre-primario: var(--tema-sobre-primario);
+  --color-primario-fuerte: var(--tema-primario-fuerte);
+  --color-primario-borde: var(--tema-primario-borde);
+  --color-enlace: var(--tema-enlace);
+  --color-secundario: var(--tema-secundario);
+  --color-secundario-tinta: var(--tema-secundario-tinta);
+  --color-acento: var(--tema-acento);
+  --color-acento-tinta: var(--tema-acento-tinta);
+  --color-error: var(--tema-error);
+
+  --color-serie-1: var(--tema-serie-1);
+  --color-serie-2: var(--tema-serie-2);
+  --color-serie-3: var(--tema-serie-3);
+  --color-serie-4: var(--tema-serie-4);
+  --color-serie-5: var(--tema-serie-5);
+
+  --shadow-hoja: 0 1px 3px rgb(0 0 0 / 0.1), 0 6px 18px rgb(0 0 0 / 0.05);
+  --shadow-flota: 0 8px 24px rgb(0 0 0 / 0.2);
+  --shadow-polaroid: 0 2px 6px rgb(0 0 0 / 0.28);
+}
+
+:root {
+  color-scheme: light;
+  --tema-barra: #404d63;
+  --tema-barra-tinta: #f7ede0;
+  --tema-papel: #eeece8;
+  --tema-hoja: #ffffff;
+  --tema-marco: #ffffff;
+  --tema-tinta: #262221;
+  --tema-suave: #5e5855;
+  --tema-linea: #dedad3;
+  --tema-linea-fuerte: #8a837d;
+  --tema-primario: #404d63;
+  --tema-sobre-primario: #ffffff;
+  --tema-primario-fuerte: #2f3a4c;
+  --tema-primario-borde: #404d63;
+  --tema-enlace: #404d63;
+  --tema-acento: #dce7f8;
+  --tema-acento-tinta: #2f3a4c;
+  --tema-secundario: #e4e1dc;
+  --tema-secundario-tinta: #262221;
+  --tema-error: #b3261e;
+  --tema-brillo: rgb(255 255 255 / 0.6);
+  --tema-serie-1: #404d63;
+  --tema-serie-2: #006697;
+  --tema-serie-3: #2f3a4c;
+  --tema-serie-4: #1fa3b8;
+  --tema-serie-5: #f2a900;
+  --tema-torta-1: #404d63;
+  --tema-torta-2: #f2a900;
+  --tema-torta-3: #1fa3b8;
+}
+
+@utility anillo-foco {
+  @apply focus-visible:ring-2 focus-visible:ring-barra focus-visible:outline-none;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--color-papel);
+  color: var(--color-tinta);
+}
+
+::selection {
+  background-color: var(--color-acento);
+}

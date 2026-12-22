@@ -7,7 +7,7 @@ env:
 - launchApp:
     clearState: true
 - extendedWaitUntil:
-    visible: 'Tu recetario, compartido'
+    visible: 'Qué bueno verte de nuevo.'
     timeout: 20000
 - takeScreenshot: 01-ingreso
 - tapOn: 'Correo'

@@ -1,0 +1,125 @@
+@layer components {
+  .paso-imagenes {
+    @apply mt-2 flex flex-wrap gap-2;
+  }
+
+  .paso-imagen {
+    @apply block max-h-72 max-w-full rounded-2xl object-cover sm:max-w-xs;
+  }
+
+  .paso-titulo-detalle {
+    @apply font-serif text-lg font-semibold text-tinta;
+  }
+
+  .paso-contenido {
+    @apply flex min-w-0 flex-col;
+  }
+
+  .paso-fila .numero-paso {
+    @apply sm:mt-2;
+  }
+
+  .paso-fila .boton-icono {
+    @apply mt-0 size-9 sm:size-11;
+  }
+
+  .paso-fila > .boton-icono {
+    @apply col-start-4;
+  }
+
+  .paso-error {
+    @apply col-span-full sm:col-span-1 sm:col-start-3;
+  }
+
+  .manija {
+    @apply grid size-9 shrink-0 cursor-grab touch-none place-items-center rounded-full text-suave anillo-foco hover:bg-secundario/40 active:cursor-grabbing sm:mt-1;
+  }
+
+  .cdk-drag-preview {
+    @apply bg-papel shadow-flota;
+  }
+
+  .cdk-drag-placeholder {
+    @apply opacity-30;
+  }
+
+  .cdk-drop-list-dragging .cdk-drag {
+    transition: transform 200ms ease;
+  }
+
+  .cdk-drag-animating {
+    transition: transform 200ms ease;
+  }
+
+  .boton-agregar {
+    @apply mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-secundario px-5 py-2 font-medium text-secundario-tinta anillo-foco hover:bg-secundario/70 disabled:opacity-50;
+  }
+
+  .ficha {
+    @apply flex flex-col gap-1;
+  }
+
+  .ficha-rotulo {
+    @apply font-semibold;
+  }
+
+  .costo-apagado {
+    @apply text-suave/40;
+  }
+
+  .ingrediente {
+    @apply flex items-baseline gap-3;
+  }
+
+  .ingrediente-medida {
+    @apply min-w-16 shrink-0 text-right font-sans text-[0.95rem] font-semibold text-primario;
+  }
+
+  .texto-suave {
+    @apply text-suave;
+  }
+
+  .meta {
+    @apply text-xs tracking-wide text-suave;
+  }
+
+  .etiqueta {
+    @apply text-xs font-medium tracking-[0.14em] text-suave uppercase;
+  }
+
+  .etiqueta-seccion {
+    @apply text-xs tracking-[0.16em] text-suave uppercase;
+  }
+
+  .enlace {
+    @apply font-medium text-enlace underline underline-offset-2 hover:text-primario-fuerte;
+  }
+
+  .pagina {
+    @apply mx-auto flex w-full max-w-2xl flex-col gap-4 p-4;
+  }
+
+  .acceso {
+    @apply grid min-h-[calc(100svh-4rem)] content-start md:grid-cols-2 md:content-stretch lg:-mb-8 lg:min-h-svh;
+  }
+
+  .acceso-formulario {
+    @apply mx-auto flex w-full max-w-lg flex-col justify-start gap-4 p-6 md:justify-center md:p-12;
+  }
+
+  .panel-publicaciones {
+    @apply hidden flex-col items-center justify-center gap-4 bg-secundario/40 p-8 md:flex lg:p-12;
+  }
+
+  .panel-publicaciones > * {
+    @apply w-full max-w-xl;
+  }
+
+  .panel-fotos {
+    @apply grid grid-cols-3 gap-3;
+  }
+
+  .panel-foto {
+    @apply relative block aspect-square overflow-hidden rounded-2xl bg-secundario anillo-foco;
+  }
+}

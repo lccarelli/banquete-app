@@ -1,0 +1,122 @@
+@layer components {
+  .costos {
+    @apply flex items-center gap-1.5;
+  }
+
+  .costo-signo {
+    @apply grid size-9 place-items-center rounded-full bg-secundario text-base font-bold text-suave anillo-foco transition-colors;
+  }
+
+  .costo-signo.activo,
+  .costo-signo:hover,
+  .costo-signo:has(~ .costo-signo:hover) {
+    @apply bg-primario text-sobre-primario;
+  }
+
+  .ingrediente-fila .campo {
+    @apply mt-0;
+  }
+
+  .ingrediente-fila > .numero-paso {
+    @apply col-start-1 row-start-1;
+  }
+
+  .ingrediente-fila > .ingrediente-medida {
+    @apply col-span-full row-start-2 grid grid-cols-[7rem_minmax(0,1fr)] gap-2 sm:col-span-1 sm:col-start-2 sm:row-start-1;
+  }
+
+  .ingrediente-cantidad {
+    @apply min-w-0 text-center;
+    appearance: textfield;
+  }
+
+  .ingrediente-cantidad::-webkit-inner-spin-button,
+  .ingrediente-cantidad::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .ingrediente-unidad {
+    @apply min-h-11 min-w-0 cursor-pointer;
+  }
+
+  .ingrediente-fila > .ingrediente-nombre {
+    @apply col-start-2 row-start-1 sm:col-start-3;
+  }
+
+  .ingrediente-fila > .boton-icono {
+    @apply col-start-3 row-start-1 size-9 sm:col-start-4 sm:size-10;
+  }
+
+  .ingrediente-error {
+    @apply order-last col-span-full;
+  }
+
+  .paso-fila {
+    @apply grid grid-cols-[auto_auto_1fr_auto] items-center gap-2 rounded-2xl sm:items-start sm:gap-3;
+  }
+
+  .paso-fila .campo {
+    @apply mt-0;
+  }
+
+  .portada {
+    @apply flex flex-col gap-2;
+  }
+
+  .portada-vista {
+    @apply aspect-[16/7] max-h-44 w-full rounded-2xl object-cover lg:aspect-[4/3] lg:max-h-none;
+  }
+
+  .portada-vacia {
+    @apply relative flex aspect-[16/7] max-h-44 w-full lg:aspect-[4/3] lg:max-h-none cursor-pointer flex-col items-center justify-center gap-1 px-4 rounded-2xl border-2 border-dashed border-linea-fuerte bg-hoja text-center text-suave hover:border-barra focus-within:border-barra;
+  }
+
+  .portada-texto {
+    @apply font-medium text-tinta;
+  }
+
+  .icono-grande {
+    @apply size-10 shrink-0;
+  }
+
+  .paso-cuerpo {
+    @apply order-last col-span-full flex min-w-0 flex-col gap-3 sm:order-none sm:col-span-1;
+  }
+
+  .paso-titulo {
+    @apply font-semibold;
+  }
+
+  .paso-foto {
+    @apply flex flex-wrap items-center gap-2;
+  }
+
+  .paso-foto-item {
+    @apply relative;
+  }
+
+  .paso-foto-vista {
+    @apply h-24 w-32 rounded-2xl object-cover;
+  }
+
+  .paso-foto-quitar {
+    @apply absolute -top-2 -right-2 grid size-7 place-items-center rounded-full bg-tinta text-hoja anillo-foco;
+  }
+
+  .boton-foto {
+    @apply relative cursor-pointer focus-within:ring-2 focus-within:ring-barra;
+  }
+
+  .paso-foto-boton {
+    @apply relative inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-full bg-secundario px-4 text-sm font-medium text-secundario-tinta hover:bg-secundario/70 focus-within:ring-2 focus-within:ring-barra;
+  }
+
+  .boton-archivo {
+    @apply relative overflow-hidden;
+  }
+
+  .archivo-oculto {
+    @apply absolute inset-0 size-full cursor-pointer opacity-0;
+  }
+}

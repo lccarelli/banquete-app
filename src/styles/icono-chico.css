@@ -1,0 +1,124 @@
+@layer components {
+  .icono-chico {
+    @apply size-4 shrink-0;
+  }
+
+  .pin-pie {
+    @apply flex flex-col gap-2 p-3;
+  }
+
+  .pin-tipo {
+    @apply text-[0.7rem] font-medium tracking-[0.14em] text-suave uppercase;
+  }
+
+  .solapas {
+    @apply mt-2 flex flex-wrap items-end gap-1;
+  }
+
+  .solapa {
+    @apply -mb-0.5 rounded-t-2xl border-2 border-b-0 border-barra/30 bg-secundario px-5 py-2.5 text-sm font-medium text-secundario-tinta anillo-foco hover:bg-secundario/70;
+  }
+
+  .solapa.activa {
+    @apply border-barra bg-barra font-semibold text-barra-tinta hover:bg-barra;
+  }
+
+  .solapa-cantidad {
+    @apply ml-1 font-bold;
+  }
+
+  .etiqueta-nueva {
+    @apply rounded-full bg-primario px-2 py-0.5 text-xs font-semibold text-sobre-primario;
+  }
+
+  .plantilla {
+    @apply relative flex flex-col gap-4 md:gap-6 rounded-b-2xl rounded-tr-2xl border-2 border-barra p-3 md:p-8;
+  }
+
+  .plantilla legend {
+    @apply mb-1 w-full;
+  }
+
+  .controles-listado {
+    @apply mt-3 flex flex-col gap-2 md:flex-row md:flex-wrap md:items-center md:justify-between md:gap-x-6 md:gap-y-2;
+  }
+
+  .buscador {
+    @apply flex min-h-12 items-center gap-2 rounded-full bg-secundario px-4 text-suave focus-within:ring-2 focus-within:ring-barra;
+  }
+
+  .buscador-campo {
+    @apply min-w-0 flex-1 bg-transparent py-2 text-base text-tinta placeholder:text-suave focus:outline-none;
+  }
+
+  .buscador-limpiar {
+    @apply grid size-8 shrink-0 place-items-center rounded-full anillo-foco hover:bg-hoja/60;
+  }
+
+  .orden,
+  .filtro-tipo {
+    @apply flex flex-wrap items-center gap-1.5;
+  }
+
+  .orden .etiqueta,
+  .filtro-tipo .etiqueta {
+    @apply w-full text-xs md:w-auto;
+  }
+
+  .orden .tipo-opcion,
+  .filtro-tipo .tipo-opcion {
+    @apply min-h-7 flex-1 justify-center px-2.5 text-xs md:flex-none md:px-3;
+  }
+
+  .tipos {
+    @apply flex flex-wrap gap-2;
+  }
+
+  .tipo-opcion {
+    @apply inline-flex min-h-9 items-center rounded-full bg-secundario px-4 text-sm font-medium text-secundario-tinta anillo-foco hover:bg-secundario/70;
+  }
+
+  .tipo-opcion.activo {
+    @apply bg-primario text-sobre-primario hover:bg-primario-fuerte;
+  }
+
+  .pin-titulo {
+    @apply font-serif text-base leading-snug font-semibold text-tinta;
+  }
+
+  .pin-fecha {
+    @apply text-xs text-suave;
+  }
+
+  .pin-autor {
+    @apply flex items-center gap-2 text-xs text-suave;
+  }
+
+  .avatar-chico {
+    @apply size-6 shrink-0 rounded-full object-cover;
+  }
+
+  .pagina-detalle {
+    @apply fixed inset-0 z-50 overflow-y-auto bg-hoja;
+  }
+
+  .cerrar-detalle {
+    @apply fixed top-4 right-4 z-10;
+  }
+
+  .detalle {
+    @apply grid min-h-full md:grid-cols-2;
+  }
+
+  .detalle-texto {
+    @apply mx-auto max-w-2xl md:grid-cols-1;
+  }
+
+  .detalle-imagen {
+    @apply h-72 w-full object-cover md:sticky md:top-0 md:h-screen;
+  }
+
+  .detalle-cuerpo {
+    @apply flex flex-col justify-center gap-5 p-6 md:p-12;
+  }
+}
