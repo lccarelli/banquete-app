@@ -51,6 +51,14 @@ describe('editing a recipe', () => {
     await assertSucceeds(editAs('ana', { photoUrls: [photoUrl('ana')], facts: { cost: 3 } }));
   });
 
+  it('lets the author refresh the search index, bounded in size', async () => {
+    await assertSucceeds(editAs('ana', { searchPrefixes: ['b', 'bu', 'bud'] }));
+    await assertFails(editAs('ana', { searchPrefixes: 'bud' }));
+    await assertFails(
+      editAs('ana', { searchPrefixes: Array.from({ length: 201 }, (_, n) => `p${n}`) }),
+    );
+  });
+
   it('rejects edits by another cook or an admin', async () => {
     await assertFails(editAs('juan'));
     await assertFails(editAs('jefa'));

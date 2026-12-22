@@ -77,3 +77,11 @@
     }
   }
 }
+
+@media (width < 64rem) {
+  input,
+  textarea,
+  select {
+    font-size: 1rem;
+  }
+}

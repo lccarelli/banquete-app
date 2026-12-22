@@ -6,6 +6,7 @@ export interface CookDocument {
   readonly bio?: string;
   readonly avatarUrl?: string;
   readonly role: CookRole;
+  readonly searchPrefixes?: readonly string[];
 }
 
 export interface UsernameDocument {

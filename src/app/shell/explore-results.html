@@ -1,0 +1,49 @@
+@if (searching()) {
+  <p class="meta" role="status">Buscando…</p>
+} @else if (!cooks().length && !recipes().length) {
+  <p class="texto-suave" role="status">No encontramos nada con «{{ text().trim() }}».</p>
+}
+
+@if (cooks().length) {
+  <section class="resultados" aria-label="Cocineros">
+    <h2 class="fila-titulo">Cocineros</h2>
+    <ul class="resultados-lista">
+      @for (cook of cooks(); track cook.id) {
+        <li>
+          <a class="resultado" [routerLink]="['/recipes/cook', cook.username]">
+            <img class="resultado-avatar" [src]="cook.avatarUrl ?? 'avatar.svg'" alt="" />
+            <span class="resultado-texto">
+              <span class="resultado-titulo">{{ cook.displayName }}</span>
+              <span class="meta">&#64;{{ cook.username }}</span>
+            </span>
+          </a>
+        </li>
+      }
+    </ul>
+  </section>
+}
+
+@if (recipes().length) {
+  <section class="resultados" aria-label="Publicaciones">
+    <h2 class="fila-titulo">Publicaciones</h2>
+    <ul class="resultados-lista">
+      @for (recipe of recipes(); track recipe.id) {
+        <li>
+          <a class="resultado" [routerLink]="['/recipes', recipe.id]">
+            @if (recipe.content.photoUrls[0]; as cover) {
+              <img class="resultado-portada" [src]="cover" alt="" />
+            } @else {
+              <app-generic-cover class="resultado-portada" [kind]="recipe.content.kind" />
+            }
+            <span class="resultado-texto">
+              <span class="resultado-titulo">{{ recipe.content.title }}</span>
+              <span class="meta"
+                >{{ kindLabels[recipe.content.kind] }} · &#64;{{ recipe.author.username }}</span
+              >
+            </span>
+          </a>
+        </li>
+      }
+    </ul>
+  </section>
+}

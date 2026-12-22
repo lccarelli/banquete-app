@@ -17,12 +17,12 @@ export async function ensureFirebaseEmulators() {
   for (const port of PORTS) {
     await waitUntil(() => isListening(port), `El emulador del puerto ${port}`);
   }
-  run('node', ['scripts/seed-emulator.mjs']);
+  run('node', ['--disable-warning=MODULE_TYPELESS_PACKAGE_JSON', 'scripts/seed-emulator.mjs']);
 }
 
 export async function resetFirebaseData() {
   const documents =
     'http://127.0.0.1:8080/emulator/v1/projects/demo-banquete/databases/(default)/documents';
   await fetch(documents, { method: 'DELETE' });
-  run('node', ['scripts/seed-emulator.mjs']);
+  run('node', ['--disable-warning=MODULE_TYPELESS_PACKAGE_JSON', 'scripts/seed-emulator.mjs']);
 }

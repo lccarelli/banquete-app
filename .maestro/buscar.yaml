@@ -1,0 +1,22 @@
+appId: com.trantor.banquete
+name: Buscar
+---
+- launchApp
+- extendedWaitUntil:
+    visible: 'Explorar'
+    timeout: 20000
+- tapOn: 'Explorar'
+- extendedWaitUntil:
+    visible: 'Tips de cocina'
+    timeout: 20000
+- tapOn: 'Buscar recetas o cocineros'
+- inputText: 'ana'
+- extendedWaitUntil:
+    visible: '.*@ana.cocina.*'
+    timeout: 20000
+- eraseText: 10
+- inputText: 'lentejas'
+- extendedWaitUntil:
+    visible: '.*Guiso de lentejas.*'
+    timeout: 20000
+- takeScreenshot: 09-buscar

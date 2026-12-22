@@ -38,6 +38,14 @@ describe('editing a profile', () => {
     );
   });
 
+  it('lets a cook update their search index, bounded in size', async () => {
+    await assertSucceeds(editAs('ana', { searchPrefixes: ['a', 'an', 'ana'] }));
+    await assertFails(editAs('ana', { searchPrefixes: 'ana' }));
+    await assertFails(
+      editAs('ana', { searchPrefixes: Array.from({ length: 201 }, (_, n) => `p${n}`) }),
+    );
+  });
+
   it('rejects editing the profile of another cook', async () => {
     await assertFails(editAs('juan', { displayName: 'Juan' }));
   });

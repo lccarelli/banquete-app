@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { doc, getDoc, runTransaction, updateDoc } from 'firebase/firestore';
 import { getDownloadURL, ref, uploadBytes } from 'firebase/storage';
+import { searchPrefixes } from '@shared/domain/search-terms';
 import { FIREBASE_STORAGE, FIRESTORE } from '@shared/infrastructure/firebase';
 import { Cook, CookId, CookProfile, PublicProfile } from '../domain/cook';
 import { CookDirectory, EditableProfile } from '../domain/cook-directory';
@@ -42,7 +43,11 @@ export class FirestoreCooks implements CookDirectory {
       bio: changes.bio,
       avatarUrl,
     };
-    await updateDoc(doc(this.firestore, 'cooks', id), { ...updated });
+    const { username } = await this.find(id);
+    await updateDoc(doc(this.firestore, 'cooks', id), {
+      ...updated,
+      searchPrefixes: searchPrefixes([username, changes.displayName]),
+    });
     return updated;
   }
 
@@ -53,7 +58,11 @@ export class FirestoreCooks implements CookDirectory {
   }
 
   async create(id: string, profile: CookProfile): Promise<Cook> {
-    const cook: CookDocument = { ...profile, role: 'cook' };
+    const cook: CookDocument = {
+      ...profile,
+      role: 'cook',
+      searchPrefixes: searchPrefixes([profile.username, profile.displayName]),
+    };
     const usernameRef = doc(this.firestore, 'usernames', profile.username);
     await runTransaction(this.firestore, async (transaction) => {
       if ((await transaction.get(usernameRef)).exists()) {
