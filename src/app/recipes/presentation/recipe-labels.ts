@@ -9,6 +9,12 @@ export const KIND_LABELS: Record<RecipeKind, string> = {
   experience: 'Experiencia',
 };
 
+export const KIND_PLURAL_LABELS: Record<RecipeKind, string> = {
+  recipe: 'Recetas',
+  tip: 'Tips',
+  experience: 'Experiencias',
+};
+
 export const UNIT_LABELS: Record<MeasureUnit, readonly [one: string, many: string]> = {
   g: ['g', 'g'],
   kg: ['kg', 'kg'],

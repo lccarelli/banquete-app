@@ -26,6 +26,6 @@ export class RecipeSources {
   }
 
   feed(order: FeedOrder): RecipeSource {
-    return (after) => this.getFeed.execute({ order, after });
+    return (after) => this.getFeed.execute({ order, kind: null, after });
   }
 }

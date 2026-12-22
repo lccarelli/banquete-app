@@ -1,14 +1,27 @@
 <section class="pagina-ancha">
-  <h1 class="titulo">Recetas</h1>
+  <div class="muro-encabezado">
+    <h1 class="titulo">Recetas</h1>
+    <label class="orden-compacto">
+      <span class="sr-only">Ordenar por</span>
+      <select (change)="showOrder($any($event.target).value)">
+        @for (option of orders; track option.value) {
+          <option [value]="option.value" [selected]="option.value === order()">
+            {{ option.label }}
+          </option>
+        }
+      </select>
+      <app-icon name="chevron" [small]="true" />
+    </label>
+  </div>
 
   <app-quick-filters
-    label="Ordenar recetas"
-    [options]="orders"
-    [selected]="order()"
-    (chosen)="showFeed($event)"
+    label="Tipo de publicación"
+    [options]="kinds"
+    [selected]="kind()"
+    (chosen)="showKind($event)"
   />
 
-  <app-recipe-wall [source]="source()" emptyMessage="Todavía no hay recetas" />
+  <app-recipe-wall [source]="source()" emptyMessage="Todavía no hay publicaciones de este tipo" />
 </section>
 
 <a class="boton-flotante" routerLink="/recipes/new" aria-label="Publicar receta">
