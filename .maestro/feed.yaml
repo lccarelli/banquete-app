@@ -3,6 +3,10 @@ name: Ver el feed
 ---
 - launchApp
 - extendedWaitUntil:
+    visible: 'Tu cocina'
+    timeout: 20000
+- tapOn: 'Recetas'
+- extendedWaitUntil:
     visible: 'Tarta de acelga'
     timeout: 20000
 - takeScreenshot: 02-feed

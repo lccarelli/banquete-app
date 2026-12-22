@@ -1,0 +1,64 @@
+@let current = recipe();
+<div class="pin-cuerpo">
+  <a
+    class="pin"
+    [routerLink]="['/recipes', current.id]"
+    [attr.aria-label]="current.content.title"
+  ></a>
+  @if (current.content.photoUrls[0]; as cover) {
+    <img class="pin-imagen" [src]="cover" alt="" loading="lazy" />
+  } @else {
+    <app-generic-cover [kind]="current.content.kind" />
+  }
+  <span class="pin-pie">
+    <span class="pin-tipo">{{ kindLabels[current.content.kind] }}</span>
+    <span class="pin-titulo">{{ current.content.title }}</span>
+    <a class="pin-autor pin-autor-enlace" [routerLink]="['/recipes/cook', current.author.username]">
+      <img
+        class="avatar-chico"
+        [src]="current.author.avatarUrl ?? 'avatar.svg'"
+        [alt]="'Foto de ' + current.author.username"
+      />
+      &#64;{{ current.author.username }}
+    </a>
+    <span class="pin-fecha">{{ current.content.publishedAt | relativeDate }}</span>
+  </span>
+</div>
+
+<div class="pin-acciones">
+  <button
+    type="button"
+    class="metrica boton-metrica"
+    [class.guardada]="current.savedByMe"
+    [attr.aria-pressed]="current.savedByMe"
+    [attr.aria-label]="current.savedByMe ? 'Quitar de guardadas' : 'Guardar receta'"
+    (click)="saveToggled.emit()"
+  >
+    <app-icon name="bookmark" [small]="true" [filled]="current.savedByMe" />
+  </button>
+
+  <button
+    type="button"
+    class="metrica boton-metrica pin-derecha"
+    [class.activa]="current.likes.givenByMe"
+    [attr.aria-pressed]="current.likes.givenByMe"
+    [attr.aria-label]="
+      (current.likes.givenByMe ? 'Quitar me gusta' : 'Dar me gusta') +
+      ' (' +
+      current.likes.count +
+      ')'
+    "
+    (click)="likeToggled.emit()"
+  >
+    <app-icon name="heart" [small]="true" [filled]="current.likes.givenByMe" />
+    <span aria-hidden="true">{{ current.likes.count }}</span>
+  </button>
+
+  <span
+    class="metrica metrica-comentarios"
+    [attr.aria-label]="current.commentCount + ' comentarios'"
+  >
+    <app-icon name="comment" [small]="true" />
+    <span aria-hidden="true">{{ current.commentCount }}</span>
+  </span>
+</div>

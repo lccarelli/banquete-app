@@ -52,3 +52,29 @@ export function describeFacts(facts: RecipeFacts): string {
     .filter(Boolean)
     .join(' · ');
 }
+
+export const UNIT_NAMES: Record<MeasureUnit, string> = {
+  g: 'gramos',
+  kg: 'kilogramos',
+  ml: 'mililitros',
+  l: 'litros',
+  cup: 'taza',
+  tablespoon: 'cucharada',
+  teaspoon: 'cucharadita',
+  unit: 'unidad',
+  pinch: 'pizca',
+  'to-taste': 'a gusto',
+};
+
+export const UNIT_SHORT_NAMES: Record<MeasureUnit, string> = {
+  g: 'g',
+  kg: 'kg',
+  ml: 'ml',
+  l: 'l',
+  cup: 'taza',
+  tablespoon: 'cda.',
+  teaspoon: 'cdita.',
+  unit: 'u.',
+  pinch: 'pizca',
+  'to-taste': 'a gusto',
+};

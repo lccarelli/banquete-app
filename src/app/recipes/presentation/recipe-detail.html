@@ -1,0 +1,101 @@
+@if (errorMessage(); as message) {
+  <div class="pagina">
+    <app-notice title="No se pudo abrir la receta" (closed)="errorMessage.set(null)">{{
+      message
+    }}</app-notice>
+    @if (!gone()) {
+      <button type="button" class="enlace self-start" (click)="load()">Reintentar</button>
+    }
+  </div>
+}
+
+@if (recipe(); as current) {
+  <article class="detalle" [class.detalle-texto]="!current.content.photoUrls.length">
+    @if (current.content.photoUrls[0]; as cover) {
+      <img class="detalle-imagen" [src]="cover" [alt]="current.content.title" />
+    }
+    <div class="detalle-cuerpo">
+      <span class="pin-tipo">{{ kindLabels[current.content.kind] }}</span>
+      <div class="titulo-detalle">
+        <h2 class="titulo">{{ current.content.title }}</h2>
+        @if (current.canBeRemovedBy(remover())) {
+          <div class="acciones-detalle">
+            <app-remove-recipe-button [removing]="removing()" (confirmed)="remove(current)" />
+          </div>
+        }
+      </div>
+      <header class="flex items-center gap-3">
+        <img
+          class="avatar"
+          [src]="current.author.avatarUrl ?? 'avatar.svg'"
+          [alt]="'Foto de ' + current.author.username"
+        />
+        <div>
+          <p class="nombre">
+            <a class="enlace-autor" [routerLink]="['/recipes/cook', current.author.username]">
+              {{ current.author.displayName }}
+            </a>
+            <span class="detalle-publicacion">&#64;{{ current.author.username }}</span>
+          </p>
+          <p
+            class="detalle-publicacion"
+            [attr.title]="current.content.publishedAt | date: 'd/M/y HH:mm'"
+          >
+            {{ current.content.publishedAt | relativeDate }}
+          </p>
+        </div>
+      </header>
+      <span class="metricas metricas-detalle">
+        <button
+          type="button"
+          class="metrica boton-metrica"
+          [class.guardada]="current.savedByMe"
+          [attr.aria-pressed]="current.savedByMe"
+          [attr.aria-label]="current.savedByMe ? 'Quitar de guardadas' : 'Guardar receta'"
+          (click)="toggleSave(current)"
+        >
+          <app-icon name="bookmark" [small]="true" [filled]="current.savedByMe" />
+        </button>
+        <button
+          type="button"
+          class="metrica boton-metrica pin-derecha"
+          [class.activa]="current.likes.givenByMe"
+          [attr.aria-pressed]="current.likes.givenByMe"
+          [attr.aria-label]="
+            (current.likes.givenByMe ? 'Quitar me gusta' : 'Dar me gusta') +
+            ' (' +
+            current.likes.count +
+            ')'
+          "
+          (click)="toggleLike(current)"
+        >
+          <app-icon name="heart" [small]="true" [filled]="current.likes.givenByMe" />
+          <span aria-hidden="true">{{ current.likes.count }}</span>
+        </button>
+        <span class="metrica" [attr.aria-label]="current.commentCount + ' comentarios'">
+          <app-icon name="comment" [small]="true" />
+          <span aria-hidden="true">{{ current.commentCount }}</span>
+        </span>
+      </span>
+      @if (actionError(); as message) {
+        <p class="mensaje-error" role="alert">{{ message }}</p>
+      }
+
+      <app-recipe-sheet [recipe]="current" />
+
+      @if (current.content.photoUrls.length > 1) {
+        <span class="paso-imagenes">
+          @for (url of current.content.photoUrls.slice(1); track url; let n = $index) {
+            <img
+              class="paso-imagen"
+              [src]="url"
+              [alt]="current.content.title + ', foto ' + (n + 2)"
+            />
+          }
+        </span>
+      }
+
+      <ng-content />
+    </div>
+  </article>
+}

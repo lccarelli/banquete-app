@@ -1,39 +1,61 @@
-<ion-list lines="full">
-  <ion-list-header><ion-label>Preparación</ion-label></ion-list-header>
-  <ion-reorder-group [disabled]="false" (ionReorderEnd)="move($event)">
+<fieldset class="seccion-pasos">
+  <legend class="etiqueta">Pasos</legend>
+  <div class="ingredientes" cdkDropList (cdkDropListDropped)="drop($event)">
     @for (step of steps().controls; track step; let index = $index) {
-      <ion-item [formGroup]="step">
-        <div class="step">
-          <span class="position">Paso {{ index + 1 }}</span>
-          <ion-input
+      <div class="paso-fila" cdkDrag cdkDragPreviewContainer="parent" [formGroup]="step">
+        <button
+          type="button"
+          class="manija"
+          cdkDragHandle
+          [attr.aria-label]="
+            'Mover el paso ' + (index + 1) + ' (arrastrá, o usá las flechas arriba y abajo)'
+          "
+          (keydown.arrowup)="move(index, index - 1); $event.preventDefault()"
+          (keydown.arrowdown)="move(index, index + 1); $event.preventDefault()"
+        >
+          <svg class="icono-chico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="9" cy="6" r="1.6" />
+            <circle cx="15" cy="6" r="1.6" />
+            <circle cx="9" cy="12" r="1.6" />
+            <circle cx="15" cy="12" r="1.6" />
+            <circle cx="9" cy="18" r="1.6" />
+            <circle cx="15" cy="18" r="1.6" />
+          </svg>
+        </button>
+        <span class="numero-paso" aria-hidden="true">{{ index + 1 }}</span>
+        <div class="paso-cuerpo">
+          <input
+            class="campo paso-titulo"
             formControlName="title"
-            aria-label="Título del paso {{ index + 1 }}"
-            placeholder="Título (opcional)"
-            [maxlength]="80"
+            placeholder="Título del paso (opcional)"
+            aria-label="Título del paso (opcional)"
           />
-          <ion-textarea
+          <textarea
+            class="campo"
+            rows="5"
             formControlName="text"
-            aria-label="Descripción del paso {{ index + 1 }}"
-            placeholder="Qué hay que hacer"
-            [autoGrow]="true"
-            [maxlength]="2000"
-          />
+            placeholder="Descripción del paso (opcional)"
+            [attr.aria-label]="'Paso ' + (index + 1)"
+          ></textarea>
         </div>
-        <ion-button
-          slot="end"
-          fill="clear"
-          color="medium"
-          aria-label="Quitar paso {{ index + 1 }}"
+        <button
+          type="button"
+          class="boton-icono"
+          [attr.aria-label]="'Quitar el paso ' + (index + 1)"
           (click)="remove(index)"
         >
-          <ion-icon slot="icon-only" name="remove-circle-outline" />
-        </ion-button>
-        <ion-reorder slot="end" />
-      </ion-item>
+          <app-icon name="minus" [small]="true" />
+        </button>
+      </div>
     }
-  </ion-reorder-group>
-  <ion-button fill="clear" [disabled]="steps().length >= maxSteps" (click)="add()">
-    <ion-icon slot="start" name="add-circle-outline" />
-    Sumar paso
-  </ion-button>
-</ion-list>
+  </div>
+  <button
+    type="button"
+    class="boton-agregar"
+    [disabled]="steps().length >= maxSteps"
+    (click)="add()"
+  >
+    <app-icon name="plus" [small]="true" />
+    Agregar paso
+  </button>
+</fieldset>

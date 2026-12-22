@@ -1,8 +1,10 @@
+import { Notice } from '@shared/presentation/notice';
+import { Icon } from '@shared/presentation/icon';
+import { RelativeDatePipe } from '@shared/presentation/relative-date.pipe';
 import { DatePipe } from '@angular/common';
 import { Component, inject, input, output, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { IonButton, IonNote, IonTextarea } from '@ionic/angular';
 import { FormSubmission } from '@shared/presentation/form-submission';
 import { EditComment } from '../application/edit-comment.use-case';
 import { Comment } from '../domain/comment';
@@ -10,9 +12,8 @@ import { COMMENT_MAX_LENGTH } from '../domain/comment-text';
 
 @Component({
   selector: 'app-comment-item',
-  imports: [DatePipe, ReactiveFormsModule, RouterLink, IonButton, IonTextarea, IonNote],
+  imports: [DatePipe, ReactiveFormsModule, RouterLink, Icon, Notice, RelativeDatePipe],
   templateUrl: './comment-item.html',
-  styleUrl: './comments.scss',
 })
 export class CommentItem {
   private readonly editComment = inject(EditComment);

@@ -1,51 +1,27 @@
-<ion-header>
-  <ion-toolbar>
-    <ion-title>Recetas</ion-title>
-  </ion-toolbar>
-  <ion-toolbar>
-    <ion-segment [value]="order()" (ionChange)="showFeed($any($event.detail.value))">
-      <ion-segment-button value="newest"><ion-label>Recientes</ion-label></ion-segment-button>
-      <ion-segment-button value="most-liked"
-        ><ion-label>Más queridas</ion-label></ion-segment-button
-      >
-    </ion-segment>
-  </ion-toolbar>
-</ion-header>
+<section class="pagina-ancha">
+  <h1 class="titulo">Recetas</h1>
 
-<ion-content>
-  <ion-refresher slot="fixed" (ionRefresh)="refresh($event)">
-    <ion-refresher-content />
-  </ion-refresher>
+  <div class="controles-listado">
+    <div class="orden" role="group" aria-label="Ordenar por">
+      <span class="etiqueta">Ordenar por</span>
+      @for (option of orders; track option.value) {
+        <button
+          type="button"
+          class="tipo-opcion"
+          [class.activo]="order() === option.value"
+          [attr.aria-pressed]="order() === option.value"
+          (click)="showFeed(option.value)"
+        >
+          {{ option.label }}
+        </button>
+      }
+    </div>
+  </div>
 
-  @for (recipe of store.recipes(); track recipe.id) {
-    <app-recipe-card
-      [recipe]="recipe"
-      [removable]="store.canRemove(recipe)"
-      (likeToggled)="store.toggleLike(recipe)"
-      (saveToggled)="store.toggleSave(recipe)"
-      (removeRequested)="remove(recipe)"
-    />
-  }
+  <app-recipe-wall [source]="source()" emptyMessage="Todavía no hay recetas" />
+</section>
 
-  @if (store.isEmpty()) {
-    <p class="empty">Todavía no hay recetas. ¡Publicá la primera!</p>
-  }
-
-  <ion-infinite-scroll [disabled]="!store.hasMore()" (ionInfinite)="loadMore($event)">
-    <ion-infinite-scroll-content />
-  </ion-infinite-scroll>
-
-  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
-    <ion-fab-button aria-label="Publicar" (click)="compose()">
-      <ion-icon name="add" />
-    </ion-fab-button>
-  </ion-fab>
-
-  <ion-toast
-    [isOpen]="store.errorMessage() !== null"
-    [message]="store.errorMessage()"
-    [duration]="3000"
-    color="danger"
-    (didDismiss)="store.dismissError()"
-  />
-</ion-content>
+<a class="boton-flotante" routerLink="/recipes/new" aria-label="Publicar receta">
+  <app-icon name="plus" />
+  <span class="texto-de-escritorio">Publicar receta</span>
+</a>

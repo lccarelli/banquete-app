@@ -3,6 +3,10 @@ name: Guardar una receta
 ---
 - launchApp
 - extendedWaitUntil:
+    visible: 'Tu cocina'
+    timeout: 20000
+- tapOn: 'Recetas'
+- extendedWaitUntil:
     visible: 'Tarta de acelga'
     timeout: 20000
 - tapOn:
@@ -11,7 +15,6 @@ name: Guardar una receta
 - extendedWaitUntil:
     visible: 'Quitar de guardadas'
     timeout: 10000
-- tapOn: 'Mi recetario'
 - tapOn: 'Guardadas'
 - extendedWaitUntil:
     visible: 'Tarta de acelga'

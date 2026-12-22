@@ -1,51 +1,25 @@
-import { Component, inject, input } from '@angular/core';
-import {
-  IonBackButton,
-  IonButtons,
-  IonContent,
-  IonHeader,
-  IonTitle,
-  IonToolbar,
-} from '@ionic/angular';
+import { Component, computed, inject, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { CookProfileHeader } from '@identity/presentation/cook-profile-header';
-import { GetCookRecipes } from '@recipes/application/get-cook-recipes.use-case';
-import { FeedCursor } from '@recipes/domain/recipe-page';
-import { RecipeList } from '@recipes/presentation/recipe-list';
+import { RecipeWall } from '@recipes/presentation/recipe-wall';
+import { RecipeSources } from './recipe-sources';
 
 @Component({
   selector: 'app-cook-page',
-  imports: [
-    IonHeader,
-    IonToolbar,
-    IonButtons,
-    IonBackButton,
-    IonTitle,
-    IonContent,
-    CookProfileHeader,
-    RecipeList,
-  ],
+  imports: [RouterLink, CookProfileHeader, RecipeWall],
   template: `
-    <ion-header>
-      <ion-toolbar>
-        <ion-buttons slot="start">
-          <ion-back-button defaultHref="/recipes" text="Recetas" />
-        </ion-buttons>
-        <ion-title>Recetario</ion-title>
-      </ion-toolbar>
-    </ion-header>
-    <ion-content>
+    <section class="pagina-ancha">
+      <a class="enlace" routerLink="/recipes">← Volver</a>
       <app-cook-profile-header [username]="username()" />
-      <h2 class="section-title">Recetas</h2>
-      <app-recipe-list [source]="recipesOfCook" emptyMessage="Todavía no publicó recetas." />
-    </ion-content>
+      <h2 class="pestana">Últimas publicaciones</h2>
+      <app-recipe-wall [source]="source()" emptyMessage="Todavía no publicó nada." />
+    </section>
   `,
-  styleUrl: './recipe-book.scss',
 })
 export class CookPage {
-  private readonly getCookRecipes = inject(GetCookRecipes);
+  private readonly sources = inject(RecipeSources);
 
   readonly username = input.required<string>();
 
-  protected readonly recipesOfCook = (after: FeedCursor | null) =>
-    this.getCookRecipes.execute({ username: this.username(), after });
+  protected readonly source = computed(() => this.sources.ofCook(this.username()));
 }

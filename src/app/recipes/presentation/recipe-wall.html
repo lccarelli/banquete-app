@@ -1,0 +1,33 @@
+@if (store.errorMessage(); as message) {
+  <app-notice title="Algo no salió bien" (closed)="store.dismissError()">{{ message }}</app-notice>
+}
+
+<div class="muro">
+  @for (column of wall(); track $index) {
+    <div class="muro-columna">
+      @for (recipe of column; track recipe.id) {
+        <app-recipe-pin
+          [recipe]="recipe"
+          (likeToggled)="store.toggleLike(recipe)"
+          (saveToggled)="store.toggleSave(recipe)"
+        />
+      }
+    </div>
+  }
+</div>
+
+@if (store.isEmpty()) {
+  <p class="tarjeta estado-vacio">{{ emptyMessage() }}</p>
+}
+
+@if (store.hasMore() && !store.loading()) {
+  <div class="ver-mas">
+    <button type="button" class="boton-ver-mas" (click)="store.loadMore()">
+      <span class="boton-ver-mas-relleno" aria-hidden="true"></span>
+      <span class="boton-ver-mas-texto">
+        Ver más
+        <app-icon name="chevron" [small]="true" />
+      </span>
+    </button>
+  </div>
+}
