@@ -5,8 +5,8 @@
 }
 
 @if (cooks().length) {
-  <section class="resultados" aria-label="Cocineros">
-    <h2 class="fila-titulo">Cocineros</h2>
+  <section class="resultados" aria-label="Personas">
+    <h2 class="fila-titulo">Personas</h2>
     <ul class="resultados-lista">
       @for (cook of cooks(); track cook.id) {
         <li>

@@ -21,8 +21,8 @@ const FEATURED = 5;
           #campo
           class="buscador-campo"
           type="search"
-          placeholder="Buscá recetas o cocineros"
-          aria-label="Buscar recetas o cocineros"
+          placeholder="Buscá recetas o personas"
+          aria-label="Buscar recetas o personas"
           enterkeyhint="search"
           autocomplete="off"
           autocapitalize="none"

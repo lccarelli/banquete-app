@@ -9,7 +9,7 @@ name: Buscar
 - extendedWaitUntil:
     visible: 'Tips de cocina'
     timeout: 20000
-- tapOn: 'Buscar recetas o cocineros'
+- tapOn: 'Buscar recetas o personas'
 - inputText: 'ana'
 - extendedWaitUntil:
     visible: '.*@ana.cocina.*'
