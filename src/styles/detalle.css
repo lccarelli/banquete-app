@@ -48,7 +48,7 @@
   }
 
   .seccion-detalle {
-    @apply flex flex-col gap-2 rounded-3xl px-4 py-4;
+    @apply -mx-4 flex flex-col gap-2 px-4 py-4 md:-mx-12 md:px-12;
   }
 
   .seccion-celeste .campo-comentario {
@@ -83,7 +83,7 @@
 @layer components {
   @media (width < 64rem) {
     .detalle-cuerpo {
-      @apply gap-3 px-3 pb-28;
+      @apply gap-3 px-4 pb-28;
     }
 
     .detalle-texto .detalle-cuerpo {
