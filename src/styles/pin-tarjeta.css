@@ -1,6 +1,6 @@
 @layer components {
   .pin-portada {
-    @apply relative;
+    @apply pointer-events-none relative;
   }
 
   .pin-tipo-flotante {
@@ -8,7 +8,7 @@
   }
 
   .pin-guardar {
-    @apply absolute right-2 bottom-2 z-10 grid size-11 place-items-center rounded-full bg-hoja/90 text-tinta shadow-hoja backdrop-blur-sm transition-transform anillo-foco active:scale-90;
+    @apply pointer-events-auto absolute right-2 bottom-2 z-10 grid size-11 place-items-center rounded-full bg-hoja/90 text-tinta shadow-hoja backdrop-blur-sm transition-transform anillo-foco active:scale-90;
   }
 
   .pin-guardar.guardada {
@@ -20,7 +20,7 @@
   }
 
   .pin-cuerpo .pin-autor {
-    @apply min-w-0 gap-1 text-[0.7rem];
+    @apply min-w-0 gap-1 text-xs;
   }
 
   .pin-cuerpo .pin-autor-enlace {
@@ -28,7 +28,7 @@
   }
 
   .pin-cuerpo .pin-fecha {
-    @apply shrink-0 text-[0.7rem] whitespace-nowrap;
+    @apply shrink-0 text-[0.625rem] whitespace-nowrap;
   }
 
   .avatar-mini {
