@@ -36,22 +36,32 @@
       <a class="boton-principal" routerLink="/recipes/new">Crear una publicación</a>
     </div>
 
-    <div class="plantilla">
-      <app-latest-recipes title="Mis últimas publicaciones" [source]="sources.mine()" />
-      <div class="tableros">
-        <app-recipe-board
-          link="/account/recipes"
-          title="Mis publicaciones"
-          detail="Lo que compartiste"
-          [source]="sources.mine()"
-        />
-        <app-recipe-board
-          link="/account/saved"
-          title="Guardadas"
-          detail="Tus favoritas"
-          [source]="sources.saved()"
-        />
-      </div>
+    <div class="tableros">
+      <app-recipe-board
+        link="/account/recipes"
+        title="Mis publicaciones"
+        detail="Lo que compartiste"
+        [source]="sources.mine()"
+      />
+      <app-recipe-board
+        link="/account/saved"
+        title="Guardadas"
+        detail="Tus favoritas"
+        [source]="sources.saved()"
+      />
+      <app-recipe-board
+        link="/recipes"
+        [params]="{ order: 'most-liked' }"
+        title="Lo más gustado"
+        detail="Lo que más le gusta a la comunidad"
+        [source]="sources.feed('most-liked')"
+      />
+      <app-recipe-board
+        link="/recipes"
+        title="Todo lo que se comparte"
+        detail="Lo último de la comunidad"
+        [source]="sources.feed('newest')"
+      />
     </div>
   }
 </section>
