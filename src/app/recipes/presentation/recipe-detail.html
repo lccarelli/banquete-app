@@ -17,9 +17,20 @@
     <div class="detalle-cuerpo">
       <div class="detalle-barra">
         <span class="pin-tipo-flotante">{{ kindLabels[current.content.kind] }}</span>
-        @if (current.canBeRemovedBy(remover())) {
-          <app-remove-recipe-button [removing]="removing()" (confirmed)="remove(current)" />
-        }
+        <span class="detalle-barra-acciones">
+          @if (current.canBeEditedBy(remover()?.id ?? null)) {
+            <a
+              class="boton-icono"
+              aria-label="Editar publicación"
+              [routerLink]="['/recipes', current.id, 'edit']"
+            >
+              <app-icon name="pencil" />
+            </a>
+          }
+          @if (current.canBeRemovedBy(remover())) {
+            <app-remove-recipe-button [removing]="removing()" (confirmed)="remove(current)" />
+          }
+        </span>
       </div>
       <h2 class="titulo">{{ current.content.title }}</h2>
       <header class="detalle-autor">
@@ -37,6 +48,9 @@
             <span [attr.title]="current.content.publishedAt | date: 'd/M/y HH:mm'"
               >· {{ current.content.publishedAt | relativeDate }}</span
             >
+            @if (current.content.editedAt) {
+              <span>&#32;· editada</span>
+            }
           </p>
         </div>
       </header>

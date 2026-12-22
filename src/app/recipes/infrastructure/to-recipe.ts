@@ -19,6 +19,7 @@ export function toRecipe(id: string, document: RecipeDocument, mine: MyMarks): R
       facts: document.facts,
       photoUrls: document.photoUrls,
       publishedAt: document.publishedAt.toDate(),
+      editedAt: document.editedAt?.toDate(),
     },
     {
       id: document.author.id,

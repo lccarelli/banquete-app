@@ -23,6 +23,7 @@ import { FeedOrder } from '../domain/feed-order';
 import { NewRecipe } from '../domain/new-recipe';
 import { Recipe, RecipeId } from '../domain/recipe';
 import { FeedCursor, RecipePage } from '../domain/recipe-page';
+import { RecipeEdit } from '../domain/recipe-edit';
 import { RecipeRepository } from '../domain/recipe-repository';
 import { RecipePhotoStorage } from './recipe-photo-storage';
 import { FirestoreRecipeReader } from './firestore-recipe-reader';
@@ -83,6 +84,22 @@ export class FirestoreRecipeRepository implements RecipeRepository {
     const photoUrls = await this.photoStorage.upload(author.id, reference.id, recipe.photos);
     await setDoc(reference, toRecipeDocument(recipe, author, photoUrls));
     return reference.id as RecipeId;
+  }
+
+  async edit(id: RecipeId, edit: RecipeEdit): Promise<void> {
+    const author = await readSignedInAuthor(this.firestore, this.auth);
+    const added = await this.photoStorage.upload(author.id, id, edit.newPhotos);
+    const { kind, title, note, ingredients, steps, facts } = edit;
+    await updateDoc(doc(this.firestore, 'recipes', id), {
+      kind,
+      title,
+      note,
+      ingredients,
+      steps,
+      facts,
+      photoUrls: [...edit.keptPhotoUrls, ...added],
+      editedAt: serverTimestamp(),
+    });
   }
 
   async remove(id: RecipeId): Promise<void> {

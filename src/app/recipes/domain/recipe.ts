@@ -11,6 +11,7 @@ export type RecipeId = string & { readonly brand: 'RecipeId' };
 export interface RecipeContent extends RecipeBody {
   readonly photoUrls: readonly string[];
   readonly publishedAt: Date;
+  readonly editedAt?: Date;
 }
 
 export class Recipe {
@@ -25,6 +26,16 @@ export class Recipe {
 
   canBeRemovedBy(remover: Remover | null): boolean {
     return remover !== null && (remover.isAdmin || remover.id === this.author.id);
+  }
+
+  canBeEditedBy(cookId: string | null): boolean {
+    return cookId === this.author.id;
+  }
+
+  assertEditableBy(cookId: string | null): void {
+    if (!this.canBeEditedBy(cookId)) {
+      throw new RecipeNotYours();
+    }
   }
 
   assertRemovableBy(remover: Remover | null): void {
