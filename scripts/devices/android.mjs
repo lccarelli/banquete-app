@@ -11,6 +11,12 @@ export function androidDeviceId() {
     .find(([id, state]) => id.startsWith('emulator-') && state === 'device')?.[0];
 }
 
+export function reachFirebaseEmulators(id) {
+  for (const port of FIREBASE_EMULATOR_PORTS) {
+    read(ADB, ['-s', id, 'reverse', `tcp:${port}`, `tcp:${port}`]);
+  }
+}
+
 export async function openOnAndroid(environment) {
   if (!androidDeviceId()) {
     const emulator = `${ANDROID_HOME}/emulator/emulator`;
@@ -26,9 +32,7 @@ export async function openOnAndroid(environment) {
     () => read(ADB, ['-s', id, 'shell', 'getprop', 'sys.boot_completed']) === '1',
     'El arranque de Android',
   );
-  for (const port of FIREBASE_EMULATOR_PORTS) {
-    read(ADB, ['-s', id, 'reverse', `tcp:${port}`, `tcp:${port}`]);
-  }
+  reachFirebaseEmulators(id);
   await runAsync('npx', ['cap', 'run', 'android', '--target', id, '--no-sync'], {
     env: environment,
   });

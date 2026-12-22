@@ -25,11 +25,31 @@
     @apply flex items-center justify-between gap-4;
   }
 
-  .orden-compacto {
-    @apply relative flex items-center rounded-full bg-marco text-sm font-medium text-tinta focus-within:ring-2 focus-within:ring-tinta [&_svg]:pointer-events-none [&_svg]:absolute [&_svg]:right-3;
+  .menu-orden {
+    @apply relative;
   }
 
-  .orden-compacto select {
-    @apply appearance-none bg-transparent py-2 pr-9 pl-4 outline-none;
+  .menu-orden-boton {
+    @apply grid size-11 place-items-center rounded-full bg-marco text-tinta transition-colors anillo-foco hover:bg-linea;
+  }
+
+  .menu-orden-boton.abierto {
+    @apply bg-tinta text-papel;
+  }
+
+  .menu-orden-panel {
+    @apply absolute top-full right-0 z-30 mt-2 flex min-w-60 flex-col rounded-3xl bg-hoja/85 p-2 shadow-flota backdrop-blur-xl animate-[aparecer_150ms_ease-out];
+  }
+
+  .menu-orden-titulo {
+    @apply px-4 pt-2 pb-1 text-sm text-suave;
+  }
+
+  .menu-orden-opcion {
+    @apply flex items-center gap-3 rounded-2xl px-3 py-3 text-left text-base font-medium text-tinta anillo-foco hover:bg-marco;
+  }
+
+  .menu-orden-tilde {
+    @apply grid size-5 place-items-center;
   }
 }

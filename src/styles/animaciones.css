@@ -46,3 +46,10 @@
     transform: rotate(360deg) scale(1);
   }
 }
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}

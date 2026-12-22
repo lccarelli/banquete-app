@@ -2,6 +2,7 @@ import { Component, computed, inject, input, linkedSignal, signal, viewChild } f
 import { RouterLink } from '@angular/router';
 import { Icon } from '@shared/presentation/icon';
 import { QuickFilter, QuickFilters } from '@shared/presentation/quick-filters';
+import { SortMenu, SortOption } from '@shared/presentation/sort-menu';
 import { GetFeed } from '../application/get-feed.use-case';
 import { FeedOrder } from '../domain/feed-order';
 import { RECIPE_KINDS, RecipeKind } from '../domain/recipe-kind';
@@ -13,7 +14,7 @@ type KindFilter = RecipeKind | 'all';
 
 @Component({
   selector: 'app-feed',
-  imports: [RouterLink, Icon, QuickFilters, RecipeWall],
+  imports: [RouterLink, Icon, QuickFilters, SortMenu, RecipeWall],
   templateUrl: './feed.page.html',
 })
 export class FeedPage {
@@ -24,9 +25,9 @@ export class FeedPage {
     { value: 'all', label: 'Todos' },
     ...RECIPE_KINDS.map((kind) => ({ value: kind, label: KIND_PLURAL_LABELS[kind] })),
   ];
-  protected readonly orders: readonly QuickFilter<FeedOrder>[] = [
-    { value: 'newest', label: 'Más recientes' },
-    { value: 'most-liked', label: 'Más me gusta' },
+  protected readonly orders: readonly SortOption<FeedOrder>[] = [
+    { value: 'newest', label: 'Más recientes', icon: 'clock' },
+    { value: 'most-liked', label: 'Más me gusta', icon: 'heart' },
   ];
   readonly requestedOrder = input<FeedOrder | undefined>(undefined, { alias: 'order' });
 

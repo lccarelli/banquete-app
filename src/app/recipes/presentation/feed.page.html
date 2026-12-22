@@ -1,17 +1,12 @@
 <section class="pagina-ancha">
   <div class="muro-encabezado">
     <h1 class="titulo">Recetas</h1>
-    <label class="orden-compacto">
-      <span class="sr-only">Ordenar por</span>
-      <select (change)="showOrder($any($event.target).value)">
-        @for (option of orders; track option.value) {
-          <option [value]="option.value" [selected]="option.value === order()">
-            {{ option.label }}
-          </option>
-        }
-      </select>
-      <app-icon name="chevron" [small]="true" />
-    </label>
+    <app-sort-menu
+      label="Ordenar por"
+      [options]="orders"
+      [selected]="order()"
+      (chosen)="showOrder($event)"
+    />
   </div>
 
   <app-quick-filters
