@@ -71,13 +71,15 @@
           <app-icon name="heart" [filled]="current.likes.givenByMe" />
           <span aria-hidden="true">{{ current.likes.count }}</span>
         </button>
-        <span
-          class="metrica metrica-comentarios"
-          [attr.aria-label]="current.commentCount + ' comentarios'"
+        <button
+          type="button"
+          class="pin-me-gusta"
+          [attr.aria-label]="'Ver los comentarios (' + current.commentCount + ')'"
+          (click)="commentsRequested.emit()"
         >
           <app-icon name="comment" />
           <span aria-hidden="true">{{ current.commentCount }}</span>
-        </span>
+        </button>
         <app-share-button [recipeId]="current.id" buttonClass="pin-me-gusta" />
         <button
           type="button"

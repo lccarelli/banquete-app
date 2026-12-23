@@ -1,13 +1,13 @@
-import { Notice } from '@shared/presentation/notice';
-import { Component, OnInit, inject, input } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { COMMENT_MAX_LENGTH } from '../domain/comment-text';
+import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
 import { CommentItem } from './comment-item';
+import { CommentsSheet } from './comments-sheet';
 import { CommentsStore } from './comments.store';
+
+const PREVIEW = 2;
 
 @Component({
   selector: 'app-comments-section',
-  imports: [ReactiveFormsModule, Notice, CommentItem],
+  imports: [CommentItem, CommentsSheet],
   providers: [CommentsStore],
   templateUrl: './comments-section.html',
 })
@@ -17,16 +17,14 @@ export class CommentsSection implements OnInit {
   readonly recipeId = input.required<string>();
   readonly myAvatarUrl = input<string | undefined>();
 
-  protected readonly maxLength = COMMENT_MAX_LENGTH;
-  protected readonly form = new FormGroup({ text: new FormControl('', { nonNullable: true }) });
+  protected readonly sheet = signal<'reading' | 'writing' | null>(null);
+  protected readonly preview = computed(() => this.store.comments().slice(0, PREVIEW));
 
   ngOnInit(): void {
     void this.store.open(this.recipeId());
   }
 
-  protected async send(): Promise<void> {
-    if (await this.store.write(this.form.controls.text.value)) {
-      this.form.reset();
-    }
+  open(writing = false): void {
+    this.sheet.set(writing ? 'writing' : 'reading');
   }
 }

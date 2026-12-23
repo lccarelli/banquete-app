@@ -1,45 +1,9 @@
 <section class="comentarios seccion-detalle" aria-labelledby="titulo-comentarios">
   <h3 class="rotulo-publicacion" id="titulo-comentarios">Comentarios</h3>
 
-  <form class="formulario-comentario" [formGroup]="form" (ngSubmit)="send()" novalidate>
-    <div class="entrada-comentario">
-      <img class="avatar-comentario" [src]="myAvatarUrl() ?? 'avatar.svg'" alt="Tu foto" />
-      <div class="entrada-campo">
-        <textarea
-          class="campo campo-comentario"
-          rows="3"
-          formControlName="text"
-          placeholder="Escribí un comentario"
-          aria-label="Tu comentario"
-        ></textarea>
-      </div>
-    </div>
-    <div class="pie-comentario">
-      <span class="meta" [class.contador-excedido]="form.controls.text.value.length > maxLength">
-        {{ form.controls.text.value.length }} / {{ maxLength }}
-      </span>
-      <button type="submit" class="boton-principal" [disabled]="store.writing.submitting()">
-        {{ store.writing.submitting() ? 'Enviando…' : 'Comentar' }}
-      </button>
-    </div>
-  </form>
-
-  @if (store.writing.errorMessage(); as message) {
-    <app-notice
-      title="No se pudo publicar el comentario"
-      (closed)="store.writing.errorMessage.set(null)"
-      >{{ message }}</app-notice
-    >
-  }
-
-  @if (store.loadFailed()) {
-    <p class="mensaje-error" role="alert">No se pudieron cargar los comentarios</p>
-    <button type="button" class="enlace self-start" (click)="store.loadMore()">Reintentar</button>
-  }
-
-  @if (store.comments().length) {
+  @if (preview().length) {
     <ul class="lista-comentarios">
-      @for (comment of store.comments(); track comment.id) {
+      @for (comment of preview(); track comment.id) {
         <li class="comentario">
           <app-comment-item
             [comment]="comment"
@@ -49,18 +13,25 @@
         </li>
       }
     </ul>
-  }
-
-  @if (store.comments().length === 0 && !store.loading() && !store.loadFailed()) {
-    <p class="estado-vacio">Todavía no hay comentarios</p>
-  }
-
-  @if (store.hasMore() && !store.loading()) {
-    <div class="ver-mas">
-      <button type="button" class="boton-ver-mas" (click)="store.loadMore()">
-        <span class="boton-ver-mas-relleno" aria-hidden="true"></span>
-        <span class="boton-ver-mas-texto">Ver más comentarios</span>
+    @if (store.total() > preview().length) {
+      <button type="button" class="enlace self-start" (click)="open()">
+        Ver los {{ store.total() }} comentarios
       </button>
-    </div>
+    }
   }
+
+  <button type="button" class="abrir-redactor" (click)="open(true)">
+    <img class="avatar-comentario" [src]="myAvatarUrl() ?? 'avatar.svg'" alt="" />
+    <span class="redactor-pildora redactor-invitacion">
+      {{ preview().length ? 'Agregá un comentario' : 'Escribí el primer comentario' }}
+    </span>
+  </button>
 </section>
+
+@if (sheet(); as mode) {
+  <app-comments-sheet
+    [myAvatarUrl]="myAvatarUrl()"
+    [writing]="mode === 'writing'"
+    (closed)="sheet.set(null)"
+  />
+}
