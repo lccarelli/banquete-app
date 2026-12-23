@@ -10,4 +10,12 @@
   .pin-acciones app-share-button {
     @apply ml-auto;
   }
+
+  .pin-acciones app-share-button .icono-chico {
+    @apply size-3.5;
+  }
+
+  .detalle-acciones app-share-button .icono {
+    @apply size-4;
+  }
 }
