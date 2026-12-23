@@ -1,0 +1,23 @@
+appId: com.trantor.banquete
+name: Ver lo que me compartieron
+---
+- launchApp
+- extendedWaitUntil:
+    visible: '.*Mi perfil.*'
+    timeout: 20000
+- tapOn: '.*Mi perfil.*'
+- extendedWaitUntil:
+    visible: '.*1 nueva.*'
+    timeout: 20000
+- tapOn: '.*Compartidas.*'
+- extendedWaitUntil:
+    visible: '.*Te la compartió @ana.cocina.*'
+    timeout: 20000
+- assertVisible: 'Nueva'
+- assertVisible: 'Ñoquis del 29'
+- takeScreenshot: 12-compartidas
+- tapOn: '← Volver'
+- extendedWaitUntil:
+    visible: '.*Lo que te compartieron.*'
+    timeout: 20000
+- assertNotVisible: '.*1 nueva.*'

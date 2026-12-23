@@ -97,7 +97,18 @@ async function seedRecipes() {
   await batch.commit();
 }
 
+async function seedShareFromAnaToLaura() {
+  const [laura, ana] = COOKS;
+  await firestore.doc(`cooks/${laura.uid}/shared/recipe-2`).set({
+    recipeId: 'recipe-2',
+    from: { id: ana.uid, username: ana.username, displayName: ana.displayName },
+    sharedAt: Timestamp.fromMillis(Date.now() - 1_800_000),
+    seen: false,
+  });
+}
+
 await Promise.all(COOKS.map(seedCook));
 await seedRecipes();
+await seedShareFromAnaToLaura();
 console.log(`Seeded ${COOKS.length} cooks and ${DISHES.length} recipes`);
 console.log(`Sign in with ${COOKS[0].email} / ${TEST_PASSWORD}`);

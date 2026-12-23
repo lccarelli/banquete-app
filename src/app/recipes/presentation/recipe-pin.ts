@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { Icon } from '@shared/presentation/icon';
 import { RelativeDatePipe } from '@shared/presentation/relative-date.pipe';
 import { Recipe } from '../domain/recipe';
+import { SharedRecipe } from '../domain/shared-recipe';
 import { GenericCover } from './generic-cover';
 import { KIND_LABELS } from './recipe-labels';
 import { ShareButton } from './share-button';
@@ -15,6 +16,7 @@ import { ShareButton } from './share-button';
 })
 export class RecipePin {
   readonly recipe = input.required<Recipe>();
+  readonly share = input<SharedRecipe | null>(null);
   readonly likeToggled = output<void>();
   readonly saveToggled = output<void>();
 

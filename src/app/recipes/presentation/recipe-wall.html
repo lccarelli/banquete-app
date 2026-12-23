@@ -8,6 +8,7 @@
       @for (recipe of column; track recipe.id) {
         <app-recipe-pin
           [recipe]="recipe"
+          [share]="shares().get(recipe.id) ?? null"
           (likeToggled)="store.toggleLike(recipe)"
           (saveToggled)="store.toggleSave(recipe)"
         />

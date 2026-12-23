@@ -2,6 +2,7 @@ import { Component, DestroyRef, OnInit, computed, inject, input, signal } from '
 import { Icon } from '@shared/presentation/icon';
 import { Notice } from '@shared/presentation/notice';
 import { Recipe } from '../domain/recipe';
+import { SharedRecipe } from '../domain/shared-recipe';
 import { RecipeListStore, RecipeSource } from './recipe-list.store';
 import { RecipePin } from './recipe-pin';
 
@@ -24,6 +25,7 @@ export class RecipeWall implements OnInit {
 
   readonly source = input.required<RecipeSource>();
   readonly emptyMessage = input.required<string>();
+  readonly shares = input<ReadonlyMap<string, SharedRecipe>>(new Map());
 
   protected readonly wall = computed(() => {
     const columns: Recipe[][] = Array.from({ length: this.columns() }, () => []);
