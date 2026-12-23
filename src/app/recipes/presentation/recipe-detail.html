@@ -78,6 +78,7 @@
           <app-icon name="comment" />
           <span aria-hidden="true">{{ current.commentCount }}</span>
         </span>
+        <app-share-button [recipeId]="current.id" buttonClass="pin-me-gusta" />
         <button
           type="button"
           class="detalle-guardar"

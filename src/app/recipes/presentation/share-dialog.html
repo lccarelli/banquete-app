@@ -1,0 +1,95 @@
+<dialog
+  #dialog
+  class="modal dialogo-compartir"
+  aria-labelledby="compartir-titulo"
+  (close)="closed.emit()"
+  (cancel)="sending() && $event.preventDefault()"
+>
+  <h2 id="compartir-titulo" class="titulo-seccion">Compartir con…</h2>
+
+  @if (sharedWith(); as count) {
+    <p role="status">Compartida con {{ count }} {{ count === 1 ? 'persona' : 'personas' }}.</p>
+    <button type="button" class="boton-principal" (click)="close()">Listo</button>
+  } @else {
+    @if (errorMessage(); as message) {
+      <p class="mensaje-error" role="alert">{{ message }}</p>
+    }
+
+    <label class="buscador-personas">
+      <span class="etiqueta">Buscar personas</span>
+      <span class="buscador-personas-caja">
+        <app-icon name="search" [small]="true" />
+        <input
+          class="buscador-personas-campo"
+          type="search"
+          autocomplete="off"
+          placeholder="Nombre o usuario"
+          [value]="text()"
+          (input)="text.set($any($event.target).value)"
+        />
+      </span>
+    </label>
+
+    @if (results().length) {
+      <ul class="personas" aria-label="Resultados">
+        @for (person of results(); track person.id) {
+          <li>
+            <button type="button" class="persona" [disabled]="full()" (click)="choose(person)">
+              <img class="avatar" [src]="person.avatarUrl ?? 'avatar.svg'" alt="" />
+              <span class="persona-datos">
+                <span class="persona-nombre">{{ person.displayName }}</span>
+                <span class="meta">&#64;{{ person.username }}</span>
+              </span>
+              <span class="persona-agregar">
+                <app-icon name="plus" [small]="true" />
+                Agregar
+              </span>
+            </button>
+          </li>
+        }
+      </ul>
+    } @else if (found()?.length === 0) {
+      <p class="meta">No encontramos a nadie con ese nombre.</p>
+    }
+
+    @if (chosen().length) {
+      <div class="elegidas">
+        <p class="etiqueta">Elegidas ({{ chosen().length }}/{{ max }})</p>
+        <ul class="destinatarios">
+          @for (person of chosen(); track person.id) {
+            <li class="destinatario">
+              <img class="avatar-chico" [src]="person.avatarUrl ?? 'avatar.svg'" alt="" />
+              <span>&#64;{{ person.username }}</span>
+              <button
+                type="button"
+                class="destinatario-quitar"
+                [attr.aria-label]="'Quitar a @' + person.username"
+                (click)="drop(person.id)"
+              >
+                <app-icon name="close" [small]="true" />
+              </button>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+
+    @if (full()) {
+      <p class="meta">Podés elegir hasta {{ max }} personas por vez.</p>
+    }
+
+    <div class="modal-acciones">
+      <button type="button" class="boton-secundario" [disabled]="sending()" (click)="close()">
+        Cancelar
+      </button>
+      <button
+        type="button"
+        class="boton-principal"
+        [disabled]="sending() || !chosen().length"
+        (click)="share()"
+      >
+        {{ sending() ? 'Compartiendo…' : 'Compartir (' + chosen().length + ')' }}
+      </button>
+    </div>
+  }
+</dialog>
