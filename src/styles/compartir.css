@@ -12,10 +12,10 @@
   }
 
   .pin-acciones app-share-button .icono-chico {
-    @apply size-3.5;
+    @apply size-[11px];
   }
 
   .detalle-acciones app-share-button .icono {
-    @apply size-4;
+    @apply size-[13px];
   }
 }
