@@ -1,0 +1,27 @@
+appId: com.trantor.banquete
+name: Ver mis avisos
+---
+- launchApp
+- extendedWaitUntil:
+    visible: 'Avisos, 2 sin leer'
+    timeout: 20000
+- tapOn: 'Avisos, 2 sin leer'
+- extendedWaitUntil:
+    visible: '.*@ana.cocina le dio me gusta a «Tarta de acelga».*'
+    timeout: 20000
+- assertVisible: '.*@ana.cocina te compartió «Ñoquis del 29».*'
+- takeScreenshot: 13-avisos
+- tapOn: 'Marcar todas como leídas'
+- extendedWaitUntil:
+    notVisible: '.*Sin leer.*'
+    timeout: 10000
+- tapOn:
+    text: 'Borrar el aviso de @ana.cocina'
+    index: 0
+- extendedWaitUntil:
+    notVisible: '.*le dio me gusta.*'
+    timeout: 10000
+- tapOn: 'Cerrar avisos'
+- extendedWaitUntil:
+    visible: 'Avisos'
+    timeout: 10000

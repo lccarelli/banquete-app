@@ -2,12 +2,13 @@ import { Component, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { CurrentSession } from '@identity/application/current-session';
 import { SignOut } from '@identity/application/sign-out.use-case';
+import { NotificationsBell } from '@notifications/presentation/notifications-bell';
 import { Icon } from '@shared/presentation/icon';
 import { ScrollDirection } from '@shared/presentation/scroll-direction';
 
 @Component({
   selector: 'app-bar',
-  imports: [RouterLink, RouterLinkActive, Icon],
+  imports: [RouterLink, RouterLinkActive, Icon, NotificationsBell],
   templateUrl: './app-bar.html',
 })
 export class AppBar {

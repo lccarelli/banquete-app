@@ -1,0 +1,64 @@
+<dialog
+  #dialog
+  class="notificaciones-panel"
+  aria-labelledby="titulo-avisos"
+  (close)="closed.emit()"
+>
+  <header class="notificaciones-cabecera">
+    <h2 class="notificaciones-titulo" id="titulo-avisos" tabindex="-1" autofocus>Avisos</h2>
+    <button type="button" class="boton-mini-icono" aria-label="Cerrar avisos" (click)="close()">
+      <app-icon name="close" />
+    </button>
+  </header>
+
+  @if (unread()) {
+    <div class="notificaciones-acciones">
+      <button type="button" class="notificaciones-marcar" (click)="markAll()">
+        Marcar todas como leídas
+      </button>
+    </div>
+  }
+
+  @if (failed()) {
+    <p class="mensaje-error" role="alert">No pudimos traer tus avisos.</p>
+  } @else if (notifications(); as list) {
+    @if (list.length) {
+      <ul class="notificaciones-lista">
+        @for (item of list; track item.id) {
+          <li class="notificacion-fila">
+            <button
+              type="button"
+              class="notificacion"
+              [class.sin-leer]="!item.read"
+              (click)="open(item)"
+            >
+              <img
+                class="avatar-chico"
+                [src]="item.actor.avatarUrl ?? 'avatar.svg'"
+                [alt]="'Foto de ' + item.actor.username"
+              />
+              <span class="notificacion-contenido">
+                <span class="notificacion-texto">
+                  &#64;{{ item.actor.username }} {{ actions[item.kind] }} «{{ item.recipe.title }}»
+                </span>
+                <span class="notificacion-fecha">
+                  {{ item.createdAt | relativeDate }}{{ item.read ? '' : ' · Sin leer' }}
+                </span>
+              </span>
+            </button>
+            <button
+              type="button"
+              class="notificacion-borrar"
+              [attr.aria-label]="'Borrar el aviso de @' + item.actor.username"
+              (click)="remove(item)"
+            >
+              <app-icon name="trash" [small]="true" />
+            </button>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="notificaciones-vacio">No tenés avisos todavía.</p>
+    }
+  }
+</dialog>
