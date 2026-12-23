@@ -4,7 +4,7 @@
   }
 
   .pin-tipo-flotante {
-    @apply pointer-events-none absolute top-2 left-2 rounded-full bg-hoja/85 px-2.5 py-1 text-[0.65rem] font-medium tracking-[0.12em] text-tinta uppercase backdrop-blur-sm;
+    @apply pointer-events-none absolute top-2 left-2 rounded-full bg-barra px-2 py-0.5 text-[0.55rem] leading-4 font-semibold tracking-[0.1em] text-white uppercase shadow-sm;
   }
 
   .pin-guardar {
