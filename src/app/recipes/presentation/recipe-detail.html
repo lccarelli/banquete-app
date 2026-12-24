@@ -73,7 +73,13 @@
       @if (actionError(); as message) {
         <p class="mensaje-error" role="alert">{{ message }}</p>
       }
-      <div class="solapas-detalle" role="tablist" aria-label="Partes de la publicación">
+      <div #anclaSolapas class="ancla-solapas"></div>
+      <div
+        class="solapas-detalle"
+        [appPinnedTabs]="anclaSolapas"
+        role="tablist"
+        aria-label="Partes de la publicación"
+      >
         @for (tab of tabs(); track tab.id) {
           <button
             type="button"
@@ -83,7 +89,7 @@
             [class.activa]="tab.id === activeTab()"
             [attr.aria-selected]="tab.id === activeTab()"
             [attr.aria-controls]="'panel-' + tab.id"
-            (click)="chosenTab.set(tab.id)"
+            (click)="choose(tab.id)"
           >
             {{ tab.label }}
             @if (tab.count !== undefined) {

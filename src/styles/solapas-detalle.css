@@ -1,0 +1,33 @@
+@layer components {
+  .ancla-solapas {
+    @apply -mb-5;
+  }
+
+  .solapas-detalle {
+    @apply sticky top-[env(safe-area-inset-top)] z-20 -mx-5 mt-2 grid auto-cols-fr grid-flow-col border-b border-linea bg-hoja px-5 transition-[padding] duration-200;
+  }
+
+  .solapas-detalle.fijas {
+    @apply auto-cols-auto justify-around px-12;
+  }
+
+  .pagina-detalle:has(.fijas) :is(.cerrar-detalle, .detalle-opciones) {
+    @apply top-[calc(env(safe-area-inset-top)+0.125rem)];
+  }
+
+  .pagina-detalle:has(.fijas) :is(.cerrar-detalle, .boton-flotante-foto) {
+    @apply shadow-none;
+  }
+
+  .solapa-detalle {
+    @apply -mb-px flex min-h-12 items-center justify-center gap-1.5 border-b-[2.5px] border-transparent text-[0.9375rem] text-suave anillo-foco;
+  }
+
+  .solapa-detalle.activa {
+    @apply border-primario font-medium text-tinta;
+  }
+
+  .solapa-contador {
+    @apply font-normal text-suave;
+  }
+}
