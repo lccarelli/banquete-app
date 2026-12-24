@@ -1,5 +1,7 @@
 {
   "projects": {
-    "default": "demo-banquete"
+    "default": "banquete-app",
+    "production": "banquete-app",
+    "preview": "banquete-preview"
   }
 }
