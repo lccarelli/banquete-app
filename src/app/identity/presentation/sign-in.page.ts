@@ -1,31 +1,18 @@
 import { Component, inject } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import {
-  IonButton,
-  IonContent,
-  IonInput,
-  IonInputPasswordToggle,
-  IonNote,
-  IonSpinner,
-} from '@ionic/angular';
+import { fieldError } from '@shared/presentation/field-error';
 import { FormSubmission } from '@shared/presentation/form-submission';
+import { Notice } from '@shared/presentation/notice';
+import { PasswordField } from '@shared/presentation/password-field';
 import { SignIn } from '../application/sign-in.use-case';
+import { AccessPhotoPanel } from './access-photo-panel';
 
 @Component({
   selector: 'app-sign-in',
-  imports: [
-    ReactiveFormsModule,
-    RouterLink,
-    IonContent,
-    IonInput,
-    IonInputPasswordToggle,
-    IonButton,
-    IonNote,
-    IonSpinner,
-  ],
+  imports: [ReactiveFormsModule, RouterLink, AccessPhotoPanel, Notice, PasswordField],
+  host: { class: 'overflow-y-auto pt-[env(safe-area-inset-top)]' },
   templateUrl: './sign-in.page.html',
-  styleUrl: './auth-form.scss',
 })
 export class SignInPage {
   private readonly signIn = inject(SignIn);
@@ -36,6 +23,7 @@ export class SignInPage {
     password: ['', Validators.required],
   });
   protected readonly submission = new FormSubmission();
+  protected readonly fieldError = fieldError;
 
   protected submit(): void {
     if (this.form.invalid) {

@@ -1,31 +1,18 @@
 import { Component, inject } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import {
-  IonButton,
-  IonContent,
-  IonInput,
-  IonInputPasswordToggle,
-  IonNote,
-  IonSpinner,
-} from '@ionic/angular';
+import { fieldError } from '@shared/presentation/field-error';
 import { FormSubmission } from '@shared/presentation/form-submission';
+import { Notice } from '@shared/presentation/notice';
+import { PasswordField } from '@shared/presentation/password-field';
 import { SignUp } from '../application/sign-up.use-case';
+import { AccessPhotoPanel } from './access-photo-panel';
 
 @Component({
   selector: 'app-sign-up',
-  imports: [
-    ReactiveFormsModule,
-    RouterLink,
-    IonContent,
-    IonInput,
-    IonInputPasswordToggle,
-    IonButton,
-    IonNote,
-    IonSpinner,
-  ],
+  imports: [ReactiveFormsModule, RouterLink, AccessPhotoPanel, Notice, PasswordField],
+  host: { class: 'overflow-y-auto pt-[env(safe-area-inset-top)]' },
   templateUrl: './sign-up.page.html',
-  styleUrl: './auth-form.scss',
 })
 export class SignUpPage {
   private readonly signUp = inject(SignUp);
@@ -38,6 +25,7 @@ export class SignUpPage {
     password: ['', [Validators.required, Validators.minLength(6)]],
   });
   protected readonly submission = new FormSubmission();
+  protected readonly fieldError = fieldError;
 
   protected submit(): void {
     if (this.form.invalid) {

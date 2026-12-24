@@ -1,0 +1,125 @@
+@layer components {
+  .boton-flotante {
+    @apply fixed right-4 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-30 inline-flex size-12 items-center justify-center gap-2 rounded-full bg-primario text-base font-bold text-sobre-primario shadow-hoja anillo-foco hover:bg-primario-fuerte lg:right-8 lg:bottom-8 lg:h-14 lg:w-auto lg:px-6 lg:shadow-flota;
+  }
+
+  .aviso {
+    @apply flex items-start justify-between gap-4 rounded-2xl border border-error bg-hoja p-4 text-sm;
+  }
+
+  .aviso-info {
+    @apply border-linea-fuerte;
+  }
+
+  .aviso-info .aviso-titulo {
+    @apply text-tinta;
+  }
+
+  .aviso-titulo {
+    @apply mb-1 font-semibold text-error;
+  }
+
+  .formulario {
+    @apply flex flex-col gap-6;
+  }
+
+  .encabezado-pagina {
+    @apply flex flex-wrap items-center justify-between gap-3;
+  }
+
+  .grupo-radio {
+    @apply flex flex-wrap gap-x-6 gap-y-2;
+  }
+
+  .opcion-radio {
+    @apply inline-flex cursor-pointer items-center gap-2 text-sm font-medium;
+  }
+
+  .opcion-radio input {
+    @apply size-4 cursor-pointer accent-barra;
+  }
+
+  .fila-campos {
+    @apply grid grid-cols-1 gap-4 sm:grid-cols-2;
+  }
+
+  .campo {
+    @apply mt-1 min-h-11 w-full rounded-2xl border-2 border-transparent bg-hoja px-4 py-2.5 text-base font-medium md:text-sm placeholder:font-normal placeholder:text-suave/70 focus:border-barra focus:shadow-[0_0_0_4px_color-mix(in_oklab,var(--color-barra)_18%,transparent)] focus:outline-none;
+  }
+
+  .campo.ng-invalid.ng-touched {
+    @apply border-error;
+  }
+
+  .campo-archivo {
+    @apply mt-1 w-full text-sm file:mr-3 file:rounded-full file:border-0 file:bg-secundario file:text-secundario-tinta file:px-4 file:py-2 file:font-medium;
+  }
+
+  .campo-clave {
+    @apply relative;
+  }
+
+  .campo-clave .campo {
+    @apply pr-12;
+  }
+
+  .caja {
+    @apply flex flex-col gap-1.5 rounded-2xl border-2 border-transparent bg-hoja px-4 py-2.5 transition-shadow md:gap-2 md:px-5 md:py-3.5 focus-within:border-barra focus-within:shadow-[0_0_0_4px_color-mix(in_oklab,var(--color-barra)_18%,transparent)] has-[.campo.ng-invalid.ng-touched]:border-error;
+  }
+
+  .caja .etiqueta {
+    @apply block text-xs font-normal tracking-normal text-suave normal-case;
+  }
+
+  .caja:focus-within .etiqueta {
+    @apply text-barra;
+  }
+
+  .caja .campo {
+    @apply mt-0 min-h-7 rounded-none border-0 bg-transparent p-0 shadow-none;
+  }
+
+  .caja .campo-clave .campo {
+    @apply pr-10;
+  }
+
+  .caja .boton-ojo {
+    @apply top-1/2 right-0 bottom-auto size-8 -translate-y-1/2;
+  }
+
+  .caja .campo-archivo {
+    @apply mt-1;
+  }
+
+  .barra-superior {
+    @apply sticky top-[4.25rem] z-20 flex items-center gap-3 bg-papel px-4 py-3 motion-safe:transition-transform motion-safe:duration-200 lg:top-0 lg:px-6;
+  }
+
+  .barra-superior.oculta:not(:has(.notificaciones-panel)) {
+    @apply -translate-y-full focus-within:translate-y-0;
+  }
+
+  .barra-superior:has(.notificaciones-panel) {
+    @apply z-50;
+  }
+
+  .buscador-barra {
+    @apply block min-w-0 flex-1;
+  }
+
+  .boton-campanita {
+    @apply relative grid size-12 shrink-0 place-items-center rounded-full bg-secundario text-secundario-tinta anillo-foco hover:bg-secundario/70;
+  }
+
+  .boton-campanita .icono {
+    @apply size-7;
+  }
+
+  .campanita-aviso {
+    @apply absolute -top-0.5 -right-0.5 grid min-w-5 place-items-center rounded-full bg-error px-1 text-[0.65rem] leading-5 font-bold text-hoja;
+  }
+
+  .notificaciones-fondo {
+    @apply fixed inset-0 z-40 bg-tinta/30;
+  }
+}
