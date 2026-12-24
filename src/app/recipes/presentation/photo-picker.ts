@@ -21,11 +21,18 @@ export const newPhotoContents = (photos: readonly SelectedPhoto[]): Blob[] =>
 export const storedPhotoUrls = (photos: readonly SelectedPhoto[]): string[] =>
   photos.filter((photo) => !photo.content).map((photo) => photo.previewUrl);
 
-const release = (photo: SelectedPhoto): void => {
+export const release = (photo: SelectedPhoto): void => {
   if (photo.content) {
     URL.revokeObjectURL(photo.previewUrl);
   }
 };
+
+export async function pickPhotos(input: HTMLInputElement, room: number): Promise<SelectedPhoto[]> {
+  const files = Array.from(input.files ?? []).slice(0, room);
+  input.value = '';
+  const shrunk = await Promise.all(files.map((file) => shrinkPhoto(file)));
+  return shrunk.map(toSelectedPhoto);
+}
 
 @Component({
   selector: 'app-photo-picker',
@@ -43,13 +50,10 @@ export class PhotoPicker {
   }
 
   protected async add(input: HTMLInputElement): Promise<void> {
-    const room = MAX_PHOTOS - this.photos().length;
-    const files = Array.from(input.files ?? []).slice(0, room);
-    input.value = '';
     this.preparing.set(true);
-    const shrunk = await Promise.all(files.map((file) => shrinkPhoto(file)));
+    const picked = await pickPhotos(input, MAX_PHOTOS - this.photos().length);
     this.preparing.set(false);
-    this.photos.update((photos) => [...photos, ...shrunk.map(toSelectedPhoto)]);
+    this.photos.update((photos) => [...photos, ...picked]);
   }
 
   protected remove(removed: SelectedPhoto): void {

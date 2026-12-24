@@ -3,6 +3,7 @@ import { PreparationStep } from './preparation-step';
 export interface NumberedStep {
   readonly number: number;
   readonly text: string;
+  readonly photoUrls: readonly string[];
 }
 
 export interface StepStage {
@@ -16,7 +17,11 @@ export function toStages(steps: readonly PreparationStep[]): readonly StepStage[
     if (step.title || !stages.length) {
       stages.push({ title: step.title, steps: [] });
     }
-    stages[stages.length - 1].steps.push({ number: index + 1, text: step.text });
+    stages[stages.length - 1].steps.push({
+      number: index + 1,
+      text: step.text,
+      photoUrls: step.photoUrls ?? [],
+    });
   });
   return stages;
 }

@@ -5,6 +5,7 @@ import { RecipeBody } from './recipe-body';
 import { hasFacts, toRecipeFacts } from './recipe-facts';
 import { toRecipePhotos } from './recipe-photos';
 import { requiredText } from './required-text';
+import { assertRecipeStepPhotos } from './step-photos';
 
 export interface NewRecipe extends RecipeBody {
   readonly photos: readonly Blob[];
@@ -28,6 +29,7 @@ export function toNewRecipe(draft: NewRecipe): NewRecipe {
   if (draft.steps.length > MAX_ITEMS) {
     throw new InvalidRecipe(`Una receta lleva hasta ${MAX_ITEMS} pasos`);
   }
+  assertRecipeStepPhotos(draft.steps);
   return {
     kind: draft.kind,
     title: requiredText(draft.title, TITLE_MAX_LENGTH, 'el nombre'),

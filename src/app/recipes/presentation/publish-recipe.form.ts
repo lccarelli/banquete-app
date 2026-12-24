@@ -2,6 +2,7 @@ import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
 import { MeasureUnit } from '../domain/measure-unit';
 import { YieldKind } from '../domain/recipe-facts';
 import { RecipeKind } from '../domain/recipe-kind';
+import { SelectedPhoto } from './photo-picker';
 
 const text = (maxLength: number, required = false, initial = '') =>
   new FormControl(initial, {
@@ -19,7 +20,13 @@ export interface IngredientValue {
 }
 
 const EMPTY_INGREDIENT: IngredientValue = { name: '', quantity: null, unit: 'g' };
-const EMPTY_STEP = { title: '', text: '' };
+export interface StepValue {
+  readonly title: string;
+  readonly text: string;
+  readonly photos: readonly SelectedPhoto[];
+}
+
+const EMPTY_STEP: StepValue = { title: '', text: '', photos: [] };
 
 export const newIngredientForm = (value: IngredientValue = EMPTY_INGREDIENT) =>
   new FormGroup({
@@ -28,8 +35,12 @@ export const newIngredientForm = (value: IngredientValue = EMPTY_INGREDIENT) =>
     unit: new FormControl<MeasureUnit>(value.unit, { nonNullable: true }),
   });
 
-export const newStepForm = (value = EMPTY_STEP) =>
-  new FormGroup({ title: text(80, false, value.title), text: text(2000, false, value.text) });
+export const newStepForm = (value: StepValue = EMPTY_STEP) =>
+  new FormGroup({
+    title: text(80, false, value.title),
+    text: text(2000, false, value.text),
+    photos: new FormControl<readonly SelectedPhoto[]>(value.photos, { nonNullable: true }),
+  });
 
 export const newFactsForm = () =>
   new FormGroup({

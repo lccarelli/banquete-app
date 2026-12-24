@@ -37,6 +37,12 @@
             placeholder="Descripción del paso (opcional)"
             [attr.aria-label]="'Paso ' + (index + 1)"
           ></textarea>
+          <app-step-photo-picker
+            [step]="index + 1"
+            [room]="photoRoom(step)"
+            [photos]="step.controls.photos.value"
+            (photosChange)="step.controls.photos.setValue($event)"
+          />
         </div>
         <button
           type="button"
