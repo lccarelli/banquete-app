@@ -34,8 +34,6 @@ jobs:
       - run: npm ci
       - run: curl -fsSL https://get.maestro.mobile.dev | bash
       - uses: reactivecircus/android-emulator-runner@v2
-        env:
-          ANDROID_HOME: ${{ env.ANDROID_SDK_ROOT }}
         with:
           api-level: 35
           arch: x86_64
