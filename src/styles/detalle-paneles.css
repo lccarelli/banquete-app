@@ -47,6 +47,18 @@
     @apply text-[1.0625rem] leading-relaxed whitespace-pre-line;
   }
 
+  .paso-fotos {
+    @apply col-span-2 grid grid-cols-2 gap-1.5 pt-2;
+  }
+
+  .paso-foto-detalle {
+    @apply aspect-square w-full rounded-xl bg-papel object-cover;
+  }
+
+  .paso-foto-detalle:first-child:nth-last-child(odd) {
+    @apply col-span-2 aspect-[4/3];
+  }
+
   .comentarios-solapa {
     @apply flex flex-col gap-4;
   }

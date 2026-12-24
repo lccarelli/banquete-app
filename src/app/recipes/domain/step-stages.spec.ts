@@ -3,7 +3,7 @@ import { toStages } from './step-stages';
 describe('toStages', () => {
   it('opens a stage at every step with a title', () => {
     const stages = toStages([
-      { title: 'El locro', text: 'Hervir el maíz.' },
+      { title: 'El locro', text: 'Hervir el maíz.', photoUrls: ['https://fotos.test/olla.jpg'] },
       { text: 'Sumar la carne.' },
       { title: 'La salsa', text: 'Calentar el aceite.' },
     ]);
@@ -12,11 +12,11 @@ describe('toStages', () => {
       {
         title: 'El locro',
         steps: [
-          { number: 1, text: 'Hervir el maíz.' },
-          { number: 2, text: 'Sumar la carne.' },
+          { number: 1, text: 'Hervir el maíz.', photoUrls: ['https://fotos.test/olla.jpg'] },
+          { number: 2, text: 'Sumar la carne.', photoUrls: [] },
         ],
       },
-      { title: 'La salsa', steps: [{ number: 3, text: 'Calentar el aceite.' }] },
+      { title: 'La salsa', steps: [{ number: 3, text: 'Calentar el aceite.', photoUrls: [] }] },
     ]);
   });
 

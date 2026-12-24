@@ -84,6 +84,39 @@ service cloud.firestore {
         && (urls.size() < 5 || isMyPhoto(recipeId, urls[4]));
     }
 
+    function myPhotoPattern(recipeId) {
+      let folder = 'cooks%2F' + request.auth.uid + '%2Frecipes%2F' + recipeId + '%2F';
+      return 'https?://[^?]+/o/' + folder + '[^/?]+[?]alt=media.*';
+    }
+
+    function hasMyStepPhotos(recipeId, recipe) {
+      let urls = recipe.get('stepPhotoUrls', []);
+      let steps = recipe.get('stepPhotoSteps', []);
+      let pattern = myPhotoPattern(recipeId);
+      return urls is list && steps is list && urls.size() <= 20 && steps.size() == urls.size()
+        && steps.hasOnly([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40])
+        && (urls.size() < 1 || urls[0].matches(pattern))
+        && (urls.size() < 2 || urls[1].matches(pattern))
+        && (urls.size() < 3 || urls[2].matches(pattern))
+        && (urls.size() < 4 || urls[3].matches(pattern))
+        && (urls.size() < 5 || urls[4].matches(pattern))
+        && (urls.size() < 6 || urls[5].matches(pattern))
+        && (urls.size() < 7 || urls[6].matches(pattern))
+        && (urls.size() < 8 || urls[7].matches(pattern))
+        && (urls.size() < 9 || urls[8].matches(pattern))
+        && (urls.size() < 10 || urls[9].matches(pattern))
+        && (urls.size() < 11 || urls[10].matches(pattern))
+        && (urls.size() < 12 || urls[11].matches(pattern))
+        && (urls.size() < 13 || urls[12].matches(pattern))
+        && (urls.size() < 14 || urls[13].matches(pattern))
+        && (urls.size() < 15 || urls[14].matches(pattern))
+        && (urls.size() < 16 || urls[15].matches(pattern))
+        && (urls.size() < 17 || urls[16].matches(pattern))
+        && (urls.size() < 18 || urls[17].matches(pattern))
+        && (urls.size() < 19 || urls[18].matches(pattern))
+        && (urls.size() < 20 || urls[19].matches(pattern));
+    }
+
     function isSearchIndex(data) {
       return !('searchPrefixes' in data)
         || (data.searchPrefixes is list && data.searchPrefixes.size() <= 200);
@@ -100,7 +133,7 @@ service cloud.firestore {
     }
 
     function isNewRecipe(recipeId, recipe) {
-      let fields = ['kind', 'title', 'searchPrefixes', 'note', 'ingredients', 'steps', 'facts', 'photoUrls', 'publishedAt', 'author', 'likeCount', 'commentCount', 'removed'];
+      let fields = ['kind', 'title', 'searchPrefixes', 'note', 'ingredients', 'steps', 'stepPhotoUrls', 'stepPhotoSteps', 'facts', 'photoUrls', 'publishedAt', 'author', 'likeCount', 'commentCount', 'removed'];
       return recipe.keys().hasOnly(fields)
         && recipe.kind in ['recipe', 'tip', 'experience']
         && textUpTo(recipe.title, 55)
@@ -112,19 +145,21 @@ service cloud.firestore {
         && isMeAsAuthor(recipe.author)
         && hasRecipeBody(recipe)
         && hasMyPhotos(recipeId, recipe.photoUrls)
+        && hasMyStepPhotos(recipeId, recipe)
         && isSearchIndex(recipe);
     }
 
     function isRecipeEdit(recipeId, before, after) {
       return before.author.id == request.auth.uid
-        && after.diff(before).affectedKeys().hasOnly(['kind', 'title', 'searchPrefixes', 'note', 'ingredients', 'steps', 'facts', 'photoUrls', 'editedAt'])
+        && after.diff(before).affectedKeys().hasOnly(['kind', 'title', 'searchPrefixes', 'note', 'ingredients', 'steps', 'stepPhotoUrls', 'stepPhotoSteps', 'facts', 'photoUrls', 'editedAt'])
         && isSearchIndex(after)
         && after.editedAt == request.time
         && after.kind in ['recipe', 'tip', 'experience']
         && textUpTo(after.title, 55)
         && textUpTo(after.note, 2000)
         && hasRecipeBody(after)
-        && hasMyPhotos(recipeId, after.photoUrls);
+        && hasMyPhotos(recipeId, after.photoUrls)
+        && hasMyStepPhotos(recipeId, after);
     }
 
     function isMyAvatar(url) {

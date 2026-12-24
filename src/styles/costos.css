@@ -92,6 +92,10 @@
     @apply flex flex-wrap items-center gap-2;
   }
 
+  .paso-fotos-campo {
+    @apply flex flex-col items-start gap-2;
+  }
+
   .paso-foto-item {
     @apply relative;
   }

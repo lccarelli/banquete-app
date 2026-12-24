@@ -1,6 +1,7 @@
 import { Likes } from '../domain/likes';
 import { Recipe, RecipeId } from '../domain/recipe';
 import { RecipeDocument } from './recipe-document';
+import { withStepPhotos } from './step-photo-documents';
 
 export interface MyMarks {
   readonly liked: boolean;
@@ -15,7 +16,7 @@ export function toRecipe(id: string, document: RecipeDocument, mine: MyMarks): R
       title: document.title,
       note: document.note,
       ingredients: document.ingredients,
-      steps: document.steps,
+      steps: withStepPhotos(document.steps, document),
       facts: document.facts,
       photoUrls: document.photoUrls,
       publishedAt: document.publishedAt.toDate(),

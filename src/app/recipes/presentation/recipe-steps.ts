@@ -16,6 +16,18 @@ import { toStages } from '../domain/step-stages';
               <span class="paso-numero" aria-hidden="true">{{ step.number }}</span>
               <span class="texto-oculto">Paso {{ step.number }}:</span>
               <span class="paso-texto">{{ step.text }}</span>
+              @if (step.photoUrls.length) {
+                <div class="paso-fotos">
+                  @for (url of step.photoUrls; track url; let n = $index) {
+                    <img
+                      class="paso-foto-detalle"
+                      [src]="url"
+                      [alt]="'Foto ' + (n + 1) + ' del paso ' + step.number"
+                      loading="lazy"
+                    />
+                  }
+                </div>
+              }
             </li>
           }
         </ol>

@@ -30,3 +30,31 @@ describe('toRecipe', () => {
     expect(recipe.content.publishedAt.toISOString()).toBe('2026-11-01T12:00:00.000Z');
   });
 });
+
+describe('toRecipe with step photos', () => {
+  it('puts every photo back in its step and ignores anything else stored in the step', () => {
+    const recipe = toRecipe(
+      'recipe-1',
+      {
+        ...document,
+        kind: 'recipe',
+        steps: [
+          { title: 'Relleno', text: 'Picar' },
+          { text: 'Armar', photoUrls: ['https://otro.sitio/foto.jpg'] } as never,
+        ],
+        stepPhotoUrls: ['https://fotos.test/a.jpg', 'https://fotos.test/b.jpg'],
+        stepPhotoSteps: [1, 1],
+      },
+      { liked: false, saved: false },
+    );
+
+    expect(recipe.content.steps).toEqual([
+      {
+        title: 'Relleno',
+        text: 'Picar',
+        photoUrls: ['https://fotos.test/a.jpg', 'https://fotos.test/b.jpg'],
+      },
+      { text: 'Armar' },
+    ]);
+  });
+});
