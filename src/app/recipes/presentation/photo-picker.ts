@@ -1,7 +1,5 @@
+import { Icon } from '@shared/presentation/icon';
 import { Component, DestroyRef, inject, model, signal } from '@angular/core';
-import { IonButton, IonIcon, IonSpinner } from '@ionic/angular';
-import { addIcons } from 'ionicons';
-import { cameraOutline, closeCircle } from 'ionicons/icons';
 import { MAX_PHOTOS } from '../domain/recipe-photos';
 import { shrinkPhoto } from '@shared/presentation/shrink-photo';
 
@@ -17,9 +15,8 @@ export const toSelectedPhoto = (content: Blob): SelectedPhoto => ({
 
 @Component({
   selector: 'app-photo-picker',
-  imports: [IonButton, IonIcon, IonSpinner],
+  imports: [Icon],
   templateUrl: './photo-picker.html',
-  styleUrl: './photo-picker.scss',
 })
 export class PhotoPicker {
   readonly photos = model<readonly SelectedPhoto[]>([]);
@@ -28,7 +25,6 @@ export class PhotoPicker {
   protected readonly preparing = signal(false);
 
   constructor() {
-    addIcons({ cameraOutline, closeCircle });
     inject(DestroyRef).onDestroy(() =>
       this.photos().forEach((photo) => URL.revokeObjectURL(photo.previewUrl)),
     );

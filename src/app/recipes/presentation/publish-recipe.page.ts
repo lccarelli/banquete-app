@@ -1,22 +1,10 @@
+import { Router, RouterLink } from '@angular/router';
+import { fieldError } from '@shared/presentation/field-error';
+import { Notice } from '@shared/presentation/notice';
+import { RECIPE_KINDS, RecipeKind } from '../domain/recipe-kind';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ReactiveFormsModule } from '@angular/forms';
-import {
-  IonButton,
-  IonButtons,
-  IonContent,
-  IonHeader,
-  IonInput,
-  IonLabel,
-  IonNote,
-  IonSegment,
-  IonSegmentButton,
-  IonSpinner,
-  IonTextarea,
-  IonTitle,
-  IonToolbar,
-  ModalController,
-} from '@ionic/angular';
 import { FormSubmission } from '@shared/presentation/form-submission';
 import { PublishRecipe } from '../application/publish-recipe.use-case';
 import { IngredientRows } from './ingredient-rows';
@@ -28,40 +16,35 @@ import { toPublishRecipeCommand } from './recipe-draft.mapping';
 import { RecipeFactsFields } from './recipe-facts-fields';
 import { KIND_LABELS } from './recipe-labels';
 
-export const PUBLISHED = 'published';
+const NOTE_PROMPTS: Record<RecipeKind, string> = {
+  recipe: 'Contanos sobre tu receta',
+  tip: 'Tu tip',
+  experience: 'Tu experiencia',
+};
 
 @Component({
   selector: 'app-publish-recipe',
   imports: [
     ReactiveFormsModule,
-    IonHeader,
-    IonToolbar,
-    IonButtons,
-    IonButton,
-    IonTitle,
-    IonSegment,
-    IonSegmentButton,
-    IonLabel,
-    IonContent,
-    IonInput,
-    IonTextarea,
-    IonNote,
-    IonSpinner,
+    RouterLink,
+    Notice,
     PhotoPicker,
     RecipeFactsFields,
     IngredientRows,
     PreparationSteps,
   ],
   templateUrl: './publish-recipe.page.html',
-  styleUrl: './publish-recipe.page.scss',
 })
 export class PublishRecipePage implements OnInit {
   private readonly publishRecipe = inject(PublishRecipe);
-  private readonly modals = inject(ModalController);
+  private readonly router = inject(Router);
 
   protected readonly form = newPublishRecipeForm();
   protected readonly photos = signal<readonly SelectedPhoto[]>([]);
   protected readonly kindLabels = KIND_LABELS;
+  protected readonly kinds = RECIPE_KINDS;
+  protected readonly notePrompts = NOTE_PROMPTS;
+  protected readonly fieldError = fieldError;
   protected readonly submission = new FormSubmission();
   protected readonly draft = new RecipeDraftAutosave(
     this.form,
@@ -76,10 +59,6 @@ export class PublishRecipePage implements OnInit {
     void this.draft.start();
   }
 
-  protected cancel(): void {
-    void this.modals.dismiss(null, 'cancel');
-  }
-
   protected submit(): void {
     const { title, note } = this.form.controls;
     if (title.invalid || note.invalid) {
@@ -88,13 +67,13 @@ export class PublishRecipePage implements OnInit {
       return;
     }
     void this.submission.run(async () => {
-      const id = await this.publishRecipe.execute(
+      await this.publishRecipe.execute(
         toPublishRecipeCommand(
           this.form,
           this.photos().map((photo) => photo.content),
         ),
       );
-      await this.modals.dismiss(id, PUBLISHED);
+      await this.router.navigateByUrl('/recipes', { replaceUrl: true });
     });
   }
 }

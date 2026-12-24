@@ -1,44 +1,52 @@
-<ion-list lines="full">
-  <ion-list-header><ion-label>Ingredientes</ion-label></ion-list-header>
-  @for (row of ingredients().controls; track row; let index = $index) {
-    <ion-item [formGroup]="row">
-      <div class="row">
-        <ion-input
-          class="name"
+<fieldset class="seccion-ingredientes">
+  <legend class="etiqueta">Ingredientes</legend>
+  <div class="ingredientes">
+    @for (row of ingredients().controls; track row; let index = $index) {
+      <div class="ingrediente-fila" [formGroup]="row">
+        <span class="numero-paso" aria-hidden="true">{{ index + 1 }}</span>
+        <input
+          class="campo ingrediente-nombre"
           formControlName="name"
-          aria-label="Ingrediente {{ index + 1 }}"
           placeholder="Ingrediente"
-          [maxlength]="100"
+          [attr.aria-label]="'Ingrediente ' + (index + 1)"
         />
-        @if (row.controls.unit.value !== 'to-taste') {
-          <ion-input
-            class="quantity"
-            formControlName="quantity"
-            type="number"
-            inputmode="decimal"
-            aria-label="Cantidad"
-            placeholder="Cant."
-          />
-        }
-        <ion-select class="unit" formControlName="unit" aria-label="Medida" interface="popover">
-          @for (unit of units; track unit) {
-            <ion-select-option [value]="unit">{{ unitLabels[unit][1] }}</ion-select-option>
+        <div class="ingrediente-medida">
+          @if (row.controls.unit.value !== 'to-taste') {
+            <input
+              class="campo ingrediente-cantidad"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              step="any"
+              formControlName="quantity"
+              placeholder="Cantidad"
+              aria-label="Cantidad"
+            />
           }
-        </ion-select>
+          <select class="campo ingrediente-unidad" aria-label="Medida" formControlName="unit">
+            @for (unit of units; track unit) {
+              <option [value]="unit">{{ unitNames[unit] }}</option>
+            }
+          </select>
+        </div>
+        <button
+          type="button"
+          class="boton-icono"
+          [attr.aria-label]="'Quitar ingrediente ' + (index + 1)"
+          (click)="remove(index)"
+        >
+          <app-icon name="minus" [small]="true" />
+        </button>
       </div>
-      <ion-button
-        slot="end"
-        fill="clear"
-        color="medium"
-        aria-label="Quitar ingrediente {{ index + 1 }}"
-        (click)="remove(index)"
-      >
-        <ion-icon slot="icon-only" name="remove-circle-outline" />
-      </ion-button>
-    </ion-item>
-  }
-  <ion-button fill="clear" [disabled]="ingredients().length >= maxRows" (click)="add()">
-    <ion-icon slot="start" name="add-circle-outline" />
-    Sumar ingrediente
-  </ion-button>
-</ion-list>
+    }
+  </div>
+  <button
+    type="button"
+    class="boton-agregar"
+    [disabled]="ingredients().length >= maxRows"
+    (click)="add()"
+  >
+    <app-icon name="plus" [small]="true" />
+    Agregar ingrediente
+  </button>
+</fieldset>

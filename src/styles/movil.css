@@ -1,0 +1,23 @@
+@layer components {
+  .barra {
+    @apply pt-[calc(0.75rem+env(safe-area-inset-top))] lg:pt-5;
+  }
+
+  .cerrar-detalle {
+    @apply top-[calc(1rem+env(safe-area-inset-top))];
+  }
+
+  .detalle-texto .detalle-cuerpo {
+    @apply pt-[calc(1.5rem+env(safe-area-inset-top))];
+  }
+
+  .detalle-texto .titulo-detalle {
+    @apply pr-14;
+  }
+
+  .ultima,
+  .pin-contenedor,
+  .tablero {
+    transform: translateZ(0);
+  }
+}

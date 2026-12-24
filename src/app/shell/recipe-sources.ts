@@ -1,0 +1,31 @@
+import { Injectable, inject } from '@angular/core';
+import { CurrentSession } from '@identity/application/current-session';
+import { GetCookRecipes } from '@recipes/application/get-cook-recipes.use-case';
+import { GetFeed } from '@recipes/application/get-feed.use-case';
+import { GetSavedRecipes } from '@recipes/application/get-saved-recipes.use-case';
+import { FeedOrder } from '@recipes/domain/feed-order';
+import { RecipeSource } from '@recipes/presentation/recipe-list.store';
+
+@Injectable({ providedIn: 'root' })
+export class RecipeSources {
+  private readonly session = inject(CurrentSession);
+  private readonly getCookRecipes = inject(GetCookRecipes);
+  private readonly getSavedRecipes = inject(GetSavedRecipes);
+  private readonly getFeed = inject(GetFeed);
+
+  ofCook(username: string): RecipeSource {
+    return (after) => this.getCookRecipes.execute({ username, after });
+  }
+
+  mine(): RecipeSource {
+    return this.ofCook(this.session.cook()?.username ?? '');
+  }
+
+  saved(): RecipeSource {
+    return (after) => this.getSavedRecipes.execute({ after });
+  }
+
+  feed(order: FeedOrder): RecipeSource {
+    return (after) => this.getFeed.execute({ order, after });
+  }
+}

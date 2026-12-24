@@ -39,6 +39,10 @@ export class RecipeDraftAutosave {
       .subscribe(() => void this.save());
   }
 
+  dismiss(): void {
+    this.restored.set(false);
+  }
+
   startOver(): void {
     this.photos().forEach((photo) => URL.revokeObjectURL(photo.previewUrl));
     this.photos.set([]);

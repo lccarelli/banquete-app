@@ -1,49 +1,66 @@
-<section class="comments">
-  <h2>
-    Comentarios
-    @if (store.total() > 0) {
-      <span class="total">{{ store.total() }}</span>
-    }
-  </h2>
+<section class="comentarios" aria-labelledby="titulo-comentarios">
+  <h3 class="rotulo-publicacion" id="titulo-comentarios">Comentarios</h3>
 
-  <form [formGroup]="form" (ngSubmit)="send()">
-    <ion-textarea
-      formControlName="text"
-      aria-label="Tu comentario"
-      placeholder="¿La probaste? Contá cómo te salió"
-      fill="outline"
-      [autoGrow]="true"
-      [counter]="true"
-      [maxlength]="maxLength"
-    />
-    @if (store.writing.errorMessage(); as message) {
-      <ion-note color="danger" role="alert">{{ message }}</ion-note>
-    }
-    <ion-button type="submit" size="small" [disabled]="store.writing.submitting()">
-      @if (store.writing.submitting()) {
-        <ion-spinner name="dots" />
-      } @else {
-        Comentar
-      }
-    </ion-button>
+  <form class="formulario-comentario" [formGroup]="form" (ngSubmit)="send()" novalidate>
+    <div class="entrada-comentario">
+      <img class="avatar-comentario" [src]="myAvatarUrl() ?? 'avatar.svg'" alt="Tu foto" />
+      <div class="entrada-campo">
+        <textarea
+          class="campo campo-comentario"
+          rows="3"
+          formControlName="text"
+          placeholder="Escribí un comentario"
+          aria-label="Tu comentario"
+        ></textarea>
+      </div>
+    </div>
+    <div class="pie-comentario">
+      <span class="meta" [class.contador-excedido]="form.controls.text.value.length > maxLength">
+        {{ form.controls.text.value.length }} / {{ maxLength }}
+      </span>
+      <button type="submit" class="boton-principal" [disabled]="store.writing.submitting()">
+        {{ store.writing.submitting() ? 'Enviando…' : 'Comentar' }}
+      </button>
+    </div>
   </form>
 
-  @for (comment of store.comments(); track comment.id) {
-    <app-comment-item
-      [comment]="comment"
-      [mine]="store.isMine(comment)"
-      (edited)="store.replace($event)"
-    />
+  @if (store.writing.errorMessage(); as message) {
+    <app-notice
+      title="No se pudo publicar el comentario"
+      (closed)="store.writing.errorMessage.set(null)"
+      >{{ message }}</app-notice
+    >
   }
 
   @if (store.loadFailed()) {
-    <p class="state">No pudimos traer los comentarios.</p>
-    <ion-button fill="clear" expand="block" (click)="store.loadMore()">Reintentar</ion-button>
-  } @else if (store.loading()) {
-    <p class="state"><ion-spinner name="dots" /></p>
-  } @else if (store.comments().length === 0) {
-    <p class="state">Todavía no hay comentarios.</p>
-  } @else if (store.hasMore()) {
-    <ion-button fill="clear" expand="block" (click)="store.loadMore()">Cargar más</ion-button>
+    <p class="mensaje-error" role="alert">No se pudieron cargar los comentarios</p>
+    <button type="button" class="enlace self-start" (click)="store.loadMore()">Reintentar</button>
+  }
+
+  @if (store.comments().length) {
+    <ul class="lista-comentarios">
+      @for (comment of store.comments(); track comment.id) {
+        <li class="comentario">
+          <app-comment-item
+            [comment]="comment"
+            [mine]="store.isMine(comment)"
+            (edited)="store.replace($event)"
+          />
+        </li>
+      }
+    </ul>
+  }
+
+  @if (store.comments().length === 0 && !store.loading() && !store.loadFailed()) {
+    <p class="estado-vacio">Todavía no hay comentarios</p>
+  }
+
+  @if (store.hasMore() && !store.loading()) {
+    <div class="ver-mas">
+      <button type="button" class="boton-ver-mas" (click)="store.loadMore()">
+        <span class="boton-ver-mas-relleno" aria-hidden="true"></span>
+        <span class="boton-ver-mas-texto">Ver más comentarios</span>
+      </button>
+    </div>
   }
 </section>

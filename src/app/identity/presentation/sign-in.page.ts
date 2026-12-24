@@ -32,7 +32,7 @@ export class SignInPage {
     }
     void this.submission.run(async () => {
       await this.signIn.execute(this.form.getRawValue());
-      await this.router.navigateByUrl('/recipes', { replaceUrl: true });
+      await this.router.navigateByUrl('/home', { replaceUrl: true });
     });
   }
 }

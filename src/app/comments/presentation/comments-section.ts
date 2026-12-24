@@ -1,21 +1,21 @@
+import { Notice } from '@shared/presentation/notice';
 import { Component, OnInit, inject, input } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { IonButton, IonNote, IonSpinner, IonTextarea } from '@ionic/angular';
 import { COMMENT_MAX_LENGTH } from '../domain/comment-text';
 import { CommentItem } from './comment-item';
 import { CommentsStore } from './comments.store';
 
 @Component({
   selector: 'app-comments-section',
-  imports: [ReactiveFormsModule, IonTextarea, IonButton, IonNote, IonSpinner, CommentItem],
+  imports: [ReactiveFormsModule, Notice, CommentItem],
   providers: [CommentsStore],
   templateUrl: './comments-section.html',
-  styleUrl: './comments.scss',
 })
 export class CommentsSection implements OnInit {
   protected readonly store = inject(CommentsStore);
 
   readonly recipeId = input.required<string>();
+  readonly myAvatarUrl = input<string | undefined>();
 
   protected readonly maxLength = COMMENT_MAX_LENGTH;
   protected readonly form = new FormGroup({ text: new FormControl('', { nonNullable: true }) });

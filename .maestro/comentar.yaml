@@ -3,12 +3,18 @@ name: Comentar una receta
 ---
 - launchApp
 - extendedWaitUntil:
+    visible: 'Tu cocina'
+    timeout: 20000
+- tapOn: 'Recetas'
+- extendedWaitUntil:
     visible: 'Tarta de acelga'
     timeout: 20000
 - tapOn: 'Tarta de acelga'
 - extendedWaitUntil:
-    visible: 'Comentarios'
+    visible: 'Ingredientes'
     timeout: 20000
+- scrollUntilVisible:
+    element: 'Tu comentario'
 - tapOn: 'Tu comentario'
 - inputText: 'La hice el domingo'
 - tapOn: 'Comentar'

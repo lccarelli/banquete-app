@@ -1,104 +1,37 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
-import {
-  InfiniteScrollCustomEvent,
-  IonContent,
-  IonFab,
-  IonFabButton,
-  IonIcon,
-  IonHeader,
-  IonInfiniteScroll,
-  IonInfiniteScrollContent,
-  IonLabel,
-  IonRefresher,
-  IonRefresherContent,
-  IonSegment,
-  IonSegmentButton,
-  IonTitle,
-  IonToast,
-  IonToolbar,
-  AlertController,
-  ModalController,
-  RefresherCustomEvent,
-} from '@ionic/angular';
-import { addIcons } from 'ionicons';
-import { add } from 'ionicons/icons';
+import { Component, computed, inject, input, linkedSignal, viewChild } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Icon } from '@shared/presentation/icon';
 import { GetFeed } from '../application/get-feed.use-case';
 import { FeedOrder } from '../domain/feed-order';
-import { Recipe } from '../domain/recipe';
-import { confirmRemoval } from './confirm-removal';
-import { RecipeListStore } from './recipe-list.store';
-import { PUBLISHED, PublishRecipePage } from './publish-recipe.page';
-import { RecipeCard } from './recipe-card';
+import { RecipeSource } from './recipe-list.store';
+import { RecipeWall } from './recipe-wall';
 
 @Component({
   selector: 'app-feed',
-  imports: [
-    IonHeader,
-    IonToolbar,
-    IonTitle,
-    IonSegment,
-    IonSegmentButton,
-    IonLabel,
-    IonContent,
-    IonFab,
-    IonFabButton,
-    IonIcon,
-    IonRefresher,
-    IonRefresherContent,
-    IonInfiniteScroll,
-    IonInfiniteScrollContent,
-    IonToast,
-    IonFab,
-    IonFabButton,
-    IonIcon,
-    RecipeCard,
-  ],
-  providers: [RecipeListStore],
+  imports: [RouterLink, Icon, RecipeWall],
   templateUrl: './feed.page.html',
-  styleUrl: './feed.page.scss',
 })
-export class FeedPage implements OnInit {
-  protected readonly store = inject(RecipeListStore);
+export class FeedPage {
   private readonly getFeed = inject(GetFeed);
-  protected readonly order = signal<FeedOrder>('newest');
-  private readonly modals = inject(ModalController);
-  private readonly alerts = inject(AlertController);
+  private readonly wall = viewChild.required(RecipeWall);
 
-  constructor() {
-    addIcons({ add });
-  }
+  protected readonly orders: readonly { value: FeedOrder; label: string }[] = [
+    { value: 'newest', label: 'Más recientes' },
+    { value: 'most-liked', label: 'Más me gusta' },
+  ];
+  readonly requestedOrder = input<FeedOrder | undefined>(undefined, { alias: 'order' });
 
-  ngOnInit(): void {
-    void this.showFeed('newest');
-  }
+  protected readonly order = linkedSignal<FeedOrder>(() => this.requestedOrder() ?? 'newest');
+  protected readonly source = computed<RecipeSource>(() => {
+    const order = this.order();
+    return (after) => this.getFeed.execute({ order, after });
+  });
 
-  protected showFeed(order: FeedOrder): Promise<void> {
+  protected showFeed(order: FeedOrder): void {
+    if (order === this.order()) {
+      return;
+    }
     this.order.set(order);
-    return this.store.reload((after) => this.getFeed.execute({ order, after }));
-  }
-
-  protected async compose(): Promise<void> {
-    const modal = await this.modals.create({ component: PublishRecipePage });
-    await modal.present();
-    const { role } = await modal.onWillDismiss();
-    if (role === PUBLISHED) {
-      await this.showFeed('newest');
-    }
-  }
-
-  protected async remove(recipe: Recipe): Promise<void> {
-    if (await confirmRemoval(this.alerts, recipe)) {
-      await this.store.remove(recipe);
-    }
-  }
-
-  protected async refresh(event: RefresherCustomEvent): Promise<void> {
-    await this.store.reload();
-    await event.target.complete();
-  }
-
-  protected async loadMore(event: InfiniteScrollCustomEvent): Promise<void> {
-    await this.store.loadMore();
-    await event.target.complete();
+    void this.wall().reload(this.source());
   }
 }

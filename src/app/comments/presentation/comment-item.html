@@ -1,41 +1,64 @@
 @let current = comment();
-<article class="comment">
-  <header>
-    <a class="author" [routerLink]="['/recipes/cook', current.author.username]">{{
-      current.author.displayName
-    }}</a>
-    <span class="meta">
-      {{ current.writtenAt | date: 'd MMM, HH:mm' }}
-      @if (current.editedAt) {
-        · editado
-      }
+<header class="flex items-center gap-2">
+  <img class="avatar-chico" src="avatar.svg" [alt]="'Foto de ' + current.author.username" />
+  <a
+    class="comentario-autor enlace-autor"
+    [routerLink]="['/recipes/cook', current.author.username]"
+  >
+    &#64;{{ current.author.username }}
+  </a>
+  <span class="detalle-publicacion" [attr.title]="current.writtenAt | date: 'd/M/y HH:mm'">
+    {{ current.writtenAt | relativeDate }}
+  </span>
+  @if (current.editedAt; as editedAt) {
+    <span
+      class="detalle-publicacion marca-editado"
+      [attr.title]="'Editado el ' + (editedAt | date: 'd/M/y HH:mm')"
+    >
+      (editado)
     </span>
-    @if (mine() && !editing()) {
-      <ion-button class="edit" fill="clear" size="small" (click)="startEditing()">
-        Editar
-      </ion-button>
-    }
-  </header>
-
-  @if (editing()) {
-    <ion-textarea
-      [formControl]="text"
-      aria-label="Editar comentario"
-      fill="outline"
-      [autoGrow]="true"
-      [counter]="true"
-      [maxlength]="maxLength"
-    />
-    @if (submission.errorMessage(); as message) {
-      <ion-note color="danger" role="alert">{{ message }}</ion-note>
-    }
-    <div class="edit-actions">
-      <ion-button fill="clear" size="small" (click)="cancel()">Cancelar</ion-button>
-      <ion-button size="small" [disabled]="submission.submitting()" (click)="save()">
-        Guardar
-      </ion-button>
-    </div>
-  } @else {
-    <p class="text">{{ current.text }}</p>
   }
-</article>
+  @if (mine() && !editing()) {
+    <button
+      type="button"
+      class="boton-mini-icono ml-auto"
+      title="Editar"
+      [attr.aria-label]="'Editar el comentario de @' + current.author.username"
+      (click)="startEditing()"
+    >
+      <app-icon name="pencil" [small]="true" />
+      <span class="texto-oculto">Editar</span>
+    </button>
+  }
+</header>
+
+@if (editing()) {
+  <form class="formulario-comentario" (ngSubmit)="save()" novalidate>
+    <textarea
+      class="campo campo-comentario"
+      rows="3"
+      [formControl]="text"
+      aria-label="Editar tu comentario"
+    ></textarea>
+    <div class="pie-comentario">
+      <span class="meta" [class.contador-excedido]="text.value.length > maxLength">
+        {{ text.value.length }} / {{ maxLength }}
+      </span>
+      <span class="flex gap-2">
+        <button type="button" class="boton-secundario" (click)="cancel()">Cancelar</button>
+        <button type="submit" class="boton-principal" [disabled]="submission.submitting()">
+          {{ submission.submitting() ? 'Guardando…' : 'Guardar' }}
+        </button>
+      </span>
+    </div>
+  </form>
+  @if (submission.errorMessage(); as message) {
+    <app-notice
+      title="No se pudo guardar el comentario"
+      (closed)="submission.errorMessage.set(null)"
+      >{{ message }}</app-notice
+    >
+  }
+} @else {
+  <p class="texto-publicacion whitespace-pre-line">{{ current.text }}</p>
+}
