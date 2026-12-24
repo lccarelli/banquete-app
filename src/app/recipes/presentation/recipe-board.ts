@@ -14,6 +14,9 @@ const COVERS = 3;
           <img class="tablero-portada" [src]="cover" alt="" />
         }
       </span>
+      @if (badge(); as text) {
+        <span class="tablero-aviso">{{ text }}</span>
+      }
       <span class="tablero-titulo">{{ title() }}</span>
       <span class="meta">{{ detail() }}</span>
     </a>
@@ -25,6 +28,7 @@ export class RecipeBoard implements OnInit {
   readonly title = input.required<string>();
   readonly detail = input.required<string>();
   readonly source = input.required<RecipeSource>();
+  readonly badge = input<string | null>(null);
 
   protected readonly covers = signal<readonly string[]>([]);
 

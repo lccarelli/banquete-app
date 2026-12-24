@@ -141,16 +141,22 @@ service cloud.firestore {
         && isSearchIndex(cook);
     }
 
-    function isShareFromMe(recipientId, shareId, share) {
-      return !isSelf(recipientId)
+    function isShareFromMe(recipientId, recipeId, share) {
+      return signedIn()
+        && !isSelf(recipientId)
         && share.keys().hasOnly(['recipeId', 'from', 'sharedAt', 'seen'])
-        && share.recipeId is string
-        && shareId == share.recipeId + '_' + request.auth.uid
+        && share.recipeId == recipeId
         && isMeAsAuthor(share.from)
         && share.sharedAt == request.time
         && share.seen == false
         && exists(cookPath(recipientId))
         && get(recipePath(share.recipeId)).data.removed == false;
+    }
+
+    function isSeenByMe(recipientId) {
+      return isSelf(recipientId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['seen'])
+        && request.resource.data.seen == true;
     }
 
     match /cooks/{cookId} {
@@ -175,9 +181,10 @@ service cloud.firestore {
           && get(recipePath(recipeId)).data.removed == false;
       }
 
-      match /shared/{shareId} {
+      match /shared/{recipeId} {
         allow read: if isSelf(cookId);
-        allow create, update: if signedIn() && isShareFromMe(cookId, shareId, request.resource.data);
+        allow create: if isShareFromMe(cookId, recipeId, request.resource.data);
+        allow update: if isShareFromMe(cookId, recipeId, request.resource.data) || isSeenByMe(cookId);
       }
     }
 

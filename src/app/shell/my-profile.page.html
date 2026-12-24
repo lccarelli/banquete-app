@@ -50,6 +50,13 @@
         [source]="sources.saved()"
       />
       <app-recipe-board
+        link="/account/shared"
+        title="Compartidas"
+        detail="Lo que te compartieron"
+        [source]="sources.shared()"
+        [badge]="sharesBadge()"
+      />
+      <app-recipe-board
         link="/recipes"
         [params]="{ order: 'most-liked' }"
         title="Lo más gustado"

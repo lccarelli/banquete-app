@@ -11,7 +11,12 @@
     } @else {
       <app-generic-cover [kind]="current.content.kind" />
     }
-    <span class="pin-tipo-flotante">{{ kindLabels[current.content.kind] }}</span>
+    <span class="pin-etiquetas">
+      <span class="pin-tipo-flotante">{{ kindLabels[current.content.kind] }}</span>
+      @if (share()?.seen === false) {
+        <span class="pin-nueva">Nueva</span>
+      }
+    </span>
     <button
       type="button"
       class="pin-guardar"
@@ -36,6 +41,11 @@
       </a>
       <span class="pin-fecha">· {{ current.content.publishedAt | relativeDate }}</span>
     </span>
+    @if (share(); as received) {
+      <span class="pin-compartida">
+        Te la compartió &#64;{{ received.from.username }} · {{ received.sharedAt | relativeDate }}
+      </span>
+    }
   </span>
 </div>
 
