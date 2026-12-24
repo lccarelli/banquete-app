@@ -48,3 +48,8 @@ ui-debug.log
 
 /functions/node_modules
 /functions/lib
+
+/banquete-app-*.json
+/banquete-preview-*.json
+*-firebase-adminsdk-*.json
+service-account*.json
