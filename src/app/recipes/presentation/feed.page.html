@@ -1,22 +1,12 @@
 <section class="pagina-ancha">
   <h1 class="titulo">Recetas</h1>
 
-  <div class="controles-listado">
-    <div class="orden" role="group" aria-label="Ordenar por">
-      <span class="etiqueta">Ordenar por</span>
-      @for (option of orders; track option.value) {
-        <button
-          type="button"
-          class="tipo-opcion"
-          [class.activo]="order() === option.value"
-          [attr.aria-pressed]="order() === option.value"
-          (click)="showFeed(option.value)"
-        >
-          {{ option.label }}
-        </button>
-      }
-    </div>
-  </div>
+  <app-quick-filters
+    label="Ordenar recetas"
+    [options]="orders"
+    [selected]="order()"
+    (chosen)="showFeed($event)"
+  />
 
   <app-recipe-wall [source]="source()" emptyMessage="Todavía no hay recetas" />
 </section>
