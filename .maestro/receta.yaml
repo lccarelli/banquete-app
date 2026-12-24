@@ -1,0 +1,12 @@
+appId: com.trantor.banquete
+name: Abrir una receta
+---
+- launchApp
+- extendedWaitUntil:
+    visible: 'Tarta de acelga'
+    timeout: 20000
+- tapOn: 'Tarta de acelga'
+- extendedWaitUntil:
+    visible: 'Comentarios'
+    timeout: 20000
+- takeScreenshot: 04-receta
