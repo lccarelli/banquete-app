@@ -1,5 +1,6 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, effect, inject, signal } from '@angular/core';
 import { Icon } from '@shared/presentation/icon';
+import { ScrollDirection } from '@shared/presentation/scroll-direction';
 import { Recipe } from '@recipes/domain/recipe';
 import { FeaturedCarousel } from '@recipes/presentation/featured-carousel';
 import { RecipeSource } from '@recipes/presentation/recipe-list.store';
@@ -28,6 +29,9 @@ const FEATURED = 5;
           autocapitalize="none"
           [value]="text()"
           (input)="text.set(campo.value)"
+          (focus)="typing.set(true)"
+          (blur)="typing.set(false)"
+          (keydown.enter)="campo.blur()"
         />
       </label>
       @if (text().trim()) {
@@ -48,6 +52,7 @@ export class ExplorePage implements OnInit {
 
   protected readonly featured = signal<readonly Recipe[]>([]);
   protected readonly text = signal('');
+  protected readonly typing = signal(false);
   protected readonly rows: {
     title: string;
     params: Record<string, string>;
@@ -74,6 +79,15 @@ export class ExplorePage implements OnInit {
       source: this.sources.feed('most-liked'),
     },
   ];
+
+  constructor() {
+    const scroll = inject(ScrollDirection);
+    effect((onCleanup) => {
+      const searching = this.typing() ? 'typing' : this.text().trim() ? 'results' : 'off';
+      scroll.searchMode(searching);
+      onCleanup(() => scroll.searchMode('off'));
+    });
+  }
 
   ngOnInit(): void {
     this.sources
