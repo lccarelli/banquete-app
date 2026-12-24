@@ -1,14 +1,22 @@
 <section class="pagina-ancha">
-  <h1 class="titulo">Recetas</h1>
+  <div class="muro-encabezado">
+    <h1 class="titulo">Recetas</h1>
+    <app-sort-menu
+      label="Ordenar por"
+      [options]="orders"
+      [selected]="order()"
+      (chosen)="showOrder($event)"
+    />
+  </div>
 
   <app-quick-filters
-    label="Ordenar recetas"
-    [options]="orders"
-    [selected]="order()"
-    (chosen)="showFeed($event)"
+    label="Tipo de publicación"
+    [options]="kinds"
+    [selected]="kind()"
+    (chosen)="showKind($event)"
   />
 
-  <app-recipe-wall [source]="source()" emptyMessage="Todavía no hay recetas" />
+  <app-recipe-wall [source]="source()" emptyMessage="Todavía no hay publicaciones de este tipo" />
 </section>
 
 <a class="boton-flotante" routerLink="/recipes/new" aria-label="Publicar receta">

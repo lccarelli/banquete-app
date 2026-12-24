@@ -18,6 +18,7 @@ import {
 } from 'firebase/firestore';
 import { FIREBASE_AUTH, FIRESTORE } from '@shared/infrastructure/firebase';
 import { readSignedInAuthor } from '@shared/infrastructure/signed-in-author';
+import { FeedFilter } from '../domain/feed-filter';
 import { FeedOrder } from '../domain/feed-order';
 import { NewRecipe } from '../domain/new-recipe';
 import { Recipe, RecipeId } from '../domain/recipe';
@@ -42,8 +43,9 @@ export class FirestoreRecipeRepository implements RecipeRepository {
   private readonly photoStorage = inject(RecipePhotoStorage);
   private readonly reader = inject(FirestoreRecipeReader);
 
-  findFeedPage(order: FeedOrder, after: FeedCursor | null): Promise<RecipePage> {
-    return this.findPage([orderBy(SORT_FIELDS[order], 'desc')], after);
+  findFeedPage(filter: FeedFilter, after: FeedCursor | null): Promise<RecipePage> {
+    const byKind = filter.kind ? [where('kind', '==', filter.kind)] : [];
+    return this.findPage([...byKind, orderBy(SORT_FIELDS[filter.order], 'desc')], after);
   }
 
   findByAuthor(username: string, after: FeedCursor | null): Promise<RecipePage> {

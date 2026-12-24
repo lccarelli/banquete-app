@@ -1,4 +1,4 @@
-import { androidDeviceId } from './devices/android.mjs';
+import { androidDeviceId, reachFirebaseEmulators } from './devices/android.mjs';
 import { resetFirebaseData } from './devices/firebase-emulators.mjs';
 import { iosDeviceId } from './devices/ios.mjs';
 import { ANDROID_HOME, read, runAsync } from './devices/processes.mjs';
@@ -10,7 +10,13 @@ const deviceIds = {
     read('xcrun', ['simctl', 'list', 'devices', 'booted']).includes(iosDeviceId())
       ? iosDeviceId()
       : null,
-  android: androidDeviceId,
+  android: () => {
+    const id = androidDeviceId();
+    if (id) {
+      reachFirebaseEmulators(id);
+    }
+    return id;
+  },
 };
 
 const failures = [];
