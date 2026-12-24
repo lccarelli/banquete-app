@@ -1,0 +1,89 @@
+@layer components {
+  .detalle-barra {
+    @apply flex min-h-11 flex-wrap items-center justify-between gap-3 pr-14;
+  }
+
+  .detalle-barra .pin-tipo-flotante {
+    @apply static bg-secundario;
+  }
+
+  .detalle-barra .boton-icono-peligro {
+    @apply bg-secundario text-error;
+  }
+
+  .detalle-barra .eliminar-publicacion {
+    @apply w-full;
+  }
+
+  .detalle-autor {
+    @apply flex items-center gap-3;
+  }
+
+  .avatar-detalle {
+    @apply size-10 shrink-0 rounded-full object-cover;
+  }
+
+  .detalle-autor-nombre {
+    @apply block text-sm font-semibold text-tinta anillo-foco hover:underline;
+  }
+
+  .detalle-autor-datos {
+    @apply text-xs text-suave;
+  }
+
+  .detalle-acciones {
+    @apply -ml-2 flex items-center gap-1 text-suave;
+  }
+
+  .detalle-acciones .metrica-comentarios {
+    @apply gap-1.5 px-2 text-sm;
+  }
+
+  .detalle-guardar {
+    @apply ml-auto inline-flex min-h-11 items-center gap-2 rounded-full bg-secundario px-4 text-sm font-medium text-tinta transition-transform anillo-foco active:scale-95;
+  }
+
+  .detalle-guardar.guardada {
+    @apply bg-tinta text-hoja;
+  }
+
+  .seccion-detalle {
+    @apply -mx-4 flex flex-col gap-2 border-t border-linea px-4 py-4 md:-mx-12 md:px-12;
+  }
+
+  .pagina-detalle::before {
+    @apply fixed inset-x-0 top-0 z-20 h-[env(safe-area-inset-top)] bg-hoja/90 backdrop-blur-md content-[''];
+  }
+
+  .seccion-detalle > .rotulo-publicacion {
+    @apply sticky top-[env(safe-area-inset-top)] z-10 -mx-4 bg-hoja/95 px-4 py-2 font-sans text-xs font-semibold tracking-[0.14em] text-suave uppercase backdrop-blur-md md:-mx-12 md:px-12;
+  }
+
+  .seccion-detalle .lista-receta {
+    @apply gap-1.5;
+  }
+
+  .seccion-detalle .ficha {
+    @apply gap-0.5;
+  }
+
+  .seccion-detalle .ingrediente-medida {
+    @apply min-w-14;
+  }
+}
+
+@layer components {
+  @media (width < 64rem) {
+    .detalle-cuerpo {
+      @apply justify-start gap-3 px-4 pb-28;
+    }
+
+    .cerrar-detalle {
+      @apply bg-hoja/90 shadow-hoja backdrop-blur-sm;
+    }
+
+    .detalle-texto .detalle-cuerpo {
+      @apply pt-[calc(1rem+env(safe-area-inset-top))];
+    }
+  }
+}

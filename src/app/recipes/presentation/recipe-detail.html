@@ -15,50 +15,35 @@
       <img class="detalle-imagen" [src]="cover" [alt]="current.content.title" />
     }
     <div class="detalle-cuerpo">
-      <span class="pin-tipo">{{ kindLabels[current.content.kind] }}</span>
-      <div class="titulo-detalle">
-        <h2 class="titulo">{{ current.content.title }}</h2>
+      <div class="detalle-barra">
+        <span class="pin-tipo-flotante">{{ kindLabels[current.content.kind] }}</span>
         @if (current.canBeRemovedBy(remover())) {
-          <div class="acciones-detalle">
-            <app-remove-recipe-button [removing]="removing()" (confirmed)="remove(current)" />
-          </div>
+          <app-remove-recipe-button [removing]="removing()" (confirmed)="remove(current)" />
         }
       </div>
-      <header class="flex items-center gap-3">
+      <h2 class="titulo">{{ current.content.title }}</h2>
+      <header class="detalle-autor">
         <img
-          class="avatar"
+          class="avatar-detalle"
           [src]="current.author.avatarUrl ?? 'avatar.svg'"
           [alt]="'Foto de ' + current.author.username"
         />
-        <div>
-          <p class="nombre">
-            <a class="enlace-autor" [routerLink]="['/recipes/cook', current.author.username]">
-              {{ current.author.displayName }}
-            </a>
-            <span class="detalle-publicacion">&#64;{{ current.author.username }}</span>
-          </p>
-          <p
-            class="detalle-publicacion"
-            [attr.title]="current.content.publishedAt | date: 'd/M/y HH:mm'"
-          >
-            {{ current.content.publishedAt | relativeDate }}
+        <div class="min-w-0">
+          <a class="detalle-autor-nombre" [routerLink]="['/recipes/cook', current.author.username]">
+            {{ current.author.displayName }}
+          </a>
+          <p class="detalle-autor-datos">
+            &#64;{{ current.author.username }}
+            <span [attr.title]="current.content.publishedAt | date: 'd/M/y HH:mm'"
+              >· {{ current.content.publishedAt | relativeDate }}</span
+            >
           </p>
         </div>
       </header>
-      <span class="metricas metricas-detalle">
+      <div class="detalle-acciones">
         <button
           type="button"
-          class="metrica boton-metrica"
-          [class.guardada]="current.savedByMe"
-          [attr.aria-pressed]="current.savedByMe"
-          [attr.aria-label]="current.savedByMe ? 'Quitar de guardadas' : 'Guardar receta'"
-          (click)="toggleSave(current)"
-        >
-          <app-icon name="bookmark" [small]="true" [filled]="current.savedByMe" />
-        </button>
-        <button
-          type="button"
-          class="metrica boton-metrica pin-derecha"
+          class="pin-me-gusta"
           [class.activa]="current.likes.givenByMe"
           [attr.aria-pressed]="current.likes.givenByMe"
           [attr.aria-label]="
@@ -69,14 +54,28 @@
           "
           (click)="toggleLike(current)"
         >
-          <app-icon name="heart" [small]="true" [filled]="current.likes.givenByMe" />
+          <app-icon name="heart" [filled]="current.likes.givenByMe" />
           <span aria-hidden="true">{{ current.likes.count }}</span>
         </button>
-        <span class="metrica" [attr.aria-label]="current.commentCount + ' comentarios'">
-          <app-icon name="comment" [small]="true" />
+        <span
+          class="metrica metrica-comentarios"
+          [attr.aria-label]="current.commentCount + ' comentarios'"
+        >
+          <app-icon name="comment" />
           <span aria-hidden="true">{{ current.commentCount }}</span>
         </span>
-      </span>
+        <button
+          type="button"
+          class="detalle-guardar"
+          [class.guardada]="current.savedByMe"
+          [attr.aria-pressed]="current.savedByMe"
+          [attr.aria-label]="current.savedByMe ? 'Quitar de guardadas' : 'Guardar receta'"
+          (click)="toggleSave(current)"
+        >
+          <app-icon name="bookmark" [filled]="current.savedByMe" />
+          {{ current.savedByMe ? 'Guardada' : 'Guardar' }}
+        </button>
+      </div>
       @if (actionError(); as message) {
         <p class="mensaje-error" role="alert">{{ message }}</p>
       }

@@ -19,8 +19,7 @@ export const routes: Routes = [
     component: Layout,
     canActivate: [sessionGuard],
     children: [
-      { path: '', pathMatch: 'full', redirectTo: 'home' },
-      { path: 'home', loadComponent: () => import('./shell/home.page').then((m) => m.HomePage) },
+      { path: '', pathMatch: 'full', redirectTo: 'recipes' },
       {
         path: 'recipes',
         loadComponent: () => import('@recipes/presentation/feed.page').then((m) => m.FeedPage),

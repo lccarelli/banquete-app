@@ -1,0 +1,67 @@
+<section class="pagina-ancha home">
+  @if (cook(); as me) {
+    <header class="perfil-cabecera">
+      <h1 class="titulo">Hola, {{ firstName() }}</h1>
+      <div class="perfil-resumen">
+        <img
+          class="avatar-perfil"
+          [src]="me.avatarUrl ?? 'avatar.svg'"
+          [alt]="'Foto de ' + me.username"
+        />
+        <div class="min-w-0">
+          <p class="perfil-nombre">{{ me.displayName }}</p>
+          <p class="texto-suave">&#64;{{ me.username }}</p>
+        </div>
+        <a
+          class="boton-icono boton-icono-editar"
+          routerLink="/account/edit"
+          title="Editar mi perfil"
+        >
+          <app-icon name="pencil" />
+          <span class="texto-oculto">Editar mi perfil</span>
+        </a>
+      </div>
+    </header>
+
+    @if (me.bio) {
+      <p class="nota whitespace-pre-line">{{ me.bio }}</p>
+    } @else {
+      <p class="home-lema">
+        Este lugar está pensado para que puedas crear, guardar y compartir experiencias culinarias.
+      </p>
+    }
+
+    <div class="home-barra">
+      <h2 class="pestana">Tu cocina</h2>
+      <a class="boton-principal" routerLink="/recipes/new">Crear una publicación</a>
+    </div>
+
+    <div class="tableros">
+      <app-recipe-board
+        link="/account/recipes"
+        title="Mis publicaciones"
+        detail="Lo que compartiste"
+        [source]="sources.mine()"
+      />
+      <app-recipe-board
+        link="/account/saved"
+        title="Guardadas"
+        detail="Tus favoritas"
+        [source]="sources.saved()"
+      />
+      <app-recipe-board
+        link="/recipes"
+        [params]="{ order: 'most-liked' }"
+        title="Lo más gustado"
+        detail="Lo que más le gusta a la comunidad"
+        [source]="sources.feed('most-liked')"
+      />
+      <app-recipe-board
+        link="/recipes"
+        title="Todo lo que se comparte"
+        detail="Lo último de la comunidad"
+        [source]="sources.feed('newest')"
+      />
+    </div>
+  }
+</section>
