@@ -19,7 +19,7 @@ export class SignInPage {
   private readonly router = inject(Router);
 
   protected readonly form = inject(NonNullableFormBuilder).group({
-    email: ['', [Validators.required, Validators.email]],
+    emailOrUsername: ['', Validators.required],
     password: ['', Validators.required],
   });
   protected readonly submission = new FormSubmission();

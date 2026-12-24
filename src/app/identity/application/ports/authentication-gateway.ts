@@ -1,7 +1,7 @@
 import { Cook, CookProfile } from '../../domain/cook';
 
 export abstract class AuthenticationGateway {
-  abstract signIn(email: string, password: string): Promise<Cook>;
+  abstract signIn(emailOrUsername: string, password: string): Promise<Cook>;
   abstract signUp(email: string, password: string, profile: CookProfile): Promise<Cook>;
   abstract signOut(): Promise<void>;
   abstract restore(): Promise<Cook | null>;

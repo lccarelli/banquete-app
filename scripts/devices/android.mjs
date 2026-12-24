@@ -2,7 +2,7 @@ import { ANDROID_HOME, read, runAsync, startInBackground, waitUntil } from './pr
 
 export const AVD_NAME = process.env.BANQUETE_AVD ?? 'banquete';
 const ADB = `${ANDROID_HOME}/platform-tools/adb`;
-const FIREBASE_EMULATOR_PORTS = [9099, 8080, 9199];
+const FIREBASE_EMULATOR_PORTS = [9099, 8080, 9199, 5001];
 
 export function androidDeviceId() {
   return read(ADB, ['devices'])

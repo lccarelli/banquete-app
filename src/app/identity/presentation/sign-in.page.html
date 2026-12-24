@@ -15,17 +15,20 @@
 
       <form class="formulario" [formGroup]="form" (ngSubmit)="submit()" novalidate>
         <label class="caja">
-          <span class="etiqueta">Correo</span>
+          <span class="etiqueta">Correo o usuario</span>
           <input
             class="campo"
-            type="email"
-            formControlName="email"
-            autocomplete="email"
+            type="text"
+            formControlName="emailOrUsername"
+            autocomplete="username"
             autocapitalize="none"
             autocorrect="off"
             spellcheck="false"
           />
-          @if (fieldError(form.controls.email, 'Ingresá un correo válido'); as message) {
+          @if (
+            fieldError(form.controls.emailOrUsername, 'Ingresá tu correo o usuario');
+            as message
+          ) {
             <span class="mensaje-error">{{ message }}</span>
           }
         </label>
