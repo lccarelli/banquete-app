@@ -1,0 +1,86 @@
+@layer components {
+  .hoja-comentarios {
+    @apply fixed inset-x-0 bottom-auto m-0 flex max-h-none w-full max-w-none -translate-y-full flex-col rounded-t-3xl border-0 bg-hoja p-0 text-tinta shadow-flota md:inset-x-auto md:right-0 md:left-1/2 md:max-w-xl md:-translate-x-1/2;
+    top: calc(var(--visible-arriba, 0px) + var(--visible-alto, 100dvh));
+    height: min(85dvh, calc(var(--visible-alto, 100dvh) - 3rem));
+  }
+
+  .hoja-comentarios:not([open]) {
+    @apply hidden;
+  }
+
+  .hoja-comentarios::backdrop {
+    background: color-mix(in oklab, var(--color-tinta) 50%, transparent);
+  }
+
+  .hoja-cabecera {
+    @apply relative flex items-center justify-center border-b border-linea px-4 pt-4 pb-3;
+  }
+
+  .hoja-cabecera::before {
+    @apply absolute top-1.5 left-1/2 h-1 w-10 -translate-x-1/2 rounded-full bg-linea;
+    content: '';
+  }
+
+  .hoja-cabecera .boton-mini-icono {
+    @apply absolute left-3;
+  }
+
+  .hoja-titulo {
+    @apply flex items-center gap-2 font-sans text-base font-semibold outline-none;
+  }
+
+  .hoja-total {
+    @apply text-sm font-normal text-suave;
+  }
+
+  .hoja-cuerpo {
+    @apply flex flex-1 flex-col gap-4 overflow-y-auto overscroll-contain px-5 py-4;
+  }
+
+  .hoja-vacia {
+    @apply m-auto max-w-xs text-center text-suave;
+  }
+
+  .hoja-pie {
+    @apply flex flex-col gap-3 border-t border-linea px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))];
+  }
+
+  .respuestas-rapidas {
+    @apply -mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none];
+  }
+
+  .respuesta-rapida {
+    @apply shrink-0 rounded-full bg-secundario px-3.5 py-2 text-sm whitespace-nowrap text-tinta anillo-foco active:scale-95;
+  }
+
+  .redactor,
+  .abrir-redactor {
+    @apply flex items-center gap-2;
+  }
+
+  .abrir-redactor {
+    @apply w-full text-left anillo-foco;
+  }
+
+  .redactor-pildora {
+    @apply flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-3xl border border-linea-fuerte/50 bg-hoja py-1.5 pr-1.5 pl-4;
+  }
+
+  .redactor-invitacion {
+    @apply text-suave;
+  }
+
+  .redactor-campo {
+    @apply max-h-32 min-w-0 flex-1 resize-none border-0 bg-transparent py-1 text-base text-tinta outline-none placeholder:text-suave;
+    field-sizing: content;
+  }
+
+  .redactor-enviar {
+    @apply grid size-8 shrink-0 place-items-center self-end rounded-full bg-primario text-sobre-primario anillo-foco disabled:opacity-50;
+  }
+
+  .redactor-contador {
+    @apply self-end;
+  }
+}

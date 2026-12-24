@@ -9,12 +9,19 @@ name: Comentar una receta
 - extendedWaitUntil:
     visible: 'Ingredientes'
     timeout: 20000
-- scrollUntilVisible:
-    element: 'Tu comentario'
+- tapOn: 'Ver los comentarios.*'
+- extendedWaitUntil:
+    visible: '.*felicitá a quien la publicó.*'
+    timeout: 20000
 - tapOn: 'Tu comentario'
 - inputText: 'La hice el domingo'
+- tapOn: 'Me encanta.*'
 - tapOn: 'Comentar'
 - extendedWaitUntil:
-    visible: 'La hice el domingo'
+    visible: '.*La hice el domingo Me encanta.*'
     timeout: 20000
 - takeScreenshot: 05-comentario
+- tapOn: 'Cerrar comentarios'
+- extendedWaitUntil:
+    notVisible: 'Cerrar comentarios'
+    timeout: 10000

@@ -51,6 +51,7 @@ export class RecipeDetail implements OnInit {
   readonly recipeId = input.required<string>();
   readonly removed = output<void>();
   readonly missing = output<void>();
+  readonly commentsRequested = output<void>();
 
   protected readonly recipe = signal<Recipe | null>(null);
   protected readonly errorMessage = signal<string | null>(null);
