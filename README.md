@@ -37,9 +37,11 @@ Los dos proyectos reales usan Firestore Standard en `southamerica-east1` y Authe
 
 ## Deploy
 
-Cada push a main corre CI y, si pasa, el workflow `Deploy` publica en `banquete-app` la web (Firebase Hosting), las reglas y los índices de Firestore, y prueba que https://banquete-app.web.app responda.
+Cada push a main corre CI y, si pasa, el workflow `Deploy` publica en `banquete-app` la web (Firebase Hosting), las reglas y los índices de Firestore, las reglas de Storage y la función de ingreso con usuario, y prueba que https://banquete-app.web.app responda.
 
-Necesita el secreto `FIREBASE_SERVICE_ACCOUNT_PRODUCTION` con la clave JSON de una cuenta de servicio con los roles Visualizador de Firebase, Administrador de Firebase Hosting, Administrador de reglas de Firebase, Administrador de índices de Cloud Datastore, Consumidor de Service Usage y Visualizador de claves de API.
+Necesita el secreto `FIREBASE_SERVICE_ACCOUNT_PRODUCTION` con la clave JSON de una cuenta de servicio con los roles Visualizador de Firebase, Administrador de Firebase Hosting, Administrador de reglas de Firebase, Administrador de índices de Cloud Datastore, Consumidor de Service Usage, Visualizador de claves de API, Administrador de Cloud Functions, Usuario de cuenta de servicio, Editor de Cloud Build y Administrador de Artifact Registry.
+
+Las funciones necesitan el plan Blaze y Storage creado en la consola. La clave web de producción va en la variable de Actions `FIREBASE_WEB_API_KEY_PRODUCTION`; el deploy la escribe en `functions/.env.banquete-app`, que no se commitea.
 
 Para volver a la versión anterior: consola de Firebase → Hosting → historial de versiones → Revertir. Las reglas se revierten con un PR.
 
