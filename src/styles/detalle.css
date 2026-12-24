@@ -7,8 +7,20 @@
     @apply static bg-secundario;
   }
 
+  .detalle-barra-acciones {
+    @apply flex flex-wrap items-center justify-end gap-2;
+  }
+
+  .detalle-barra .boton-icono {
+    @apply bg-secundario;
+  }
+
   .detalle-barra .boton-icono-peligro {
-    @apply bg-secundario text-error;
+    @apply text-error;
+  }
+
+  .detalle-barra-acciones:has(.eliminar-publicacion) {
+    @apply w-full;
   }
 
   .detalle-barra .eliminar-publicacion {

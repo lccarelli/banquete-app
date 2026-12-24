@@ -34,6 +34,11 @@ export const routes: Routes = [
         loadComponent: () => import('./shell/cook.page').then((m) => m.CookPage),
       },
       {
+        path: 'recipes/:recipeId/edit',
+        loadComponent: () =>
+          import('@recipes/presentation/edit-recipe.page').then((m) => m.EditRecipePage),
+      },
+      {
         path: 'recipes/:recipeId',
         loadComponent: () => import('./shell/recipe.page').then((m) => m.RecipePage),
       },

@@ -109,6 +109,17 @@ service cloud.firestore {
         && hasMyPhotos(recipeId, recipe.photoUrls);
     }
 
+    function isRecipeEdit(recipeId, before, after) {
+      return before.author.id == request.auth.uid
+        && after.diff(before).affectedKeys().hasOnly(['kind', 'title', 'note', 'ingredients', 'steps', 'facts', 'photoUrls', 'editedAt'])
+        && after.editedAt == request.time
+        && after.kind in ['recipe', 'tip', 'experience']
+        && textUpTo(after.title, 55)
+        && textUpTo(after.note, 2000)
+        && hasRecipeBody(after)
+        && hasMyPhotos(recipeId, after.photoUrls);
+    }
+
     function isMyAvatar(url) {
       let path = 'cooks%2F' + request.auth.uid + '%2Favatar';
       return url is string && url.matches('https?://[^?]+/o/' + path + '[?]alt=media.*');
@@ -162,7 +173,8 @@ service cloud.firestore {
         || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['commentCount', 'lastCommentId'])
           && commentCountMovesWithNewComment(recipeId))
         || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['removed', 'removedAt'])
-          && isRemovalBy(resource.data)));
+          && isRemovalBy(resource.data))
+        || isRecipeEdit(recipeId, resource.data, request.resource.data));
 
       match /comments/{commentId} {
         allow read: if signedIn();

@@ -19,51 +19,12 @@
     }}</app-notice>
   }
 
-  <form class="formulario" [formGroup]="form" (ngSubmit)="submit()" novalidate>
-    <div>
-      <p class="etiqueta">¿Qué querés compartir?</p>
-      <div class="solapas" role="group" aria-label="¿Qué querés compartir?">
-        @for (option of kinds; track option) {
-          <button
-            type="button"
-            class="solapa"
-            [class.activa]="kind() === option"
-            [attr.aria-pressed]="kind() === option"
-            (click)="form.controls.kind.setValue(option)"
-          >
-            {{ kindLabels[option] }}
-          </button>
-        }
-      </div>
-      <div class="plantilla plantilla-publicacion">
-        <app-photo-picker [(photos)]="photos" />
-
-        <label class="caja">
-          <span class="etiqueta">Título</span>
-          <input class="campo" formControlName="title" maxlength="55" />
-          @if (fieldError(form.controls.title, 'Hasta 55 caracteres'); as message) {
-            <span class="mensaje-error">{{ message }}</span>
-          }
-        </label>
-
-        <label class="caja">
-          <span class="etiqueta">{{ notePrompts[kind()] }}</span>
-          <textarea class="campo" rows="3" formControlName="note" maxlength="2000"></textarea>
-          @if (fieldError(form.controls.note, 'Hasta 2000 caracteres'); as message) {
-            <span class="mensaje-error">{{ message }}</span>
-          }
-        </label>
-
-        @if (kind() === 'recipe') {
-          <app-recipe-facts-fields [facts]="form.controls.facts" />
-          <app-ingredient-rows [ingredients]="form.controls.ingredients" />
-          <app-preparation-steps [steps]="form.controls.steps" />
-        }
-
-        <button type="submit" class="boton-principal w-full" [disabled]="submission.submitting()">
-          {{ submission.submitting() ? 'Publicando…' : 'Publicar' }}
-        </button>
-      </div>
-    </div>
-  </form>
+  <app-recipe-form
+    [form]="form"
+    [(photos)]="photos"
+    [submitting]="submission.submitting()"
+    submitLabel="Publicar"
+    submittingLabel="Publicando…"
+    (submitted)="submit()"
+  />
 </section>

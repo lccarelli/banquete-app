@@ -4,7 +4,7 @@ import { MAX_PHOTOS } from '../domain/recipe-photos';
 import { shrinkPhoto } from '@shared/presentation/shrink-photo';
 
 export interface SelectedPhoto {
-  readonly content: Blob;
+  readonly content?: Blob;
   readonly previewUrl: string;
 }
 
@@ -12,6 +12,20 @@ export const toSelectedPhoto = (content: Blob): SelectedPhoto => ({
   content,
   previewUrl: URL.createObjectURL(content),
 });
+
+export const toStoredPhoto = (url: string): SelectedPhoto => ({ previewUrl: url });
+
+export const newPhotoContents = (photos: readonly SelectedPhoto[]): Blob[] =>
+  photos.flatMap((photo) => (photo.content ? [photo.content] : []));
+
+export const storedPhotoUrls = (photos: readonly SelectedPhoto[]): string[] =>
+  photos.filter((photo) => !photo.content).map((photo) => photo.previewUrl);
+
+const release = (photo: SelectedPhoto): void => {
+  if (photo.content) {
+    URL.revokeObjectURL(photo.previewUrl);
+  }
+};
 
 @Component({
   selector: 'app-photo-picker',
@@ -25,9 +39,7 @@ export class PhotoPicker {
   protected readonly preparing = signal(false);
 
   constructor() {
-    inject(DestroyRef).onDestroy(() =>
-      this.photos().forEach((photo) => URL.revokeObjectURL(photo.previewUrl)),
-    );
+    inject(DestroyRef).onDestroy(() => this.photos().forEach(release));
   }
 
   protected async add(input: HTMLInputElement): Promise<void> {
@@ -41,7 +53,7 @@ export class PhotoPicker {
   }
 
   protected remove(removed: SelectedPhoto): void {
-    URL.revokeObjectURL(removed.previewUrl);
+    release(removed);
     this.photos.update((photos) => photos.filter((photo) => photo !== removed));
   }
 }
