@@ -159,6 +159,41 @@ service cloud.firestore {
         && request.resource.data.seen == true;
     }
 
+    function isActionOfMine(recipientId, notificationId, notification, recipe) {
+      return (notification.kind == 'like'
+          && notificationId == 'like_' + notification.recipeId + '_' + request.auth.uid
+          && recipe.author.id == recipientId
+          && exists(/databases/$(database)/documents/recipes/$(notification.recipeId)/likes/$(request.auth.uid)))
+        || (notification.kind == 'comment'
+          && notification.commentId is string
+          && notificationId == 'comment_' + notification.commentId
+          && recipe.author.id == recipientId
+          && get(/databases/$(database)/documents/recipes/$(notification.recipeId)/comments/$(notification.commentId)).data.author.id == request.auth.uid)
+        || (notification.kind == 'share'
+          && notificationId == 'share_' + notification.recipeId + '_' + request.auth.uid
+          && get(/databases/$(database)/documents/cooks/$(recipientId)/shared/$(notification.recipeId)).data.from.id == request.auth.uid);
+    }
+
+    function isNotificationFromMe(recipientId, notificationId, notification) {
+      let recipe = get(recipePath(notification.recipeId)).data;
+      return signedIn()
+        && !isSelf(recipientId)
+        && notification.keys().hasOnly(['kind', 'author', 'recipeId', 'recipeTitle', 'commentId', 'createdAt', 'read'])
+        && (notification.kind == 'comment' || !('commentId' in notification))
+        && isMeAsAuthor(notification.author)
+        && notification.createdAt == request.time
+        && notification.read == false
+        && recipe.removed == false
+        && notification.recipeTitle == recipe.title
+        && isActionOfMine(recipientId, notificationId, notification, recipe);
+    }
+
+    function isReadByMe(recipientId) {
+      return isSelf(recipientId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read'])
+        && request.resource.data.read == true;
+    }
+
     match /cooks/{cookId} {
       allow read: if signedIn();
       allow create: if isSelf(cookId)
@@ -185,6 +220,13 @@ service cloud.firestore {
         allow read: if isSelf(cookId);
         allow create: if isShareFromMe(cookId, recipeId, request.resource.data);
         allow update: if isShareFromMe(cookId, recipeId, request.resource.data) || isSeenByMe(cookId);
+      }
+
+      match /notifications/{notificationId} {
+        allow read, delete: if isSelf(cookId);
+        allow create: if isNotificationFromMe(cookId, notificationId, request.resource.data);
+        allow update: if isNotificationFromMe(cookId, notificationId, request.resource.data)
+          || isReadByMe(cookId);
       }
     }
 

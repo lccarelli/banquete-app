@@ -54,6 +54,7 @@
     @if (cook(); as me) {
       <span class="nombre-barra">&#64;{{ me.username }}</span>
     }
+    <app-notifications-bell />
     <button type="button" class="boton-salir" (click)="leave()">
       <svg
         class="icono"

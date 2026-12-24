@@ -53,7 +53,6 @@ const auth = getAuth(app);
 const firestore = getFirestore(app);
 
 async function seedCook({ uid, email, username, displayName }) {
-  await auth.deleteUser(uid).catch(() => undefined);
   await auth.createUser({ uid, email, password: TEST_PASSWORD, displayName });
   await firestore.doc(`usernames/${username}`).set({ cookId: uid });
   await firestore.doc(`cooks/${uid}`).set({
@@ -97,18 +96,32 @@ async function seedRecipes() {
   await batch.commit();
 }
 
-async function seedShareFromAnaToLaura() {
+async function seedWhatAnaDidForLaura() {
   const [laura, ana] = COOKS;
+  const author = { id: ana.uid, username: ana.username, displayName: ana.displayName };
   await firestore.doc(`cooks/${laura.uid}/shared/recipe-2`).set({
     recipeId: 'recipe-2',
-    from: { id: ana.uid, username: ana.username, displayName: ana.displayName },
+    from: author,
     sharedAt: Timestamp.fromMillis(Date.now() - 1_800_000),
     seen: false,
   });
+  const inbox = firestore.collection(`cooks/${laura.uid}/notifications`);
+  await Promise.all((await inbox.listDocuments()).map((notification) => notification.delete()));
+  const notify = (kind, index, minutesAgo) =>
+    inbox.doc(`${kind}_recipe-${index + 1}_${ana.uid}`).set({
+      kind,
+      author,
+      recipeId: `recipe-${index + 1}`,
+      recipeTitle: DISHES[index][1],
+      createdAt: Timestamp.fromMillis(Date.now() - minutesAgo * 60_000),
+      read: false,
+    });
+  await Promise.all([notify('like', 0, 10), notify('share', 1, 30)]);
 }
 
+const ACCOUNTS = `http://${process.env.FIREBASE_AUTH_EMULATOR_HOST}/emulator/v1/projects/demo-banquete/accounts`;
+await fetch(ACCOUNTS, { method: 'DELETE' });
 await Promise.all(COOKS.map(seedCook));
 await seedRecipes();
-await seedShareFromAnaToLaura();
-console.log(`Seeded ${COOKS.length} cooks and ${DISHES.length} recipes`);
-console.log(`Sign in with ${COOKS[0].email} / ${TEST_PASSWORD}`);
+await seedWhatAnaDidForLaura();
+console.log(`Seeded ${DISHES.length} recipes. Sign in with ${COOKS[0].email} / ${TEST_PASSWORD}`);

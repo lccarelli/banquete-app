@@ -1,0 +1,33 @@
+@layer components {
+  .boton-campana {
+    @apply relative grid size-9 shrink-0 place-items-center rounded-full anillo-foco hover:bg-hoja/40 lg:size-11;
+  }
+
+  .campana-contador {
+    @apply absolute -top-0.5 -right-0.5 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-acento px-1 text-[0.625rem] leading-none font-bold text-acento-tinta;
+  }
+
+  dialog.notificaciones-panel {
+    @apply m-0 h-dvh max-h-none w-full max-w-none border-0 pt-[max(1rem,env(safe-area-inset-top))] sm:ml-auto sm:w-96;
+  }
+
+  dialog.notificaciones-panel:not([open]) {
+    @apply hidden;
+  }
+
+  dialog.notificaciones-panel::backdrop {
+    background: color-mix(in oklab, var(--color-tinta) 40%, transparent);
+  }
+
+  .notificaciones-titulo {
+    @apply outline-none;
+  }
+
+  .notificacion-fila .notificacion {
+    @apply flex-row items-start gap-3 text-left;
+  }
+
+  .notificacion-contenido {
+    @apply flex min-w-0 flex-col gap-0.5;
+  }
+}

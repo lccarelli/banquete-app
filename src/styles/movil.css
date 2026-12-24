@@ -85,3 +85,9 @@
     font-size: 1rem;
   }
 }
+
+@layer base {
+  html:has(dialog[open]) {
+    @apply overflow-hidden overscroll-none;
+  }
+}

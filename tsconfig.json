@@ -24,6 +24,9 @@
       "@comments/*": [
         "./src/app/comments/*"
       ],
+      "@notifications/*": [
+        "./src/app/notifications/*"
+      ],
       "@environments/*": [
         "./src/environments/*"
       ]
