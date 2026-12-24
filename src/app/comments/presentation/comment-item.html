@@ -1,6 +1,10 @@
 @let current = comment();
 <header class="flex items-center gap-2">
-  <img class="avatar-chico" src="avatar.svg" [alt]="'Foto de ' + current.author.username" />
+  <img
+    class="avatar-chico"
+    [src]="current.author.avatarUrl ?? 'avatar.svg'"
+    [alt]="'Foto de ' + current.author.username"
+  />
   <a
     class="comentario-autor enlace-autor"
     [routerLink]="['/recipes/cook', current.author.username]"

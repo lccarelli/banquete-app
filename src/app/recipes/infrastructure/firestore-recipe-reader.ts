@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { DocumentSnapshot, doc, getDoc } from 'firebase/firestore';
 import { FIREBASE_AUTH, FIRESTORE } from '@shared/infrastructure/firebase';
+import { refreshAuthors } from '@shared/infrastructure/current-authors';
 import { signedInCookId } from '@shared/infrastructure/signed-in-author';
 import { Recipe, RecipeId } from '../domain/recipe';
 import { RecipeDocument } from './recipe-document';
@@ -20,11 +21,20 @@ export class FirestoreRecipeReader {
 
   async byId(id: string): Promise<Recipe | null> {
     const snapshot = await getDoc(doc(this.firestore, 'recipes', id)).catch(nullWhenHidden);
-    return snapshot?.exists() ? this.fromSnapshot(snapshot) : null;
+    return snapshot?.exists() ? (await this.fromSnapshots([snapshot]))[0] : null;
   }
 
-  fromSnapshots(snapshots: readonly DocumentSnapshot[]): Promise<Recipe[]> {
-    return Promise.all(snapshots.map((snapshot) => this.fromSnapshot(snapshot)));
+  async fromSnapshots(snapshots: readonly DocumentSnapshot[]): Promise<Recipe[]> {
+    const documents = await refreshAuthors(
+      this.firestore,
+      snapshots.map((snapshot) => snapshot.data() as RecipeDocument),
+    );
+    return Promise.all(
+      snapshots.map(async (snapshot, index) => {
+        const id = snapshot.id as RecipeId;
+        return toRecipe(id, documents[index], await this.marksOf(id));
+      }),
+    );
   }
 
   likeRef(id: RecipeId) {
@@ -33,11 +43,6 @@ export class FirestoreRecipeReader {
 
   savedRef(id: RecipeId) {
     return doc(this.firestore, 'cooks', signedInCookId(this.auth), 'saved', id);
-  }
-
-  private async fromSnapshot(snapshot: DocumentSnapshot): Promise<Recipe> {
-    const id = snapshot.id as RecipeId;
-    return toRecipe(id, snapshot.data() as RecipeDocument, await this.marksOf(id));
   }
 
   private async marksOf(id: RecipeId): Promise<MyMarks> {

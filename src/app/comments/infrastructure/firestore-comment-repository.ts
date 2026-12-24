@@ -15,6 +15,7 @@ import {
   writeBatch,
 } from 'firebase/firestore';
 import { FIREBASE_AUTH, FIRESTORE } from '@shared/infrastructure/firebase';
+import { refreshAuthors } from '@shared/infrastructure/current-authors';
 import { readSignedInAuthor } from '@shared/infrastructure/signed-in-author';
 import { Comment, CommentId } from '../domain/comment';
 import { CommentCursor, CommentPage } from '../domain/comment-page';
@@ -39,9 +40,13 @@ export class FirestoreCommentRepository implements CommentRepository {
     );
     const { docs } = await getDocs(pageQuery);
     const pageDocs = docs.slice(0, PAGE_SIZE);
+    const documents = await refreshAuthors(
+      this.firestore,
+      pageDocs.map((snapshot) => snapshot.data() as CommentDocument),
+    );
     return {
-      comments: pageDocs.map((snapshot) =>
-        toComment(snapshot.id, recipeId, snapshot.data() as CommentDocument),
+      comments: pageDocs.map((snapshot, index) =>
+        toComment(snapshot.id, recipeId, documents[index]),
       ),
       next: docs.length > PAGE_SIZE ? (pageDocs.at(-1) as unknown as CommentCursor) : null,
     };
@@ -61,7 +66,8 @@ export class FirestoreCommentRepository implements CommentRepository {
       lastCommentId: reference.id,
     });
     await batch.commit();
-    return new Comment(reference.id as CommentId, recipeId, author, text, new Date(), null);
+    const [written] = await refreshAuthors(this.firestore, [{ author }]);
+    return new Comment(reference.id as CommentId, recipeId, written.author, text, new Date(), null);
   }
 
   async update(comment: Comment): Promise<void> {
