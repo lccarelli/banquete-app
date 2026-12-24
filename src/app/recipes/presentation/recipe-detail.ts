@@ -1,4 +1,13 @@
-import { Component, OnInit, computed, inject, input, output, signal } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  computed,
+  inject,
+  input,
+  output,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { DomainError } from '@shared/domain/domain-error';
 import { GetRecipe } from '../application/get-recipe.use-case';
 import { CurrentCook } from '../application/ports/current-cook';
@@ -18,6 +27,7 @@ import { RecipeIngredients } from './recipe-ingredients';
 import { costLabel, KIND_LABELS } from './recipe-labels';
 import { RecipeOptions } from './recipe-options';
 import { RecipeSteps } from './recipe-steps';
+import { PinnedTabs } from './pinned-tabs';
 import { preparationTime, recipeTabs, RecipeTabId } from './recipe-tabs';
 
 const LOAD_ERROR = 'No pudimos traer la receta.';
@@ -36,6 +46,7 @@ const REMOVE_ERROR = 'No pudimos borrar la publicación.';
     RecipeIngredients,
     RecipeOptions,
     RecipeSteps,
+    PinnedTabs,
   ],
   templateUrl: './recipe-detail.html',
 })
@@ -57,6 +68,7 @@ export class RecipeDetail implements OnInit {
   protected readonly removing = signal(false);
   protected readonly actionError = signal<string | null>(null);
   protected readonly chosenTab = signal<RecipeTabId | null>(null);
+  private readonly pinnedTabs = viewChild<PinnedTabs<RecipeTabId>>(PinnedTabs);
   protected readonly kindLabels = KIND_LABELS;
   protected readonly signs = costLabel;
   protected readonly duration = preparationTime;
@@ -74,6 +86,13 @@ export class RecipeDetail implements OnInit {
 
   ngOnInit(): void {
     void this.load();
+  }
+
+  protected choose(tab: RecipeTabId): void {
+    const current = this.activeTab();
+    const show = () => this.chosenTab.set(tab);
+    const tabs = this.pinnedTabs();
+    return tabs && current && current !== tab ? tabs.move(current, tab, show) : show();
   }
 
   protected async load(): Promise<void> {

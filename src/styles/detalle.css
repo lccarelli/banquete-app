@@ -28,12 +28,12 @@
   }
 
   .detalle-opciones {
-    @apply fixed top-[calc(1rem+env(safe-area-inset-top))] right-4 z-30 flex flex-col items-end gap-2;
+    @apply fixed top-[calc(1rem+env(safe-area-inset-top))] right-4 z-30 flex flex-col items-end gap-2 transition-[top] duration-200;
   }
 
   .boton-flotante-foto,
   .boton-icono.cerrar-detalle {
-    @apply bg-hoja/90 shadow-hoja backdrop-blur-sm [&_svg]:stroke-[3];
+    @apply bg-hoja/90 shadow-hoja backdrop-blur-sm transition-[top] duration-200 [&_svg]:stroke-[3];
   }
 
   .opciones-menu {
@@ -93,24 +93,8 @@
     @apply bg-acento font-medium text-acento-tinta;
   }
 
-  .solapas-detalle {
-    @apply mt-2 grid auto-cols-fr grid-flow-col border-b border-linea;
-  }
-
-  .solapa-detalle {
-    @apply -mb-px flex min-h-12 items-center justify-center gap-1.5 border-b-[2.5px] border-transparent text-[0.9375rem] text-suave anillo-foco;
-  }
-
-  .solapa-detalle.activa {
-    @apply border-primario font-medium text-tinta;
-  }
-
-  .solapa-contador {
-    @apply font-normal text-suave;
-  }
-
   .panel-detalle {
-    @apply flex flex-col gap-4 pt-2;
+    @apply flex min-h-[calc(100svh-env(safe-area-inset-top)-12rem)] flex-col gap-4 pt-2;
   }
 
   .pagina-detalle::before {
