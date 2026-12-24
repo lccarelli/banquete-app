@@ -2,7 +2,7 @@ import { DestroyRef, Signal, WritableSignal, inject, signal } from '@angular/cor
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { debounceTime, filter, merge } from 'rxjs';
 import { RecipeDrafts } from '../application/ports/recipe-drafts';
-import { SelectedPhoto, toSelectedPhoto } from './photo-picker';
+import { SelectedPhoto, newPhotoContents, toSelectedPhoto } from './photo-picker';
 import { PublishRecipeForm, newPublishRecipeForm } from './publish-recipe.form';
 import { isBlankDraft, restoreRecipeDraft, toRecipeDraft } from './recipe-draft.mapping';
 
@@ -39,6 +39,10 @@ export class RecipeDraftAutosave {
       .subscribe(() => void this.save());
   }
 
+  dismiss(): void {
+    this.restored.set(false);
+  }
+
   startOver(): void {
     this.photos().forEach((photo) => URL.revokeObjectURL(photo.previewUrl));
     this.photos.set([]);
@@ -48,10 +52,7 @@ export class RecipeDraftAutosave {
   }
 
   private save(): Promise<void> {
-    const draft = toRecipeDraft(
-      this.form,
-      this.photos().map((photo) => photo.content),
-    );
+    const draft = toRecipeDraft(this.form, newPhotoContents(this.photos()));
     return isBlankDraft(draft) ? this.drafts.discard() : this.drafts.save(draft);
   }
 }

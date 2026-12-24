@@ -1,53 +1,71 @@
-<ion-header>
-  <ion-toolbar>
-    <ion-buttons slot="start">
-      <ion-button (click)="cancel()">Cancelar</ion-button>
-    </ion-buttons>
-    <ion-title>Editar perfil</ion-title>
-    <ion-buttons slot="end">
-      <ion-button strong [disabled]="submission.submitting()" (click)="save()">
-        @if (submission.submitting()) {
-          <ion-spinner name="dots" />
-        } @else {
-          Guardar
-        }
-      </ion-button>
-    </ion-buttons>
-  </ion-toolbar>
-</ion-header>
+<section class="pagina max-w-2xl">
+  <a class="enlace" routerLink="/account">← Volver</a>
+  <h1 class="titulo">Editar mi perfil</h1>
 
-<ion-content class="ion-padding">
-  <form [formGroup]="form" (ngSubmit)="save()">
-    <label class="avatar">
-      <ion-avatar>
-        <img [src]="preview() ?? me()?.avatarUrl ?? 'avatar.svg'" alt="Tu foto" />
-      </ion-avatar>
-      <span>Cambiar foto</span>
-      <input #picker type="file" accept="image/*" (change)="pickAvatar(picker)" />
+  @if (submission.errorMessage(); as message) {
+    <app-notice title="No se pudo guardar el perfil" (closed)="submission.errorMessage.set(null)">{{
+      message
+    }}</app-notice>
+  }
+
+  <form class="formulario" [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <div class="caja">
+      <span class="etiqueta">Foto de perfil</span>
+      <div class="flex flex-wrap items-center gap-4">
+        <img
+          class="avatar-grande"
+          [src]="preview() ?? me()?.avatarUrl ?? 'avatar.svg'"
+          alt="Foto de perfil"
+        />
+        <div class="acciones">
+          <label class="boton-secundario boton-archivo">
+            {{ preview() || me()?.avatarUrl ? 'Cambiar foto' : 'Elegir foto' }}
+            <input
+              #picker
+              class="archivo-oculto"
+              type="file"
+              accept="image/*"
+              aria-label="Cambiar foto"
+              (change)="pickAvatar(picker)"
+            />
+          </label>
+        </div>
+      </div>
+      @if (preparing()) {
+        <span class="meta" role="status">Preparando la foto…</span>
+      }
+    </div>
+
+    <label class="caja">
+      <span class="etiqueta">Nombre</span>
+      <input
+        class="campo"
+        formControlName="displayName"
+        autocomplete="name"
+        [maxlength]="nameMaxLength"
+      />
+      @if (
+        fieldError(form.controls.displayName, 'Hasta ' + nameMaxLength + ' caracteres');
+        as message
+      ) {
+        <span class="mensaje-error">{{ message }}</span>
+      }
     </label>
 
-    <ion-input
-      formControlName="displayName"
-      label="Nombre"
-      labelPlacement="floating"
-      fill="outline"
-      [counter]="true"
-      [maxlength]="nameMaxLength"
-      errorText="Contanos cómo te llamás"
-    />
-    <ion-textarea
-      formControlName="bio"
-      label="Sobre mí"
-      labelPlacement="floating"
-      fill="outline"
-      [autoGrow]="true"
-      [counter]="true"
-      [maxlength]="bioMaxLength"
-      helperText="Qué te gusta cocinar, de dónde son tus recetas"
-    />
+    <label class="caja">
+      <span class="etiqueta">Descripción breve</span>
+      <textarea class="campo" rows="3" formControlName="bio" [maxlength]="bioMaxLength"></textarea>
+    </label>
 
-    @if (submission.errorMessage(); as message) {
-      <ion-note color="danger" role="alert">{{ message }}</ion-note>
-    }
+    <div class="acciones">
+      <button
+        type="submit"
+        class="boton-principal"
+        [disabled]="submission.submitting() || preparing()"
+      >
+        {{ submission.submitting() ? 'Guardando…' : 'Guardar cambios' }}
+      </button>
+      <a class="boton-secundario" routerLink="/account">Cancelar</a>
+    </div>
   </form>
-</ion-content>
+</section>

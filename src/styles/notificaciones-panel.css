@@ -1,0 +1,123 @@
+@layer components {
+  .notificaciones-panel {
+    @apply fixed inset-0 z-50 flex flex-col gap-3 overflow-y-auto bg-hoja p-4 text-tinta shadow-flota sm:left-auto sm:w-96 sm:rounded-l-3xl;
+  }
+
+  .notificaciones-cabecera {
+    @apply flex items-center justify-between gap-2;
+  }
+
+  .notificaciones-titulo {
+    @apply font-serif text-2xl font-black;
+  }
+
+  .avisos-dispositivo {
+    @apply mt-auto flex flex-col items-stretch gap-2 border-t border-linea pt-4;
+  }
+
+  .avisos-texto {
+    @apply text-sm text-suave;
+  }
+
+  .notificaciones-acciones {
+    @apply flex flex-wrap items-center justify-between gap-2;
+  }
+
+  .notificacion-fila {
+    @apply flex items-start gap-1;
+  }
+
+  .notificacion-fila .notificacion {
+    @apply min-w-0 flex-1;
+  }
+
+  .notificacion-borrar {
+    @apply mt-1.5 grid size-8 shrink-0 place-items-center rounded-full text-suave anillo-foco hover:bg-secundario hover:text-tinta;
+  }
+
+  .notificaciones-marcar,
+  .notificaciones-borrar-historial {
+    @apply rounded-full px-3 py-1 text-sm font-medium text-suave underline anillo-foco hover:text-tinta;
+  }
+
+  .notificaciones-lista {
+    @apply flex flex-col gap-1;
+  }
+
+  .notificacion {
+    @apply flex flex-col gap-0.5 rounded-2xl px-3 py-2.5 anillo-foco hover:bg-secundario/60;
+  }
+
+  .notificacion.sin-leer {
+    @apply bg-secundario;
+  }
+
+  .notificacion-texto {
+    @apply text-sm text-tinta;
+  }
+
+  .notificacion.sin-leer .notificacion-texto {
+    @apply font-bold;
+  }
+
+  .notificacion-fecha {
+    @apply text-xs text-suave;
+  }
+
+  .notificaciones-vacio {
+    @apply py-6 text-center text-sm text-suave;
+  }
+
+  .boton-docente {
+    @apply grid size-9 shrink-0 place-items-center rounded-full opacity-20 anillo-foco hover:bg-hoja/40 hover:opacity-100 focus-visible:opacity-100 disabled:opacity-40 lg:size-11;
+  }
+
+  .boton-salir {
+    @apply grid size-9 shrink-0 place-items-center rounded-full anillo-foco hover:bg-hoja/40 lg:size-11;
+  }
+
+  .texto-oculto,
+  .etiqueta-nav {
+    @apply sr-only;
+  }
+
+  .texto-de-escritorio {
+    @apply sr-only lg:not-sr-only;
+  }
+
+  .barra-utiles {
+    @apply flex items-center gap-1 lg:flex-col lg:gap-3;
+  }
+
+  .grupo-idioma {
+    @apply flex gap-1 lg:flex-col lg:items-center;
+  }
+
+  .boton-ojo {
+    @apply absolute right-1.5 bottom-1 grid size-9 place-items-center rounded-full text-suave anillo-foco hover:text-tinta;
+  }
+
+  .mensaje-error {
+    @apply mt-1 block text-sm text-error;
+  }
+
+  .acceso-google {
+    @apply mt-5 flex w-full max-w-full min-w-0 flex-col items-center gap-4 overflow-hidden;
+  }
+
+  .acceso-google.oculto {
+    @apply invisible h-0 mt-0 gap-0;
+  }
+
+  .separador-o {
+    @apply flex w-full items-center gap-3 text-sm text-suave before:h-px before:flex-1 before:bg-linea after:h-px after:flex-1 after:bg-linea;
+  }
+
+  .boton-google {
+    @apply flex w-full max-w-full min-w-0 justify-center overflow-hidden;
+  }
+
+  .pie-formulario {
+    @apply mt-4 text-center text-sm;
+  }
+}

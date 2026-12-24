@@ -1,0 +1,53 @@
+@layer components {
+  .pin-portada {
+    @apply pointer-events-none relative;
+  }
+
+  .pin-tipo-flotante {
+    @apply pointer-events-none absolute top-2 left-2 rounded-full bg-barra px-2 py-0.5 text-[0.55rem] leading-4 font-semibold tracking-[0.1em] text-white uppercase shadow-sm;
+  }
+
+  .pin-guardar {
+    @apply pointer-events-auto absolute right-2 bottom-2 z-10 grid size-11 place-items-center rounded-full bg-hoja/90 text-tinta shadow-hoja backdrop-blur-sm transition-transform anillo-foco active:scale-90;
+  }
+
+  .pin-guardar.guardada {
+    @apply bg-tinta text-hoja;
+  }
+
+  .pin-cuerpo .pin-pie {
+    @apply gap-1 px-3 pt-2.5 pb-0;
+  }
+
+  .pin-cuerpo .pin-autor {
+    @apply min-w-0 gap-1 text-xs;
+  }
+
+  .pin-cuerpo .pin-autor-enlace {
+    @apply flex min-w-0 items-center gap-1.5;
+  }
+
+  .pin-cuerpo .pin-fecha {
+    @apply shrink-0 text-[0.625rem] whitespace-nowrap;
+  }
+
+  .avatar-mini {
+    @apply size-4 shrink-0 rounded-full object-cover;
+  }
+
+  .pin-contenedor .pin-acciones {
+    @apply px-1.5 pt-0.5 pb-1.5;
+  }
+
+  .pin-me-gusta {
+    @apply inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full px-2.5 text-sm text-suave transition-transform anillo-foco hover:bg-secundario/60 active:scale-90;
+  }
+
+  .pin-me-gusta.activa {
+    @apply text-error;
+  }
+
+  .pin-contenedor .metrica-comentarios {
+    @apply ml-auto pr-2.5;
+  }
+}

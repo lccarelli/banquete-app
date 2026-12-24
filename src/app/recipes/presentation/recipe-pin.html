@@ -1,0 +1,79 @@
+@let current = recipe();
+<div class="pin-cuerpo">
+  <a
+    class="pin"
+    [routerLink]="['/recipes', current.id]"
+    [attr.aria-label]="current.content.title"
+  ></a>
+  <div class="pin-portada">
+    @if (current.content.photoUrls[0]; as cover) {
+      <img class="pin-imagen" [src]="cover" alt="" loading="lazy" />
+    } @else {
+      <app-generic-cover [kind]="current.content.kind" />
+    }
+    <span class="pin-etiquetas">
+      <span class="pin-tipo-flotante">{{ kindLabels[current.content.kind] }}</span>
+      @if (share()?.seen === false) {
+        <span class="pin-nueva">Nueva</span>
+      }
+    </span>
+    <button
+      type="button"
+      class="pin-guardar"
+      [class.guardada]="current.savedByMe"
+      [attr.aria-pressed]="current.savedByMe"
+      [attr.aria-label]="current.savedByMe ? 'Quitar de guardadas' : 'Guardar receta'"
+      (click)="saveToggled.emit()"
+    >
+      <app-icon name="bookmark" [filled]="current.savedByMe" />
+    </button>
+  </div>
+  <span class="pin-pie">
+    <span class="pin-titulo">{{ current.content.title }}</span>
+    <span class="pin-autor">
+      <a class="pin-autor-enlace" [routerLink]="['/recipes/cook', current.author.username]">
+        <img
+          class="avatar-mini"
+          [src]="current.author.avatarUrl ?? 'avatar.svg'"
+          [alt]="'Foto de ' + current.author.username"
+        />
+        <span class="truncate">&#64;{{ current.author.username }}</span>
+      </a>
+      <span class="pin-fecha">· {{ current.content.publishedAt | relativeDate }}</span>
+    </span>
+    @if (share(); as received) {
+      <span class="pin-compartida">
+        Te la compartió &#64;{{ received.from.username }} · {{ received.sharedAt | relativeDate }}
+      </span>
+    }
+  </span>
+</div>
+
+<div class="pin-acciones">
+  <button
+    type="button"
+    class="pin-me-gusta"
+    [class.activa]="current.likes.givenByMe"
+    [attr.aria-pressed]="current.likes.givenByMe"
+    [attr.aria-label]="
+      (current.likes.givenByMe ? 'Quitar me gusta' : 'Dar me gusta') +
+      ' (' +
+      current.likes.count +
+      ')'
+    "
+    (click)="likeToggled.emit()"
+  >
+    <app-icon name="heart" [filled]="current.likes.givenByMe" />
+    <span aria-hidden="true">{{ current.likes.count }}</span>
+  </button>
+
+  <span
+    class="metrica metrica-comentarios"
+    [attr.aria-label]="current.commentCount + ' comentarios'"
+  >
+    <app-icon name="comment" [small]="true" />
+    <span aria-hidden="true">{{ current.commentCount }}</span>
+  </span>
+
+  <app-share-button [recipeId]="current.id" [small]="true" />
+</div>

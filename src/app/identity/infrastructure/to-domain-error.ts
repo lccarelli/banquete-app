@@ -8,6 +8,7 @@ const ERRORS_BY_CODE: Record<string, () => Error> = {
   'auth/invalid-email': () => new InvalidCredentials(),
   'auth/user-not-found': () => new InvalidCredentials(),
   'auth/wrong-password': () => new InvalidCredentials(),
+  'functions/unauthenticated': () => new InvalidCredentials(),
   'auth/email-already-in-use': () => new EmailAlreadyRegistered(),
   'auth/weak-password': () => new WeakPassword(),
 };

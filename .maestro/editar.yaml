@@ -1,0 +1,25 @@
+appId: com.trantor.banquete
+name: Editar una receta
+---
+- launchApp
+- extendedWaitUntil:
+    visible: 'Tarta de acelga'
+    timeout: 20000
+- tapOn: 'Tarta de acelga'
+- extendedWaitUntil:
+    visible: 'Ingredientes'
+    timeout: 20000
+- tapOn: 'Más opciones'
+- tapOn: 'Editar publicación'
+- extendedWaitUntil:
+    visible: 'Título'
+    timeout: 20000
+- tapOn: 'Título'
+- eraseText: 40
+- inputText: 'Tarta de acelga y queso'
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: '.*editada.*'
+    timeout: 20000
+- assertVisible: 'Tarta de acelga y queso'
+- takeScreenshot: 07-editada

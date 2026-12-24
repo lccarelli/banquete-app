@@ -1,0 +1,123 @@
+@layer components {
+  .comentarios {
+    @apply flex flex-col gap-4;
+  }
+
+  .formulario-comentario {
+    @apply flex flex-col gap-2;
+  }
+
+  .entrada-comentario {
+    @apply flex items-start gap-3;
+  }
+
+  .entrada-campo {
+    @apply flex min-w-0 flex-1 flex-col;
+  }
+
+  .campo-comentario {
+    @apply mt-0 resize-y bg-papel py-3;
+  }
+
+  .pie-comentario {
+    @apply flex items-center justify-between gap-3;
+  }
+
+  .contador-excedido {
+    @apply text-error;
+  }
+
+  app-item-comentario,
+  app-portada-generica,
+  app-ultima-publicacion {
+    @apply contents;
+  }
+
+  .marca-editado {
+    @apply italic;
+  }
+
+  .avatar-comentario {
+    @apply size-9 shrink-0 rounded-full object-cover;
+  }
+
+  .lista-comentarios {
+    @apply flex flex-col gap-5;
+  }
+
+  .comentario {
+    @apply flex flex-col gap-1 border-b border-papel pb-4 last:border-b-0;
+  }
+
+  .comentario-autor {
+    @apply font-sans text-sm font-semibold text-tinta;
+  }
+
+  .comentario-texto {
+    @apply line-clamp-3 text-sm break-words whitespace-pre-line text-tinta;
+  }
+
+  .perfil-cabecera {
+    @apply flex flex-wrap items-center justify-between gap-x-8 gap-y-4 pt-4;
+  }
+
+  .perfil-resumen {
+    @apply flex flex-wrap items-center gap-4;
+  }
+
+  .avatar-perfil {
+    @apply size-16 shrink-0 rounded-full object-cover;
+  }
+
+  .perfil-nombre {
+    @apply font-serif text-lg font-black text-tinta;
+  }
+
+  .perfil-datos {
+    @apply mt-6 grid gap-4 sm:grid-cols-3;
+  }
+
+  .pestana {
+    @apply mt-8 mb-6 inline-block border-b-2 border-tinta pb-1 font-serif text-xl font-black text-tinta;
+  }
+
+  .home {
+    @apply gap-10;
+  }
+
+  .home-portada {
+    @apply flex flex-col items-start gap-4 pt-4;
+  }
+
+  .home-lema {
+    @apply text-base text-suave sm:text-lg;
+  }
+
+  .home-barra {
+    @apply flex flex-wrap items-center justify-between gap-4;
+  }
+
+  .home-seccion {
+    @apply flex flex-col gap-4;
+  }
+
+  .home-cabecera {
+    @apply flex flex-wrap items-baseline justify-between gap-2;
+  }
+
+  .home-parrafo {
+    @apply max-w-3xl;
+  }
+
+  .home-tipos {
+    @apply grid gap-4 md:grid-cols-3;
+  }
+
+  .fila-tarjetas {
+    @apply grid grid-cols-2 items-start gap-4 lg:grid-cols-4;
+  }
+
+  .indice {
+    @apply sticky top-[8.5rem] z-10 -mx-4 flex gap-1 overflow-x-auto bg-papel px-4 py-2 lg:top-[4.5rem];
+  }
+}

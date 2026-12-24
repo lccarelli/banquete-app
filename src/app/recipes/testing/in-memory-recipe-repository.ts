@@ -1,6 +1,7 @@
-import { FeedOrder } from '../domain/feed-order';
+import { FeedFilter } from '../domain/feed-filter';
 import { NewRecipe } from '../domain/new-recipe';
 import { Recipe, RecipeId } from '../domain/recipe';
+import { RecipeEdit } from '../domain/recipe-edit';
 import { FeedCursor, RecipePage } from '../domain/recipe-page';
 import { RecipeRepository } from '../domain/recipe-repository';
 
@@ -8,13 +9,17 @@ export class InMemoryRecipeRepository implements RecipeRepository {
   readonly likedIds = new Set<RecipeId>();
   readonly published: NewRecipe[] = [];
   readonly removedIds: RecipeId[] = [];
-  readonly requestedPages: { order: FeedOrder; after: FeedCursor | null }[] = [];
+  readonly edited: { id: RecipeId; edit: RecipeEdit }[] = [];
+  readonly requestedPages: { filter: FeedFilter; after: FeedCursor | null }[] = [];
 
   constructor(private readonly recipes: readonly Recipe[] = []) {}
 
-  async findFeedPage(order: FeedOrder, after: FeedCursor | null): Promise<RecipePage> {
-    this.requestedPages.push({ order, after });
-    return { recipes: this.recipes, next: null };
+  async findFeedPage(filter: FeedFilter, after: FeedCursor | null): Promise<RecipePage> {
+    this.requestedPages.push({ filter, after });
+    const recipes = this.recipes.filter(
+      (recipe) => !filter.kind || recipe.content.kind === filter.kind,
+    );
+    return { recipes, next: null };
   }
 
   async findByAuthor(username: string, after: FeedCursor | null): Promise<RecipePage> {
@@ -29,6 +34,10 @@ export class InMemoryRecipeRepository implements RecipeRepository {
   async publish(recipe: NewRecipe): Promise<RecipeId> {
     this.published.push(recipe);
     return `recipe-published-${this.published.length}` as RecipeId;
+  }
+
+  async edit(id: RecipeId, edit: RecipeEdit): Promise<void> {
+    this.edited.push({ id, edit });
   }
 
   async remove(id: RecipeId): Promise<void> {

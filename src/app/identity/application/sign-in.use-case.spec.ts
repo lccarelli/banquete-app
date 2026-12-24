@@ -17,14 +17,23 @@ describe('SignIn', () => {
   });
 
   it('starts the session of the cook', async () => {
-    await TestBed.inject(SignIn).execute({ email: ' laura@banquete.test ', password: 'clave123' });
+    await TestBed.inject(SignIn).execute({
+      emailOrUsername: ' laura@banquete.test ',
+      password: 'clave123',
+    });
+
+    expect(TestBed.inject(CurrentSession).cook()).toEqual(LAURA);
+  });
+
+  it('also starts the session with the username', async () => {
+    await TestBed.inject(SignIn).execute({ emailOrUsername: 'laura', password: 'clave123' });
 
     expect(TestBed.inject(CurrentSession).cook()).toEqual(LAURA);
   });
 
   it('keeps the cook signed out when the credentials do not match', async () => {
     await expect(
-      TestBed.inject(SignIn).execute({ email: 'laura@banquete.test', password: 'mala' }),
+      TestBed.inject(SignIn).execute({ emailOrUsername: 'laura@banquete.test', password: 'mala' }),
     ).rejects.toThrow(InvalidCredentials);
     expect(TestBed.inject(CurrentSession).isActive()).toBe(false);
   });

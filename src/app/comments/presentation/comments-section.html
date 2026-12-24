@@ -1,49 +1,59 @@
-<section class="comments">
-  <h2>
-    Comentarios
-    @if (store.total() > 0) {
-      <span class="total">{{ store.total() }}</span>
-    }
-  </h2>
-
-  <form [formGroup]="form" (ngSubmit)="send()">
-    <ion-textarea
-      formControlName="text"
-      aria-label="Tu comentario"
-      placeholder="¿La probaste? Contá cómo te salió"
-      fill="outline"
-      [autoGrow]="true"
-      [counter]="true"
-      [maxlength]="maxLength"
-    />
-    @if (store.writing.errorMessage(); as message) {
-      <ion-note color="danger" role="alert">{{ message }}</ion-note>
-    }
-    <ion-button type="submit" size="small" [disabled]="store.writing.submitting()">
-      @if (store.writing.submitting()) {
-        <ion-spinner name="dots" />
-      } @else {
-        Comentar
+<section class="comentarios-solapa" aria-labelledby="titulo-comentarios">
+  <div class="invitacion-comentar">
+    <p class="invitacion-titulo">¿La hiciste?</p>
+    <p class="invitacion-texto">Contá cómo te salió o hacé una pregunta</p>
+    <div class="respuestas-rapidas" role="group" aria-label="Respuestas rápidas">
+      @for (reply of quickReplies; track reply) {
+        <button type="button" class="respuesta-rapida" (click)="open(true, reply)">
+          {{ reply }}
+        </button>
       }
-    </ion-button>
-  </form>
+    </div>
+    <button type="button" class="abrir-redactor" (click)="open(true)">
+      <img class="avatar-comentario" [src]="myAvatarUrl() ?? 'avatar.svg'" alt="" />
+      <span class="redactor-pildora redactor-invitacion">
+        {{ store.total() ? 'Agregá un comentario' : 'Escribí el primer comentario' }}
+      </span>
+    </button>
+  </div>
 
-  @for (comment of store.comments(); track comment.id) {
-    <app-comment-item
-      [comment]="comment"
-      [mine]="store.isMine(comment)"
-      (edited)="store.replace($event)"
-    />
-  }
+  <h3 class="etapa-titulo" id="titulo-comentarios">
+    {{ store.total() === 1 ? '1 comentario' : store.total() + ' comentarios' }}
+  </h3>
 
   @if (store.loadFailed()) {
-    <p class="state">No pudimos traer los comentarios.</p>
-    <ion-button fill="clear" expand="block" (click)="store.loadMore()">Reintentar</ion-button>
-  } @else if (store.loading()) {
-    <p class="state"><ion-spinner name="dots" /></p>
-  } @else if (store.comments().length === 0) {
-    <p class="state">Todavía no hay comentarios.</p>
-  } @else if (store.hasMore()) {
-    <ion-button fill="clear" expand="block" (click)="store.loadMore()">Cargar más</ion-button>
+    <p class="mensaje-error" role="alert">No se pudieron cargar los comentarios</p>
+    <button type="button" class="enlace self-start" (click)="store.loadMore()">Reintentar</button>
+  }
+
+  @if (store.comments().length) {
+    <ul class="lista-comentarios">
+      @for (comment of store.comments(); track comment.id) {
+        <li class="comentario">
+          <app-comment-item
+            [comment]="comment"
+            [mine]="store.isMine(comment)"
+            (edited)="store.replace($event)"
+          />
+        </li>
+      }
+    </ul>
+  } @else if (!store.loading() && !store.loadFailed()) {
+    <p class="comentarios-vacio">Todavía no hay comentarios. ¡Sé quien escribe el primero!</p>
+  }
+
+  @if (store.hasMore() && !store.loading()) {
+    <button type="button" class="boton-secundario w-full" (click)="store.loadMore()">
+      Ver comentarios anteriores
+    </button>
   }
 </section>
+
+@if (sheet(); as mode) {
+  <app-comments-sheet
+    [myAvatarUrl]="myAvatarUrl()"
+    [writing]="mode === 'writing'"
+    [draft]="draft()"
+    (closed)="sheet.set(null)"
+  />
+}

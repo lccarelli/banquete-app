@@ -9,7 +9,7 @@ export class SignIn {
   private readonly currentSession = inject(CurrentSession);
 
   async execute(command: SignInCommand): Promise<void> {
-    const cook = await this.authentication.signIn(command.email.trim(), command.password);
+    const cook = await this.authentication.signIn(command.emailOrUsername.trim(), command.password);
     this.currentSession.start(cook);
   }
 }

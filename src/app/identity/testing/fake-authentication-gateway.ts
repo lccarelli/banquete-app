@@ -14,8 +14,10 @@ export class FakeAuthenticationGateway implements AuthenticationGateway {
   readonly accounts = new Map<string, { password: string; cook: Cook }>();
   signedIn: Cook | null = null;
 
-  async signIn(email: string, password: string): Promise<Cook> {
-    const account = this.accounts.get(email);
+  async signIn(emailOrUsername: string, password: string): Promise<Cook> {
+    const account =
+      this.accounts.get(emailOrUsername) ??
+      [...this.accounts.values()].find(({ cook }) => cook.username === emailOrUsername);
     if (account?.password !== password) {
       throw new InvalidCredentials();
     }

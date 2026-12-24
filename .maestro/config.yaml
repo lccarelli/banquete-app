@@ -1,0 +1,16 @@
+flows:
+  - '*.yaml'
+executionOrder:
+  continueOnFailure: false
+  flowsOrder:
+    - Ingresar
+    - Ver el feed
+    - Abrir una receta
+    - Comentar una receta
+    - Guardar una receta
+    - Explorar
+    - Buscar
+    - Compartir una receta
+    - Ver lo que me compartieron
+    - Ver mis avisos
+    - Editar una receta

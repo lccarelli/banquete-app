@@ -26,6 +26,16 @@ const publishAs = (cookId: string, overrides: Record<string, unknown> = {}) =>
     recipe(overrides),
   );
 
+describe('the search index of a new recipe', () => {
+  it('is accepted when it is a bounded list', async () => {
+    await assertSucceeds(publishAs('ana', { searchPrefixes: ['t', 'ta'] }));
+    await assertFails(publishAs('ana', { searchPrefixes: 'ta' }));
+    await assertFails(
+      publishAs('ana', { searchPrefixes: Array.from({ length: 201 }, (_, n) => `p${n}`) }),
+    );
+  });
+});
+
 describe('publishing a recipe', () => {
   it('lets a cook publish under their own name', async () => {
     await assertSucceeds(publishAs('ana'));

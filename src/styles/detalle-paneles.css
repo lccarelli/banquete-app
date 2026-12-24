@@ -1,0 +1,122 @@
+@layer components {
+  .porciones {
+    @apply flex items-center justify-between rounded-2xl bg-papel py-1.5 pr-1.5 pl-4 text-[0.9375rem];
+  }
+
+  .porciones-boton {
+    @apply size-11 rounded-xl bg-hoja text-xl anillo-foco disabled:opacity-40;
+  }
+
+  .lista-ingredientes {
+    @apply flex flex-col;
+  }
+
+  .ingrediente-renglon {
+    @apply flex items-baseline justify-between gap-4 border-b border-papel py-3 text-[1.0625rem];
+  }
+
+  .ingrediente-cantidad-detalle {
+    @apply shrink-0 font-medium text-primario;
+  }
+
+  .etapa {
+    @apply flex flex-col gap-4 pt-2;
+  }
+
+  .etapa + .etapa {
+    @apply pt-6;
+  }
+
+  .etapa-titulo {
+    @apply border-b border-linea pb-2.5 font-serif text-xl font-semibold text-tinta;
+  }
+
+  .etapa-pasos {
+    @apply flex flex-col gap-5;
+  }
+
+  .paso-detalle {
+    @apply grid grid-cols-[2.5rem_1fr] gap-1;
+  }
+
+  .paso-numero {
+    @apply font-serif text-3xl leading-none font-semibold text-primario;
+  }
+
+  .paso-texto {
+    @apply text-[1.0625rem] leading-relaxed whitespace-pre-line;
+  }
+
+  .paso-fotos {
+    @apply col-span-2 grid grid-cols-2 gap-1.5 pt-2;
+  }
+
+  .paso-foto-detalle {
+    @apply aspect-square w-full rounded-xl bg-papel object-cover;
+  }
+
+  .paso-foto-detalle:first-child:nth-last-child(odd) {
+    @apply col-span-2 aspect-[4/3];
+  }
+
+  .comentarios-solapa {
+    @apply flex flex-col gap-4;
+  }
+
+  .invitacion-comentar {
+    @apply flex flex-col gap-3 rounded-2xl bg-acento p-4 text-acento-tinta;
+  }
+
+  .invitacion-titulo {
+    @apply font-medium;
+  }
+
+  .invitacion-texto {
+    @apply -mt-3 text-sm;
+  }
+
+  .invitacion-comentar .respuesta-rapida,
+  .invitacion-comentar .redactor-pildora {
+    @apply border-0 bg-hoja;
+  }
+
+  .comentarios-vacio {
+    @apply text-suave;
+  }
+
+  .detalle-barra {
+    @apply fixed inset-x-0 bottom-0 z-20 border-t border-linea bg-hoja/95 backdrop-blur-md;
+  }
+
+  .detalle-barra-contenido {
+    @apply mx-auto flex max-w-2xl items-center gap-2 px-4 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))];
+  }
+
+  .barra-me-gusta,
+  .barra-compartir {
+    @apply inline-flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-full border border-linea px-3.5 text-[0.9375rem] text-tinta anillo-foco active:scale-95;
+  }
+
+  .barra-me-gusta.activa {
+    @apply text-error;
+  }
+
+  .barra-guardar {
+    @apply inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-secundario text-base font-medium text-tinta anillo-foco active:scale-95;
+  }
+
+  .barra-guardar.guardada {
+    @apply bg-primario text-sobre-primario;
+  }
+}
+
+@layer components {
+  .comentario .avatar-chico {
+    @apply size-10;
+  }
+
+  .comentario app-comment-item > .texto-publicacion,
+  .comentario app-comment-item > .formulario-comentario {
+    @apply mt-1 pl-12 text-[1.0625rem] leading-relaxed;
+  }
+}

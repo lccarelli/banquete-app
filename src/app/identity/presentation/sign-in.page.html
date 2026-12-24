@@ -1,42 +1,62 @@
-<ion-content class="ion-padding">
-  <main class="auth">
-    <h1>Banquete</h1>
-    <p class="tagline">Tu recetario, compartido</p>
+<section class="acceso">
+  <app-access-photo-panel />
 
-    <form [formGroup]="form" (ngSubmit)="submit()">
-      <ion-input
-        formControlName="email"
-        type="email"
-        label="Correo"
-        labelPlacement="floating"
-        fill="outline"
-        autocomplete="email"
-        errorText="Ingresá un correo válido"
-      />
-      <ion-input
-        formControlName="password"
-        type="password"
-        label="Clave"
-        labelPlacement="floating"
-        fill="outline"
-        autocomplete="current-password"
-        errorText="Ingresá tu clave"
-      >
-        <ion-input-password-toggle slot="end" />
-      </ion-input>
+  <div class="acceso-formulario">
+    <h1 class="titulo">Ingresar</h1>
 
-      @if (submission.errorMessage(); as message) {
-        <ion-note color="danger" role="alert">{{ message }}</ion-note>
-      }
+    @if (submission.errorMessage(); as message) {
+      <app-notice title="No se pudo ingresar" (closed)="submission.errorMessage.set(null)">{{
+        message
+      }}</app-notice>
+    }
 
-      <ion-button type="submit" expand="block" [disabled]="submission.submitting()">
-        @if (submission.submitting()) {
-          <ion-spinner name="dots" />
-        } @else {
-          Ingresar
-        }
-      </ion-button>
-      <ion-button fill="clear" expand="block" routerLink="/sign-up">Crear una cuenta</ion-button>
-    </form>
-  </main>
-</ion-content>
+    <div>
+      <p class="texto-suave mb-6">Qué bueno verte de nuevo.</p>
+
+      <form class="formulario" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <label class="caja">
+          <span class="etiqueta">Correo o usuario</span>
+          <input
+            class="campo"
+            type="text"
+            formControlName="emailOrUsername"
+            autocomplete="username"
+            autocapitalize="none"
+            autocorrect="off"
+            spellcheck="false"
+          />
+          @if (
+            fieldError(form.controls.emailOrUsername, 'Ingresá tu correo o usuario');
+            as message
+          ) {
+            <span class="mensaje-error">{{ message }}</span>
+          }
+        </label>
+
+        <label class="caja">
+          <span class="etiqueta">Clave</span>
+          <app-password-field>
+            <input
+              class="campo"
+              type="password"
+              formControlName="password"
+              autocomplete="current-password"
+            />
+          </app-password-field>
+          @if (fieldError(form.controls.password, ''); as message) {
+            <span class="mensaje-error">{{ message }}</span>
+          }
+        </label>
+
+        <button type="submit" class="boton-principal w-full" [disabled]="submission.submitting()">
+          {{ submission.submitting() ? 'Ingresando…' : 'Ingresar' }}
+        </button>
+      </form>
+
+      <p class="pie-formulario">
+        ¿No tenés cuenta?
+        <a class="enlace" routerLink="/sign-up">Registrarme</a>
+      </p>
+    </div>
+  </div>
+</section>

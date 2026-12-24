@@ -1,0 +1,125 @@
+@layer components {
+  .panel-foto-ancha {
+    @apply col-span-2 row-span-2 rounded-3xl;
+  }
+
+  .panel-imagen {
+    @apply size-full object-cover;
+  }
+
+  .panel-pie {
+    @apply absolute inset-x-0 bottom-0 flex flex-col bg-gradient-to-t from-tinta/75 to-transparent p-2 pt-8 text-hoja;
+  }
+
+  .panel-foto-ancha .panel-pie {
+    @apply p-4 pt-12;
+  }
+
+  .panel-titulo {
+    @apply line-clamp-2 font-serif text-xs leading-tight font-black;
+  }
+
+  .panel-foto-ancha .panel-titulo {
+    @apply text-lg;
+  }
+
+  .panel-autor {
+    @apply hidden text-xs opacity-90;
+  }
+
+  .panel-foto-ancha .panel-autor {
+    @apply block;
+  }
+
+  .pagina-publicacion {
+    @apply max-w-6xl;
+  }
+
+  .plantilla.plantilla-publicacion {
+    @apply gap-4 lg:grid lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-0 lg:gap-y-3;
+  }
+
+  .plantilla-publicacion > .portada {
+    @apply lg:col-span-4 lg:row-span-2 lg:pr-6;
+  }
+
+  .plantilla-publicacion > .caja {
+    @apply lg:col-span-8;
+  }
+
+  .plantilla-publicacion > .caja + .caja {
+    @apply lg:self-stretch;
+  }
+
+  .plantilla-publicacion > .caja > textarea {
+    @apply lg:min-h-24 lg:flex-1;
+  }
+
+  .plantilla-publicacion > fieldset {
+    @apply relative pt-4 lg:mt-3;
+  }
+
+  .plantilla-publicacion > fieldset::before {
+    content: '';
+    @apply absolute inset-x-0 top-0 h-px bg-linea-fuerte/60;
+  }
+
+  .plantilla-publicacion > .seccion-ficha {
+    @apply lg:col-span-5 lg:pr-6;
+  }
+
+  .plantilla-publicacion > .seccion-ingredientes {
+    @apply lg:col-span-7 lg:border-l lg:pl-6;
+  }
+
+  .plantilla-publicacion > .seccion-pasos,
+  .plantilla-publicacion > p,
+  .plantilla-publicacion > button {
+    @apply lg:col-span-full;
+  }
+
+  .pagina-angosta {
+    @apply mx-auto flex w-full max-w-lg flex-col gap-4 p-4;
+  }
+
+  .pagina-amplia {
+    @apply mx-auto flex w-full flex-col gap-4 p-4 md:w-[70%];
+  }
+
+  .pagina-formulario {
+    @apply mx-auto flex min-h-[75vh] w-full max-w-lg items-center p-4;
+  }
+
+  .separador {
+    @apply border-t border-linea/25;
+  }
+
+  .acciones {
+    @apply flex flex-wrap items-center justify-end gap-3;
+  }
+
+  .tarjeta {
+    @apply rounded-3xl bg-hoja p-5 shadow-hoja md:p-6;
+  }
+
+  .pagina-ancha {
+    @apply mx-auto flex w-full max-w-6xl flex-col gap-4 p-4;
+  }
+
+  .muro {
+    @apply flex items-start gap-4;
+  }
+
+  .muro-columna {
+    @apply flex min-w-0 flex-1 flex-col;
+  }
+
+  .resaltado {
+    @apply outline-3 outline-offset-2 outline-solid;
+    outline-color: var(--color-resaltado, var(--color-acento));
+  }
+
+  .pin-contenedor {
+    @apply mb-4 block overflow-hidden rounded-2xl bg-hoja shadow-hoja transition-shadow break-inside-avoid hover:shadow-flota;
+  }
+}

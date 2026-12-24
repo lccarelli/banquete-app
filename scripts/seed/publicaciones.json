@@ -1,0 +1,245 @@
+[
+  {
+    "kind": "recipe",
+    "title": "Tarta de acelga",
+    "note": "La de mi abuela, con mucha cebolla.",
+    "photos": ["tarta-acelga-1.jpg", "tarta-acelga-2.jpg"],
+    "ingredients": [
+      { "name": "Acelga", "quantity": 1, "unit": "kg" },
+      { "name": "Cebolla", "quantity": 2, "unit": "unit" },
+      { "name": "Huevos", "quantity": 3, "unit": "unit" },
+      { "name": "Tapas para tarta", "quantity": 2, "unit": "unit" },
+      { "name": "Queso rallado", "quantity": 50, "unit": "g" },
+      { "name": "Sal", "unit": "to-taste" }
+    ],
+    "steps": [
+      {
+        "title": "Relleno",
+        "text": "Lavar la acelga, picarla y rehogarla con la cebolla en pluma hasta que pierda el agua.",
+        "photos": ["tarta-acelga-paso-1.jpg"]
+      },
+      { "text": "Fuera del fuego, mezclar con los huevos batidos y el queso rallado." },
+      {
+        "title": "Armado",
+        "text": "Forrar la tartera con una tapa, rellenar, cubrir con la otra y hornear 40 minutos.",
+        "photos": ["tarta-acelga-paso-3.jpg"]
+      }
+    ],
+    "facts": { "yield": { "amount": 6, "per": "servings" }, "preparationMinutes": 60, "cost": 2 }
+  },
+  {
+    "kind": "recipe",
+    "title": "Ñoquis del 29",
+    "note": "Papa, harina y paciencia.",
+    "photos": ["noquis-1.jpg"],
+    "ingredients": [
+      { "name": "Papas", "quantity": 1, "unit": "kg" },
+      { "name": "Harina", "quantity": 300, "unit": "g" },
+      { "name": "Huevo", "quantity": 1, "unit": "unit" },
+      { "name": "Nuez moscada", "unit": "pinch" },
+      { "name": "Sal", "unit": "to-taste" }
+    ],
+    "steps": [
+      {
+        "title": "La masa",
+        "text": "Hervir las papas con cáscara, pelarlas en caliente y hacer un puré bien liso."
+      },
+      {
+        "text": "Sumar el huevo, la sal, la nuez moscada y la harina de a poco, sin amasar de más."
+      },
+      {
+        "title": "Los ñoquis",
+        "text": "Hacer cilindros, cortar trocitos y pasarlos por un tenedor enharinado.",
+        "photos": ["noquis-paso-2.jpg"]
+      },
+      { "text": "Hervirlos en tandas y sacarlos apenas suben a la superficie." }
+    ],
+    "facts": {
+      "yield": { "amount": 4, "per": "servings" },
+      "preparationMinutes": 90,
+      "cost": 1,
+      "caloriesPerServing": 420
+    }
+  },
+  {
+    "kind": "tip",
+    "title": "Cebolla sin lágrimas",
+    "note": "Cuchillo bien afilado y la cebolla fría.",
+    "photos": ["cebolla-1.jpg"]
+  },
+  {
+    "kind": "experience",
+    "title": "Mi primer pan",
+    "note": "Salió chato pero rico.",
+    "photos": ["pan-1.jpg"]
+  },
+  {
+    "kind": "recipe",
+    "title": "Guiso de lentejas",
+    "note": "Mejor al día siguiente.",
+    "photos": ["lentejas-1.jpg"],
+    "ingredients": [
+      { "name": "Lentejas", "quantity": 500, "unit": "g" },
+      { "name": "Chorizo colorado", "quantity": 2, "unit": "unit" },
+      { "name": "Panceta", "quantity": 150, "unit": "g" },
+      { "name": "Cebolla", "quantity": 1, "unit": "unit" },
+      { "name": "Morrón", "quantity": 1, "unit": "unit" },
+      { "name": "Zanahoria", "quantity": 2, "unit": "unit" },
+      { "name": "Puré de tomate", "quantity": 520, "unit": "g" },
+      { "name": "Pimentón", "quantity": 1, "unit": "tablespoon" }
+    ],
+    "steps": [
+      {
+        "title": "La noche anterior",
+        "text": "Dejar las lentejas en remojo con agua fría.",
+        "photos": ["lentejas-paso-1.jpg"]
+      },
+      {
+        "title": "El sofrito",
+        "text": "Picar la cebolla, el morrón y la zanahoria y rehogarlos en la olla."
+      },
+      { "text": "Sumar el chorizo y la panceta en cubos hasta que suelten la grasa." },
+      {
+        "title": "La cocción",
+        "text": "Agregar las lentejas, el tomate, el pimentón y agua; cocinar 40 minutos a fuego bajo."
+      }
+    ],
+    "facts": {
+      "yield": { "amount": 6, "per": "servings" },
+      "preparationMinutes": 90,
+      "cost": 2,
+      "caloriesPerServing": 480
+    }
+  },
+  {
+    "kind": "recipe",
+    "title": "Flan casero",
+    "note": "Baño María y nada de apuro.",
+    "photos": ["flan-1.jpg"],
+    "ingredients": [
+      { "name": "Huevos", "quantity": 5, "unit": "unit" },
+      { "name": "Leche", "quantity": 1, "unit": "l" },
+      { "name": "Azúcar", "quantity": 200, "unit": "g" },
+      { "name": "Esencia de vainilla", "quantity": 1, "unit": "teaspoon" }
+    ],
+    "steps": [
+      {
+        "title": "El caramelo",
+        "text": "Derretir la mitad del azúcar en la flanera hasta que tome color ámbar."
+      },
+      {
+        "title": "La mezcla",
+        "text": "Batir los huevos con el resto del azúcar, sumar la leche tibia y la vainilla."
+      },
+      {
+        "title": "El horno",
+        "text": "Volcar en la flanera y cocinar a baño María 50 minutos a 160 °C. Enfriar toda la noche."
+      }
+    ],
+    "facts": { "yield": { "amount": 8, "per": "servings" }, "preparationMinutes": 70, "cost": 1 }
+  },
+  {
+    "kind": "tip",
+    "title": "Arroz suelto",
+    "note": "Lavalo hasta que el agua salga clara.",
+    "photos": ["arroz-1.jpg"]
+  },
+  {
+    "kind": "recipe",
+    "title": "Empanadas salteñas",
+    "note": "Carne cortada a cuchillo.",
+    "photos": ["empanadas-1.jpg", "empanadas-2.jpg"],
+    "ingredients": [
+      { "name": "Tapas para empanadas", "quantity": 24, "unit": "unit" },
+      { "name": "Carne de nalga", "quantity": 1, "unit": "kg" },
+      { "name": "Cebolla de verdeo", "quantity": 4, "unit": "unit" },
+      { "name": "Papa", "quantity": 1, "unit": "unit" },
+      { "name": "Huevos duros", "quantity": 3, "unit": "unit" },
+      { "name": "Comino", "quantity": 1, "unit": "teaspoon" },
+      { "name": "Pimentón", "quantity": 1, "unit": "tablespoon" }
+    ],
+    "steps": [
+      {
+        "title": "El relleno",
+        "text": "Cortar la carne a cuchillo en cubitos y sellarla en grasa bien caliente."
+      },
+      { "text": "Sumar el verdeo, la papa en cubos chicos y los condimentos. Dejar enfriar bien." },
+      {
+        "title": "Armado y horno",
+        "text": "Rellenar las tapas con huevo picado, repulgar y hornear 15 minutos a horno fuerte.",
+        "photos": ["empanadas-paso-3.jpg"]
+      }
+    ],
+    "facts": {
+      "yield": { "amount": 24, "per": "units" },
+      "preparationMinutes": 120,
+      "cost": 3,
+      "caloriesPerServing": 280
+    }
+  },
+  {
+    "kind": "experience",
+    "title": "Asado en el balcón",
+    "note": "Los vecinos no opinaron lo mismo.",
+    "photos": ["asado-1.jpg", "asado-2.jpg"]
+  },
+  {
+    "kind": "recipe",
+    "title": "Pastel de papa",
+    "note": "Puré bien cremoso arriba.",
+    "photos": ["pastel-papa-1.jpg"],
+    "ingredients": [
+      { "name": "Carne picada", "quantity": 800, "unit": "g" },
+      { "name": "Papas", "quantity": 1.5, "unit": "kg" },
+      { "name": "Cebolla", "quantity": 2, "unit": "unit" },
+      { "name": "Leche", "quantity": 200, "unit": "ml" },
+      { "name": "Manteca", "quantity": 50, "unit": "g" },
+      { "name": "Aceitunas", "quantity": 100, "unit": "g" }
+    ],
+    "steps": [
+      {
+        "title": "El relleno",
+        "text": "Rehogar la cebolla, sumar la carne y cocinar hasta que se dore. Agregar aceitunas."
+      },
+      {
+        "title": "El puré",
+        "text": "Hervir las papas y pisarlas con la leche caliente y la manteca."
+      },
+      {
+        "title": "Gratinado",
+        "text": "Armar capas en una fuente, terminar con puré y gratinar 20 minutos."
+      }
+    ],
+    "facts": {
+      "yield": { "amount": 6, "per": "servings" },
+      "preparationMinutes": 75,
+      "cost": 2,
+      "caloriesPerServing": 560
+    }
+  },
+  {
+    "kind": "recipe",
+    "title": "Chipá",
+    "note": "Queso, almidón y horno fuerte.",
+    "photos": ["chipa-1.jpg", "chipa-2.jpg"],
+    "ingredients": [
+      { "name": "Almidón de mandioca", "quantity": 500, "unit": "g" },
+      { "name": "Queso semiduro rallado", "quantity": 300, "unit": "g" },
+      { "name": "Huevos", "quantity": 2, "unit": "unit" },
+      { "name": "Leche", "quantity": 150, "unit": "ml" },
+      { "name": "Manteca", "quantity": 100, "unit": "g" }
+    ],
+    "steps": [
+      { "text": "Mezclar el almidón con la manteca pomada y el queso." },
+      { "text": "Sumar los huevos y la leche de a poco hasta tener una masa que no se pegue." },
+      { "text": "Formar bolitas y hornear 20 minutos a 220 °C, hasta que estén doradas." }
+    ],
+    "facts": { "yield": { "amount": 30, "per": "units" }, "preparationMinutes": 40, "cost": 2 }
+  },
+  {
+    "kind": "tip",
+    "title": "Milanesas crocantes",
+    "note": "Doble pasada de pan rallado.",
+    "photos": ["milanesas-1.jpg"]
+  }
+]

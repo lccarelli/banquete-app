@@ -1,4 +1,4 @@
 export interface SignInCommand {
-  readonly email: string;
+  readonly emailOrUsername: string;
   readonly password: string;
 }

@@ -1,104 +1,56 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
-import {
-  InfiniteScrollCustomEvent,
-  IonContent,
-  IonFab,
-  IonFabButton,
-  IonIcon,
-  IonHeader,
-  IonInfiniteScroll,
-  IonInfiniteScrollContent,
-  IonLabel,
-  IonRefresher,
-  IonRefresherContent,
-  IonSegment,
-  IonSegmentButton,
-  IonTitle,
-  IonToast,
-  IonToolbar,
-  AlertController,
-  ModalController,
-  RefresherCustomEvent,
-} from '@ionic/angular';
-import { addIcons } from 'ionicons';
-import { add } from 'ionicons/icons';
+import { Component, computed, inject, input, linkedSignal, viewChild } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Icon } from '@shared/presentation/icon';
+import { QuickFilter, QuickFilters } from '@shared/presentation/quick-filters';
+import { SortMenu, SortOption } from '@shared/presentation/sort-menu';
 import { GetFeed } from '../application/get-feed.use-case';
 import { FeedOrder } from '../domain/feed-order';
-import { Recipe } from '../domain/recipe';
-import { confirmRemoval } from './confirm-removal';
-import { RecipeListStore } from './recipe-list.store';
-import { PUBLISHED, PublishRecipePage } from './publish-recipe.page';
-import { RecipeCard } from './recipe-card';
+import { RECIPE_KINDS, RecipeKind } from '../domain/recipe-kind';
+import { RecipeSource } from './recipe-list.store';
+import { KIND_PLURAL_LABELS } from './recipe-labels';
+import { RecipeWall } from './recipe-wall';
+
+type KindFilter = RecipeKind | 'all';
 
 @Component({
   selector: 'app-feed',
-  imports: [
-    IonHeader,
-    IonToolbar,
-    IonTitle,
-    IonSegment,
-    IonSegmentButton,
-    IonLabel,
-    IonContent,
-    IonFab,
-    IonFabButton,
-    IonIcon,
-    IonRefresher,
-    IonRefresherContent,
-    IonInfiniteScroll,
-    IonInfiniteScrollContent,
-    IonToast,
-    IonFab,
-    IonFabButton,
-    IonIcon,
-    RecipeCard,
-  ],
-  providers: [RecipeListStore],
+  imports: [RouterLink, Icon, QuickFilters, SortMenu, RecipeWall],
   templateUrl: './feed.page.html',
-  styleUrl: './feed.page.scss',
 })
-export class FeedPage implements OnInit {
-  protected readonly store = inject(RecipeListStore);
+export class FeedPage {
   private readonly getFeed = inject(GetFeed);
-  protected readonly order = signal<FeedOrder>('newest');
-  private readonly modals = inject(ModalController);
-  private readonly alerts = inject(AlertController);
+  private readonly wall = viewChild.required(RecipeWall);
 
-  constructor() {
-    addIcons({ add });
-  }
+  protected readonly kinds: readonly QuickFilter<KindFilter>[] = [
+    { value: 'all', label: 'Todos' },
+    ...RECIPE_KINDS.map((kind) => ({ value: kind, label: KIND_PLURAL_LABELS[kind] })),
+  ];
+  protected readonly orders: readonly SortOption<FeedOrder>[] = [
+    { value: 'newest', label: 'Más recientes', icon: 'clock' },
+    { value: 'most-liked', label: 'Más me gusta', icon: 'heart' },
+  ];
+  readonly requestedOrder = input<FeedOrder | undefined>(undefined, { alias: 'order' });
+  readonly requestedKind = input<RecipeKind | undefined>(undefined, { alias: 'kind' });
 
-  ngOnInit(): void {
-    void this.showFeed('newest');
-  }
+  protected readonly order = linkedSignal<FeedOrder>(() => this.requestedOrder() ?? 'newest');
+  protected readonly kind = linkedSignal<KindFilter>(() => this.requestedKind() ?? 'all');
+  protected readonly source = computed<RecipeSource>(() => {
+    const order = this.order();
+    const kind = this.kind();
+    return (after) => this.getFeed.execute({ order, kind: kind === 'all' ? null : kind, after });
+  });
 
-  protected showFeed(order: FeedOrder): Promise<void> {
-    this.order.set(order);
-    return this.store.reload((after) => this.getFeed.execute({ order, after }));
-  }
-
-  protected async compose(): Promise<void> {
-    const modal = await this.modals.create({ component: PublishRecipePage });
-    await modal.present();
-    const { role } = await modal.onWillDismiss();
-    if (role === PUBLISHED) {
-      await this.showFeed('newest');
+  protected showKind(kind: KindFilter): void {
+    if (kind !== this.kind()) {
+      this.kind.set(kind);
+      void this.wall().reload(this.source());
     }
   }
 
-  protected async remove(recipe: Recipe): Promise<void> {
-    if (await confirmRemoval(this.alerts, recipe)) {
-      await this.store.remove(recipe);
+  protected showOrder(order: FeedOrder): void {
+    if (order !== this.order()) {
+      this.order.set(order);
+      void this.wall().reload(this.source());
     }
-  }
-
-  protected async refresh(event: RefresherCustomEvent): Promise<void> {
-    await this.store.reload();
-    await event.target.complete();
-  }
-
-  protected async loadMore(event: InfiniteScrollCustomEvent): Promise<void> {
-    await this.store.loadMore();
-    await event.target.complete();
   }
 }

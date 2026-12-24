@@ -1,0 +1,128 @@
+@if (errorMessage(); as message) {
+  <div class="pagina">
+    <app-notice title="No se pudo abrir la receta" (closed)="errorMessage.set(null)">{{
+      message
+    }}</app-notice>
+    @if (!gone()) {
+      <button type="button" class="enlace self-start" (click)="load()">Reintentar</button>
+    }
+  </div>
+}
+
+@if (recipe(); as current) {
+  @let content = current.content;
+  @let facts = content.facts;
+  @let author = current.author;
+  <article class="detalle" [class.detalle-sin-portada]="!content.photoUrls.length">
+    @if (content.photoUrls.length) {
+      <app-recipe-cover [photoUrls]="content.photoUrls" [title]="content.title" />
+    }
+    @if (canEdit() || canRemove()) {
+      <app-recipe-options
+        [recipeId]="current.id"
+        [canEdit]="canEdit()"
+        [canRemove]="canRemove()"
+        [removing]="removing()"
+        (removed)="remove(current)"
+      />
+    }
+    <div class="detalle-hoja">
+      <a class="detalle-avatar-enlace" [routerLink]="['/recipes/cook', author.username]">
+        <img
+          class="detalle-avatar"
+          [src]="author.avatarUrl ?? 'avatar.svg'"
+          [alt]="'Foto de ' + author.username"
+        />
+      </a>
+      <h2 class="titulo detalle-titulo">{{ content.title }}</h2>
+      <p class="detalle-firma">
+        de
+        <a class="enlace-autor" [routerLink]="['/recipes/cook', author.username]">{{
+          author.displayName
+        }}</a>,
+        <span [attr.title]="content.publishedAt | date: 'd/M/y HH:mm'">{{
+          content.publishedAt | relativeDate
+        }}</span>
+        @if (content.editedAt) {
+          <span>, editada</span>
+        }
+      </p>
+      @if (content.note) {
+        <p class="detalle-nota">{{ content.note }}</p>
+      }
+      <ul class="detalle-chips" aria-label="Ficha">
+        @if (facts.preparationMinutes; as minutes) {
+          <li class="detalle-chip">
+            <app-icon name="clock" [small]="true" />
+            {{ duration(minutes) }}
+          </li>
+        }
+        @if (facts.cost; as cost) {
+          <li class="detalle-chip" [attr.aria-label]="'Costo ' + cost + ' de 4'">
+            Costo
+            <span
+              >{{ signs(cost) }}<span class="costo-apagado">{{ signs(4 - cost) }}</span></span
+            >
+          </li>
+        }
+        @if (facts.caloriesPerServing; as calories) {
+          <li class="detalle-chip">{{ calories }} kcal por porción</li>
+        }
+        <li class="detalle-chip detalle-chip-tipo">{{ kindLabels[content.kind] }}</li>
+      </ul>
+      @if (actionError(); as message) {
+        <p class="mensaje-error" role="alert">{{ message }}</p>
+      }
+      <div #anclaSolapas class="ancla-solapas"></div>
+      <div
+        class="solapas-detalle"
+        [appPinnedTabs]="anclaSolapas"
+        role="tablist"
+        aria-label="Partes de la publicación"
+      >
+        @for (tab of tabs(); track tab.id) {
+          <button
+            type="button"
+            role="tab"
+            class="solapa-detalle"
+            [id]="'solapa-' + tab.id"
+            [class.activa]="tab.id === activeTab()"
+            [attr.aria-selected]="tab.id === activeTab()"
+            [attr.aria-controls]="'panel-' + tab.id"
+            (click)="choose(tab.id)"
+          >
+            {{ tab.label }}
+            @if (tab.count !== undefined) {
+              <span class="solapa-contador">{{ tab.count }}</span>
+            }
+          </button>
+        }
+      </div>
+      @switch (activeTab()) {
+        @case ('ingredients') {
+          <div class="panel-detalle" role="tabpanel" id="panel-ingredients">
+            <app-recipe-ingredients [ingredients]="content.ingredients" [yielded]="facts.yield" />
+          </div>
+        }
+        @case ('steps') {
+          <div class="panel-detalle" role="tabpanel" id="panel-steps">
+            <app-recipe-steps [steps]="content.steps" />
+          </div>
+        }
+      }
+      <div
+        class="panel-detalle"
+        role="tabpanel"
+        id="panel-comments"
+        [hidden]="activeTab() !== 'comments'"
+      >
+        <ng-content />
+      </div>
+    </div>
+    <app-recipe-actions-bar
+      [recipe]="current"
+      (changed)="recipe.set($event)"
+      (failed)="actionError.set($event)"
+    />
+  </article>
+}
