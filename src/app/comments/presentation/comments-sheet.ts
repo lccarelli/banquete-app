@@ -27,6 +27,7 @@ export class CommentsSheet {
 
   readonly myAvatarUrl = input<string | undefined>();
   readonly writing = input(false);
+  readonly draft = input('');
   readonly closed = output<void>();
 
   constructor() {
@@ -35,7 +36,9 @@ export class CommentsSheet {
       const dialog = this.dialog().nativeElement;
       destroyRef.onDestroy(followVisibleViewport(dialog));
       dialog.showModal();
-      if (this.writing()) {
+      if (this.draft()) {
+        this.composer().start(this.draft());
+      } else if (this.writing()) {
         this.composer().focus();
       }
     });

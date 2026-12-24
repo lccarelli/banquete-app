@@ -38,13 +38,14 @@ import { Icon } from '@shared/presentation/icon';
         (click)="confirming.set(true)"
       >
         <app-icon name="trash" />
-        <span class="texto-oculto">Eliminar receta</span>
+        <span [class.texto-oculto]="!labelled()">Eliminar receta</span>
       </button>
     }
   `,
 })
 export class RemoveRecipeButton {
   readonly removing = input(false);
+  readonly labelled = input(false);
   readonly confirmed = output<void>();
 
   protected readonly confirming = signal(false);
