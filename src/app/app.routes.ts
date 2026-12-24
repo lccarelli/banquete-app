@@ -25,6 +25,10 @@ export const routes: Routes = [
         loadComponent: () => import('@recipes/presentation/feed.page').then((m) => m.FeedPage),
       },
       {
+        path: 'explore',
+        loadComponent: () => import('./shell/explore.page').then((m) => m.ExplorePage),
+      },
+      {
         path: 'recipes/new',
         loadComponent: () =>
           import('@recipes/presentation/publish-recipe.page').then((m) => m.PublishRecipePage),

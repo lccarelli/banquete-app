@@ -4,6 +4,7 @@ import { GetCookRecipes } from '@recipes/application/get-cook-recipes.use-case';
 import { GetFeed } from '@recipes/application/get-feed.use-case';
 import { GetSavedRecipes } from '@recipes/application/get-saved-recipes.use-case';
 import { FeedOrder } from '@recipes/domain/feed-order';
+import { RecipeKind } from '@recipes/domain/recipe-kind';
 import { RecipeSource } from '@recipes/presentation/recipe-list.store';
 
 @Injectable({ providedIn: 'root' })
@@ -25,7 +26,7 @@ export class RecipeSources {
     return (after) => this.getSavedRecipes.execute({ after });
   }
 
-  feed(order: FeedOrder): RecipeSource {
-    return (after) => this.getFeed.execute({ order, kind: null, after });
+  feed(order: FeedOrder, kind: RecipeKind | null = null): RecipeSource {
+    return (after) => this.getFeed.execute({ order, kind, after });
   }
 }
