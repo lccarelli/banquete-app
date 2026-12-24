@@ -47,6 +47,10 @@
     @apply flex flex-col gap-3 border-t border-linea px-4 pt-3 pb-[max(0.75rem,calc(env(safe-area-inset-bottom)-var(--teclado,0px)))];
   }
 
+  .hoja-pie app-comment-composer {
+    @apply flex flex-col gap-3;
+  }
+
   .respuestas-rapidas {
     @apply -mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none];
   }
