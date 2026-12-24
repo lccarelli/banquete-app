@@ -15,6 +15,9 @@ name: Comentar una receta
     timeout: 20000
 - tapOn: 'Tu comentario'
 - inputText: 'La hice el domingo'
+- tapOn:
+    text: 'Ahora no'
+    optional: true
 - tapOn: 'Me encanta.*'
 - tapOn: 'Comentar'
 - extendedWaitUntil:
