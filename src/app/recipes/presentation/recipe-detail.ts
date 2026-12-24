@@ -19,13 +19,23 @@ import { RelativeDatePipe } from '@shared/presentation/relative-date.pipe';
 import { KIND_LABELS } from './recipe-labels';
 import { RecipeSheet } from './recipe-sheet';
 import { RemoveRecipeButton } from './remove-recipe-button';
+import { ShareButton } from './share-button';
 
 const LOAD_ERROR = 'No pudimos traer la receta.';
 const ACTION_ERROR = 'No pudimos guardar el cambio.';
 
 @Component({
   selector: 'app-recipe-detail',
-  imports: [DatePipe, RouterLink, Icon, Notice, RelativeDatePipe, RecipeSheet, RemoveRecipeButton],
+  imports: [
+    DatePipe,
+    RouterLink,
+    Icon,
+    Notice,
+    RelativeDatePipe,
+    RecipeSheet,
+    RemoveRecipeButton,
+    ShareButton,
+  ],
   templateUrl: './recipe-detail.html',
 })
 export class RecipeDetail implements OnInit {

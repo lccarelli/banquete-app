@@ -4,7 +4,7 @@
   }
 
   .detalle-barra .pin-tipo-flotante {
-    @apply static bg-secundario;
+    @apply static;
   }
 
   .detalle-barra-acciones {

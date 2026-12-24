@@ -141,6 +141,18 @@ service cloud.firestore {
         && isSearchIndex(cook);
     }
 
+    function isShareFromMe(recipientId, shareId, share) {
+      return !isSelf(recipientId)
+        && share.keys().hasOnly(['recipeId', 'from', 'sharedAt', 'seen'])
+        && share.recipeId is string
+        && shareId == share.recipeId + '_' + request.auth.uid
+        && isMeAsAuthor(share.from)
+        && share.sharedAt == request.time
+        && share.seen == false
+        && exists(cookPath(recipientId))
+        && get(recipePath(share.recipeId)).data.removed == false;
+    }
+
     match /cooks/{cookId} {
       allow read: if signedIn();
       allow create: if isSelf(cookId)
@@ -161,6 +173,11 @@ service cloud.firestore {
           && request.resource.data.keys().hasOnly(['savedAt'])
           && request.resource.data.savedAt == request.time
           && get(recipePath(recipeId)).data.removed == false;
+      }
+
+      match /shared/{shareId} {
+        allow read: if isSelf(cookId);
+        allow create, update: if signedIn() && isShareFromMe(cookId, shareId, request.resource.data);
       }
     }
 

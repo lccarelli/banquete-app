@@ -16,14 +16,7 @@ name: Editar una receta
 - tapOn: 'Título'
 - eraseText: 40
 - inputText: 'Tarta de acelga y queso'
-- runFlow:
-    when:
-      platform: Android
-    commands:
-      - hideKeyboard
-- scrollUntilVisible:
-    element: 'Guardar cambios'
-- tapOn: 'Guardar cambios'
+- pressKey: Enter
 - extendedWaitUntil:
     visible: '.*editada.*'
     timeout: 20000

@@ -7,7 +7,9 @@ import { provideFirebase } from '@shared/infrastructure/firebase';
 import { provideIdentity } from '@identity/infrastructure/identity.providers';
 import { provideRecipes } from '@recipes/infrastructure/recipes.providers';
 import { provideComments } from '@comments/infrastructure/comments.providers';
+import { RecipientSearch } from '@recipes/application/ports/recipient-search';
 import { routes } from './app.routes';
+import { CookRecipientSearch } from './shell/cook-recipient-search';
 
 registerLocaleData(localeEsAr);
 
@@ -24,5 +26,6 @@ export const appConfig: ApplicationConfig = {
     provideIdentity(),
     provideRecipes(),
     provideComments(),
+    { provide: RecipientSearch, useClass: CookRecipientSearch },
   ],
 };

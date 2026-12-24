@@ -5,10 +5,11 @@ import { RelativeDatePipe } from '@shared/presentation/relative-date.pipe';
 import { Recipe } from '../domain/recipe';
 import { GenericCover } from './generic-cover';
 import { KIND_LABELS } from './recipe-labels';
+import { ShareButton } from './share-button';
 
 @Component({
   selector: 'app-recipe-pin',
-  imports: [RouterLink, Icon, RelativeDatePipe, GenericCover],
+  imports: [RouterLink, Icon, RelativeDatePipe, GenericCover, ShareButton],
   host: { class: 'pin-contenedor' },
   templateUrl: './recipe-pin.html',
 })
