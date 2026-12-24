@@ -3,13 +3,8 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { Icon } from '@shared/presentation/icon';
 import { COMMENT_MAX_LENGTH } from '../domain/comment-text';
 import { CommentsStore } from './comments.store';
+import { QUICK_REPLIES } from './quick-replies';
 
-const QUICK_REPLIES = [
-  '¡Qué rico! 😋',
-  'Me encanta ❤️',
-  '¡La quiero hacer!',
-  '¿Con qué la acompañás?',
-];
 const NEAR_LIMIT = 50;
 
 @Component({
@@ -68,6 +63,11 @@ export class CommentComposer {
 
   focus(): void {
     this.field().nativeElement.focus();
+  }
+
+  start(draft: string): void {
+    this.text.setValue(draft);
+    this.focus();
   }
 
   protected pick(reply: string): void {

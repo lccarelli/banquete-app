@@ -10,108 +10,113 @@
 }
 
 @if (recipe(); as current) {
-  <article class="detalle" [class.detalle-texto]="!current.content.photoUrls.length">
-    @if (current.content.photoUrls[0]; as cover) {
-      <img class="detalle-imagen" [src]="cover" [alt]="current.content.title" />
+  @let content = current.content;
+  @let facts = content.facts;
+  @let author = current.author;
+  <article class="detalle" [class.detalle-sin-portada]="!content.photoUrls.length">
+    @if (content.photoUrls.length) {
+      <app-recipe-cover [photoUrls]="content.photoUrls" [title]="content.title" />
     }
-    <div class="detalle-cuerpo">
-      <div class="detalle-barra">
-        <span class="pin-tipo-flotante">{{ kindLabels[current.content.kind] }}</span>
-        <span class="detalle-barra-acciones">
-          @if (current.canBeEditedBy(remover()?.id ?? null)) {
-            <a
-              class="boton-icono"
-              aria-label="Editar publicación"
-              [routerLink]="['/recipes', current.id, 'edit']"
-            >
-              <app-icon name="pencil" />
-            </a>
-          }
-          @if (current.canBeRemovedBy(remover())) {
-            <app-remove-recipe-button [removing]="removing()" (confirmed)="remove(current)" />
-          }
-        </span>
-      </div>
-      <h2 class="titulo">{{ current.content.title }}</h2>
-      <header class="detalle-autor">
+    @if (canEdit() || canRemove()) {
+      <app-recipe-options
+        [recipeId]="current.id"
+        [canEdit]="canEdit()"
+        [canRemove]="canRemove()"
+        [removing]="removing()"
+        (removed)="remove(current)"
+      />
+    }
+    <div class="detalle-hoja">
+      <a class="detalle-avatar-enlace" [routerLink]="['/recipes/cook', author.username]">
         <img
-          class="avatar-detalle"
-          [src]="current.author.avatarUrl ?? 'avatar.svg'"
-          [alt]="'Foto de ' + current.author.username"
+          class="detalle-avatar"
+          [src]="author.avatarUrl ?? 'avatar.svg'"
+          [alt]="'Foto de ' + author.username"
         />
-        <div class="min-w-0">
-          <a class="detalle-autor-nombre" [routerLink]="['/recipes/cook', current.author.username]">
-            {{ current.author.displayName }}
-          </a>
-          <p class="detalle-autor-datos">
-            &#64;{{ current.author.username }}
-            <span [attr.title]="current.content.publishedAt | date: 'd/M/y HH:mm'"
-              >· {{ current.content.publishedAt | relativeDate }}</span
+      </a>
+      <h2 class="titulo detalle-titulo">{{ content.title }}</h2>
+      <p class="detalle-firma">
+        de
+        <a class="enlace-autor" [routerLink]="['/recipes/cook', author.username]">{{
+          author.displayName
+        }}</a>,
+        <span [attr.title]="content.publishedAt | date: 'd/M/y HH:mm'">{{
+          content.publishedAt | relativeDate
+        }}</span>
+        @if (content.editedAt) {
+          <span>, editada</span>
+        }
+      </p>
+      @if (content.note) {
+        <p class="detalle-nota">{{ content.note }}</p>
+      }
+      <ul class="detalle-chips" aria-label="Ficha">
+        @if (facts.preparationMinutes; as minutes) {
+          <li class="detalle-chip">
+            <app-icon name="clock" [small]="true" />
+            {{ duration(minutes) }}
+          </li>
+        }
+        @if (facts.cost; as cost) {
+          <li class="detalle-chip" [attr.aria-label]="'Costo ' + cost + ' de 4'">
+            Costo
+            <span
+              >{{ signs(cost) }}<span class="costo-apagado">{{ signs(4 - cost) }}</span></span
             >
-            @if (current.content.editedAt) {
-              <span>&#32;· editada</span>
-            }
-          </p>
-        </div>
-      </header>
-      <div class="detalle-acciones">
-        <button
-          type="button"
-          class="pin-me-gusta"
-          [class.activa]="current.likes.givenByMe"
-          [attr.aria-pressed]="current.likes.givenByMe"
-          [attr.aria-label]="
-            (current.likes.givenByMe ? 'Quitar me gusta' : 'Dar me gusta') +
-            ' (' +
-            current.likes.count +
-            ')'
-          "
-          (click)="toggleLike(current)"
-        >
-          <app-icon name="heart" [filled]="current.likes.givenByMe" />
-          <span aria-hidden="true">{{ current.likes.count }}</span>
-        </button>
-        <button
-          type="button"
-          class="pin-me-gusta"
-          [attr.aria-label]="'Ver los comentarios (' + current.commentCount + ')'"
-          (click)="commentsRequested.emit()"
-        >
-          <app-icon name="comment" />
-          <span aria-hidden="true">{{ current.commentCount }}</span>
-        </button>
-        <app-share-button [recipeId]="current.id" buttonClass="pin-me-gusta" />
-        <button
-          type="button"
-          class="detalle-guardar"
-          [class.guardada]="current.savedByMe"
-          [attr.aria-pressed]="current.savedByMe"
-          [attr.aria-label]="current.savedByMe ? 'Quitar de guardadas' : 'Guardar receta'"
-          (click)="toggleSave(current)"
-        >
-          <app-icon name="bookmark" [filled]="current.savedByMe" />
-          {{ current.savedByMe ? 'Guardada' : 'Guardar' }}
-        </button>
-      </div>
+          </li>
+        }
+        @if (facts.caloriesPerServing; as calories) {
+          <li class="detalle-chip">{{ calories }} kcal por porción</li>
+        }
+        <li class="detalle-chip detalle-chip-tipo">{{ kindLabels[content.kind] }}</li>
+      </ul>
       @if (actionError(); as message) {
         <p class="mensaje-error" role="alert">{{ message }}</p>
       }
-
-      <app-recipe-sheet [recipe]="current" />
-
-      @if (current.content.photoUrls.length > 1) {
-        <span class="paso-imagenes">
-          @for (url of current.content.photoUrls.slice(1); track url; let n = $index) {
-            <img
-              class="paso-imagen"
-              [src]="url"
-              [alt]="current.content.title + ', foto ' + (n + 2)"
-            />
-          }
-        </span>
+      <div class="solapas-detalle" role="tablist" aria-label="Partes de la publicación">
+        @for (tab of tabs(); track tab.id) {
+          <button
+            type="button"
+            role="tab"
+            class="solapa-detalle"
+            [id]="'solapa-' + tab.id"
+            [class.activa]="tab.id === activeTab()"
+            [attr.aria-selected]="tab.id === activeTab()"
+            [attr.aria-controls]="'panel-' + tab.id"
+            (click)="chosenTab.set(tab.id)"
+          >
+            {{ tab.label }}
+            @if (tab.count !== undefined) {
+              <span class="solapa-contador">{{ tab.count }}</span>
+            }
+          </button>
+        }
+      </div>
+      @switch (activeTab()) {
+        @case ('ingredients') {
+          <div class="panel-detalle" role="tabpanel" id="panel-ingredients">
+            <app-recipe-ingredients [ingredients]="content.ingredients" [yielded]="facts.yield" />
+          </div>
+        }
+        @case ('steps') {
+          <div class="panel-detalle" role="tabpanel" id="panel-steps">
+            <app-recipe-steps [steps]="content.steps" />
+          </div>
+        }
       }
-
-      <ng-content />
+      <div
+        class="panel-detalle"
+        role="tabpanel"
+        id="panel-comments"
+        [hidden]="activeTab() !== 'comments'"
+      >
+        <ng-content />
+      </div>
     </div>
+    <app-recipe-actions-bar
+      [recipe]="current"
+      (changed)="recipe.set($event)"
+      (failed)="actionError.set($event)"
+    />
   </article>
 }

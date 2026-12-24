@@ -1,9 +1,8 @@
-import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
+import { Component, OnInit, effect, inject, input, output, signal } from '@angular/core';
 import { CommentItem } from './comment-item';
 import { CommentsSheet } from './comments-sheet';
 import { CommentsStore } from './comments.store';
-
-const PREVIEW = 2;
+import { QUICK_REPLIES } from './quick-replies';
 
 @Component({
   selector: 'app-comments-section',
@@ -16,15 +15,22 @@ export class CommentsSection implements OnInit {
 
   readonly recipeId = input.required<string>();
   readonly myAvatarUrl = input<string | undefined>();
+  readonly counted = output<number>();
 
   protected readonly sheet = signal<'reading' | 'writing' | null>(null);
-  protected readonly preview = computed(() => this.store.comments().slice(0, PREVIEW));
+  protected readonly draft = signal('');
+  protected readonly quickReplies = QUICK_REPLIES;
+
+  constructor() {
+    effect(() => this.counted.emit(this.store.total()));
+  }
 
   ngOnInit(): void {
     void this.store.open(this.recipeId());
   }
 
-  open(writing = false): void {
+  open(writing = false, draft = ''): void {
+    this.draft.set(draft);
     this.sheet.set(writing ? 'writing' : 'reading');
   }
 }

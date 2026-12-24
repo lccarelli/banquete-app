@@ -46,7 +46,7 @@
   }
 
   .comentario {
-    @apply flex flex-col gap-1 border-l-2 border-linea-fuerte pl-4;
+    @apply flex flex-col gap-1 border-b border-papel pb-4 last:border-b-0;
   }
 
   .comentario-autor {

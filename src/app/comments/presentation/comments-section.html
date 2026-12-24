@@ -1,9 +1,34 @@
-<section class="comentarios seccion-detalle" aria-labelledby="titulo-comentarios">
-  <h3 class="rotulo-publicacion" id="titulo-comentarios">Comentarios</h3>
+<section class="comentarios-solapa" aria-labelledby="titulo-comentarios">
+  <div class="invitacion-comentar">
+    <p class="invitacion-titulo">¿La hiciste?</p>
+    <p class="invitacion-texto">Contá cómo te salió o hacé una pregunta</p>
+    <div class="respuestas-rapidas" role="group" aria-label="Respuestas rápidas">
+      @for (reply of quickReplies; track reply) {
+        <button type="button" class="respuesta-rapida" (click)="open(true, reply)">
+          {{ reply }}
+        </button>
+      }
+    </div>
+    <button type="button" class="abrir-redactor" (click)="open(true)">
+      <img class="avatar-comentario" [src]="myAvatarUrl() ?? 'avatar.svg'" alt="" />
+      <span class="redactor-pildora redactor-invitacion">
+        {{ store.total() ? 'Agregá un comentario' : 'Escribí el primer comentario' }}
+      </span>
+    </button>
+  </div>
 
-  @if (preview().length) {
+  <h3 class="etapa-titulo" id="titulo-comentarios">
+    {{ store.total() === 1 ? '1 comentario' : store.total() + ' comentarios' }}
+  </h3>
+
+  @if (store.loadFailed()) {
+    <p class="mensaje-error" role="alert">No se pudieron cargar los comentarios</p>
+    <button type="button" class="enlace self-start" (click)="store.loadMore()">Reintentar</button>
+  }
+
+  @if (store.comments().length) {
     <ul class="lista-comentarios">
-      @for (comment of preview(); track comment.id) {
+      @for (comment of store.comments(); track comment.id) {
         <li class="comentario">
           <app-comment-item
             [comment]="comment"
@@ -13,25 +38,22 @@
         </li>
       }
     </ul>
-    @if (store.total() > preview().length) {
-      <button type="button" class="enlace self-start" (click)="open()">
-        Ver los {{ store.total() }} comentarios
-      </button>
-    }
+  } @else if (!store.loading() && !store.loadFailed()) {
+    <p class="comentarios-vacio">Todavía no hay comentarios. ¡Sé quien escribe el primero!</p>
   }
 
-  <button type="button" class="abrir-redactor" (click)="open(true)">
-    <img class="avatar-comentario" [src]="myAvatarUrl() ?? 'avatar.svg'" alt="" />
-    <span class="redactor-pildora redactor-invitacion">
-      {{ preview().length ? 'Agregá un comentario' : 'Escribí el primer comentario' }}
-    </span>
-  </button>
+  @if (store.hasMore() && !store.loading()) {
+    <button type="button" class="boton-secundario w-full" (click)="store.loadMore()">
+      Ver comentarios anteriores
+    </button>
+  }
 </section>
 
 @if (sheet(); as mode) {
   <app-comments-sheet
     [myAvatarUrl]="myAvatarUrl()"
     [writing]="mode === 'writing'"
+    [draft]="draft()"
     (closed)="sheet.set(null)"
   />
 }

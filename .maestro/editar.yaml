@@ -9,9 +9,10 @@ name: Editar una receta
 - extendedWaitUntil:
     visible: 'Ingredientes'
     timeout: 20000
+- tapOn: 'Más opciones'
 - tapOn: 'Editar publicación'
 - extendedWaitUntil:
-    visible: 'Editar publicación'
+    visible: 'Título'
     timeout: 20000
 - tapOn: 'Título'
 - eraseText: 40

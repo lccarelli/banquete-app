@@ -9,7 +9,8 @@ name: Comentar una receta
 - extendedWaitUntil:
     visible: 'Ingredientes'
     timeout: 20000
-- tapOn: 'Ver los comentarios.*'
+- tapOn: 'Comentarios.*'
+- tapOn: '.*Escribí el primer comentario.*'
 - extendedWaitUntil:
     visible: '.*felicitá a quien la publicó.*'
     timeout: 20000
@@ -28,3 +29,6 @@ name: Comentar una receta
 - extendedWaitUntil:
     notVisible: 'Cerrar comentarios'
     timeout: 10000
+- scrollUntilVisible:
+    element: '.*La hice el domingo.*'
+- takeScreenshot: 05b-comentarios-solapa

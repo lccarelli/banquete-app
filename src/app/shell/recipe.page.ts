@@ -1,5 +1,5 @@
 import { Location } from '@angular/common';
-import { Component, inject, input, signal, viewChild } from '@angular/core';
+import { Component, inject, input, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommentsSection } from '@comments/presentation/comments-section';
 import { CurrentSession } from '@identity/application/current-session';
@@ -18,16 +18,20 @@ import { Icon } from '@shared/presentation/icon';
         aria-label="Cerrar"
         (click)="close($event)"
       >
-        <app-icon name="close" />
+        <app-icon name="back" />
       </a>
       <app-recipe-detail
         [recipeId]="recipeId()"
         (removed)="close()"
         (missing)="recipeGone.set(true)"
-        (commentsRequested)="comments()?.open()"
+        [commentTotal]="commentTotal()"
       >
         @if (!recipeGone()) {
-          <app-comments-section [recipeId]="recipeId()" [myAvatarUrl]="session.cook()?.avatarUrl" />
+          <app-comments-section
+            [recipeId]="recipeId()"
+            [myAvatarUrl]="session.cook()?.avatarUrl"
+            (counted)="commentTotal.set($event)"
+          />
         }
       </app-recipe-detail>
     </div>
@@ -38,10 +42,9 @@ export class RecipePage {
   private readonly router = inject(Router);
   protected readonly session = inject(CurrentSession);
 
-  private readonly comments = viewChild(CommentsSection);
-
   readonly recipeId = input.required<string>();
   protected readonly recipeGone = signal(false);
+  protected readonly commentTotal = signal<number | null>(null);
 
   protected close(event?: Event): void {
     event?.preventDefault();
