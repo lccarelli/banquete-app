@@ -28,11 +28,11 @@ afterAll(async () => {
 
 const firestoreOf = (cookId: string) => environment.authenticatedContext(cookId).firestore();
 
-function signUpBatch(cookId: string, username: string, role = 'cook') {
+function signUpBatch(cookId: string, username: string, role = 'cook', extra = {}) {
   const firestore = firestoreOf(cookId);
   const batch = writeBatch(firestore);
   batch.set(doc(firestore, 'usernames', username), { cookId });
-  batch.set(doc(firestore, 'cooks', cookId), { username, displayName: 'Ana', role });
+  batch.set(doc(firestore, 'cooks', cookId), { username, displayName: 'Ana', role, ...extra });
   return batch;
 }
 
@@ -53,6 +53,17 @@ function likeBatch(cookId: string, delta: number, withLike = true) {
 describe('sign up', () => {
   it('lets a cook create a profile while claiming a free username', async () => {
     await assertSucceeds(signUpBatch('ana', 'ana.cocina').commit());
+  });
+
+  it('accepts a bounded search index with the profile', async () => {
+    const tooMany = Array.from({ length: 201 }, (_, n) => `p${n}`);
+
+    await assertFails(
+      signUpBatch('ana', 'ana.cocina', 'cook', { searchPrefixes: tooMany }).commit(),
+    );
+    await assertSucceeds(
+      signUpBatch('ana', 'ana.cocina', 'cook', { searchPrefixes: ['a', 'an'] }).commit(),
+    );
   });
 
   it('rejects a username that is already claimed', async () => {

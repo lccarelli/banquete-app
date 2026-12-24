@@ -1,6 +1,7 @@
 import { initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 import { Timestamp, getFirestore } from 'firebase-admin/firestore';
+import { searchPrefixes } from '../src/app/shared/domain/search-terms.ts';
 
 process.env.FIRESTORE_EMULATOR_HOST ??= 'localhost:8080';
 process.env.FIREBASE_AUTH_EMULATOR_HOST ??= 'localhost:9099';
@@ -55,7 +56,12 @@ async function seedCook({ uid, email, username, displayName }) {
   await auth.deleteUser(uid).catch(() => undefined);
   await auth.createUser({ uid, email, password: TEST_PASSWORD, displayName });
   await firestore.doc(`usernames/${username}`).set({ cookId: uid });
-  await firestore.doc(`cooks/${uid}`).set({ username, displayName, role: 'cook' });
+  await firestore.doc(`cooks/${uid}`).set({
+    username,
+    displayName,
+    role: 'cook',
+    searchPrefixes: searchPrefixes([username, displayName]),
+  });
 }
 
 async function seedRecipes() {
@@ -65,6 +71,7 @@ async function seedRecipes() {
     batch.set(firestore.doc(`recipes/recipe-${index + 1}`), {
       kind,
       title,
+      searchPrefixes: searchPrefixes([title, cook.username, cook.displayName]),
       note,
       ...(index === 0 ? TARTA_DE_ACELGA : EMPTY_BODY),
       photoUrls: [],

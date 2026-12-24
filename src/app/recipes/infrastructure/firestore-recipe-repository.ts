@@ -17,6 +17,7 @@ import {
   writeBatch,
 } from 'firebase/firestore';
 import { FIREBASE_AUTH, FIRESTORE } from '@shared/infrastructure/firebase';
+import { searchPrefixes } from '@shared/domain/search-terms';
 import { readSignedInAuthor } from '@shared/infrastructure/signed-in-author';
 import { FeedFilter } from '../domain/feed-filter';
 import { FeedOrder } from '../domain/feed-order';
@@ -93,6 +94,7 @@ export class FirestoreRecipeRepository implements RecipeRepository {
     await updateDoc(doc(this.firestore, 'recipes', id), {
       kind,
       title,
+      searchPrefixes: searchPrefixes([title, author.username, author.displayName]),
       note,
       ingredients,
       steps,

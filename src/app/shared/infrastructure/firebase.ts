@@ -2,6 +2,7 @@ import { EnvironmentProviders, InjectionToken, makeEnvironmentProviders } from '
 import { FirebaseOptions, initializeApp } from 'firebase/app';
 import {
   Auth,
+  browserLocalPersistence,
   connectAuthEmulator,
   indexedDBLocalPersistence,
   initializeAuth,
@@ -28,7 +29,9 @@ const FUNCTIONS_EMULATOR_PORT = 5001;
 
 export function provideFirebase(settings: FirebaseSettings): EnvironmentProviders {
   const app = initializeApp(settings.options);
-  const auth = initializeAuth(app, { persistence: indexedDBLocalPersistence });
+  const auth = initializeAuth(app, {
+    persistence: [indexedDBLocalPersistence, browserLocalPersistence],
+  });
   const firestore = initializeFirestore(app, { ignoreUndefinedProperties: true });
   const storage = getStorage(app);
   const functions = getFunctions(app);

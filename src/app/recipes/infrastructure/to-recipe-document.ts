@@ -1,4 +1,5 @@
 import { serverTimestamp } from 'firebase/firestore';
+import { searchPrefixes } from '@shared/domain/search-terms';
 import { NewRecipe } from '../domain/new-recipe';
 import { AuthorDocument, NewRecipeDocument } from './recipe-document';
 
@@ -10,6 +11,7 @@ export function toRecipeDocument(
   return {
     kind: recipe.kind,
     title: recipe.title,
+    searchPrefixes: searchPrefixes([recipe.title, author.username, author.displayName]),
     note: recipe.note,
     ingredients: recipe.ingredients,
     steps: recipe.steps,

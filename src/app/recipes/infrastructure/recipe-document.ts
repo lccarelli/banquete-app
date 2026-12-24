@@ -16,6 +16,7 @@ export interface RecipeDocument extends RecipeBody {
   readonly commentCount: number;
   readonly removed: boolean;
   readonly editedAt?: Timestamp;
+  readonly searchPrefixes?: readonly string[];
 }
 
 export type NewRecipeDocument = Omit<RecipeDocument, 'publishedAt'> & {

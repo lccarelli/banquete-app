@@ -84,6 +84,11 @@ service cloud.firestore {
         && (urls.size() < 5 || isMyPhoto(recipeId, urls[4]));
     }
 
+    function isSearchIndex(data) {
+      return !('searchPrefixes' in data)
+        || (data.searchPrefixes is list && data.searchPrefixes.size() <= 200);
+    }
+
     function isAdmin() {
       return get(cookPath(request.auth.uid)).data.role == 'admin';
     }
@@ -95,7 +100,7 @@ service cloud.firestore {
     }
 
     function isNewRecipe(recipeId, recipe) {
-      let fields = ['kind', 'title', 'note', 'ingredients', 'steps', 'facts', 'photoUrls', 'publishedAt', 'author', 'likeCount', 'commentCount', 'removed'];
+      let fields = ['kind', 'title', 'searchPrefixes', 'note', 'ingredients', 'steps', 'facts', 'photoUrls', 'publishedAt', 'author', 'likeCount', 'commentCount', 'removed'];
       return recipe.keys().hasOnly(fields)
         && recipe.kind in ['recipe', 'tip', 'experience']
         && textUpTo(recipe.title, 55)
@@ -106,12 +111,14 @@ service cloud.firestore {
         && recipe.removed == false
         && isMeAsAuthor(recipe.author)
         && hasRecipeBody(recipe)
-        && hasMyPhotos(recipeId, recipe.photoUrls);
+        && hasMyPhotos(recipeId, recipe.photoUrls)
+        && isSearchIndex(recipe);
     }
 
     function isRecipeEdit(recipeId, before, after) {
       return before.author.id == request.auth.uid
-        && after.diff(before).affectedKeys().hasOnly(['kind', 'title', 'note', 'ingredients', 'steps', 'facts', 'photoUrls', 'editedAt'])
+        && after.diff(before).affectedKeys().hasOnly(['kind', 'title', 'searchPrefixes', 'note', 'ingredients', 'steps', 'facts', 'photoUrls', 'editedAt'])
+        && isSearchIndex(after)
         && after.editedAt == request.time
         && after.kind in ['recipe', 'tip', 'experience']
         && textUpTo(after.title, 55)
@@ -130,20 +137,22 @@ service cloud.firestore {
         && cook.displayName.trim().size() > 0
         && cook.displayName.size() <= 60
         && (!('bio' in cook) || (cook.bio is string && cook.bio.size() <= 160))
-        && (!('avatarUrl' in cook) || isMyAvatar(cook.avatarUrl));
+        && (!('avatarUrl' in cook) || isMyAvatar(cook.avatarUrl))
+        && isSearchIndex(cook);
     }
 
     match /cooks/{cookId} {
       allow read: if signedIn();
       allow create: if isSelf(cookId)
-        && request.resource.data.keys().hasOnly(['username', 'displayName', 'avatarUrl', 'role'])
+        && request.resource.data.keys().hasOnly(['username', 'displayName', 'avatarUrl', 'role', 'searchPrefixes'])
+        && isSearchIndex(request.resource.data)
         && request.resource.data.role == 'cook'
         && request.resource.data.displayName is string
         && request.resource.data.displayName.size() > 0
         && request.resource.data.displayName.size() <= 60
         && getAfter(usernamePath(request.resource.data.username)).data.cookId == cookId;
       allow update: if isSelf(cookId)
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'bio', 'avatarUrl'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'bio', 'avatarUrl', 'searchPrefixes'])
         && isProfileEdit(request.resource.data);
 
       match /saved/{recipeId} {

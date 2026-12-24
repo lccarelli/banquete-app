@@ -83,4 +83,48 @@
   .fila-tarjeta-titulo {
     @apply line-clamp-2 text-sm font-semibold;
   }
+
+  .buscador {
+    @apply flex min-h-12 items-center gap-2 rounded-full bg-secundario px-4 text-suave focus-within:ring-2 focus-within:ring-tinta/30;
+  }
+
+  .buscador-campo {
+    @apply min-w-0 flex-1 bg-transparent py-3 text-base text-tinta outline-none placeholder:text-suave [&::-webkit-search-cancel-button]:hidden;
+  }
+
+  .resultados {
+    @apply flex flex-col gap-2;
+  }
+
+  .resultados-lista {
+    @apply flex flex-col;
+  }
+
+  .resultado {
+    @apply -mx-2 flex min-h-14 items-center gap-3 rounded-2xl px-2 py-2 anillo-foco hover:bg-secundario/50;
+  }
+
+  .resultado-avatar {
+    @apply size-11 shrink-0 rounded-full bg-secundario object-cover;
+  }
+
+  .resultado-portada {
+    @apply block size-14 shrink-0 overflow-hidden rounded-xl object-cover;
+  }
+
+  .resultado-portada .portada-generica {
+    @apply aspect-auto size-full;
+  }
+
+  .resultado-texto {
+    @apply flex min-w-0 flex-col;
+  }
+
+  .resultado-titulo {
+    @apply truncate font-semibold;
+  }
+
+  .resultado-vos {
+    @apply font-normal text-suave;
+  }
 }
