@@ -1,0 +1,55 @@
+@layer components {
+  .filtros-rapidos {
+    @apply relative flex items-center;
+  }
+
+  .filtros-rapidos-pista {
+    @apply flex snap-x gap-6 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden;
+  }
+
+  .filtro-rapido {
+    @apply relative shrink-0 snap-start py-2 text-base font-medium whitespace-nowrap text-tinta anillo-foco after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:rounded-full after:bg-transparent hover:text-suave;
+  }
+
+  .filtro-rapido.activo {
+    @apply after:bg-tinta;
+  }
+
+  .filtros-rapidos-siguiente {
+    @apply absolute right-0 grid size-9 place-items-center rounded-full bg-hoja text-tinta shadow-hoja anillo-foco [&_svg]:-rotate-90;
+  }
+}
+
+@layer components {
+  .muro-encabezado {
+    @apply flex items-center justify-between gap-4;
+  }
+
+  .menu-orden {
+    @apply relative;
+  }
+
+  .menu-orden-boton {
+    @apply grid size-11 place-items-center rounded-full bg-marco text-tinta transition-colors anillo-foco hover:bg-linea;
+  }
+
+  .menu-orden-boton.abierto {
+    @apply bg-tinta text-papel;
+  }
+
+  .menu-orden-panel {
+    @apply absolute top-full right-0 z-30 mt-2 flex min-w-60 flex-col rounded-3xl bg-hoja/85 p-2 shadow-flota backdrop-blur-xl animate-[aparecer_150ms_ease-out];
+  }
+
+  .menu-orden-titulo {
+    @apply px-4 pt-2 pb-1 text-sm text-suave;
+  }
+
+  .menu-orden-opcion {
+    @apply flex items-center gap-3 rounded-2xl px-3 py-3 text-left text-base font-medium text-tinta anillo-foco hover:bg-marco;
+  }
+
+  .menu-orden-tilde {
+    @apply grid size-5 place-items-center;
+  }
+}

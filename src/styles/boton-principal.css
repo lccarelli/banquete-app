@@ -1,0 +1,123 @@
+@layer components {
+  .boton-principal {
+    @apply inline-flex min-h-11 items-center justify-center rounded-full bg-primario px-6 py-2.5 font-medium text-sobre-primario anillo-foco hover:bg-primario-fuerte disabled:opacity-50;
+  }
+
+  .boton-secundario {
+    @apply inline-flex min-h-11 items-center justify-center rounded-full bg-secundario px-6 py-2.5 font-medium text-secundario-tinta anillo-foco hover:bg-secundario/70 disabled:opacity-50;
+  }
+
+  .boton-peligro {
+    @apply inline-flex min-h-11 items-center justify-center rounded-full border border-error bg-transparent px-6 py-2.5 font-medium text-error anillo-foco hover:bg-error hover:text-hoja disabled:opacity-50;
+  }
+
+  .boton-icono {
+    @apply grid size-11 shrink-0 place-items-center rounded-full bg-secundario text-secundario-tinta anillo-foco hover:bg-secundario/70;
+  }
+
+  .boton-icono-editar {
+    @apply hover:bg-tinta hover:text-hoja focus-visible:bg-tinta focus-visible:text-hoja;
+  }
+
+  .boton-icono-peligro {
+    @apply bg-error/10 text-error hover:bg-error hover:text-hoja;
+  }
+
+  .titulo-detalle {
+    @apply flex flex-wrap items-start justify-between gap-3;
+  }
+
+  .titulo-detalle > .titulo {
+    @apply min-w-0 flex-1;
+  }
+
+  .acciones-detalle {
+    @apply ml-auto flex shrink-0 flex-wrap items-center justify-end gap-3;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full bg-secundario px-3 py-0.5 text-xs tracking-wide text-suave uppercase;
+  }
+
+  .chip.activo {
+    @apply bg-acento text-acento-tinta;
+  }
+
+  .barra {
+    @apply sticky top-0 z-30 flex items-center justify-between gap-3 bg-barra px-4 py-3 text-barra-tinta lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:w-20 lg:flex-col lg:justify-start lg:gap-6 lg:px-0 lg:py-5;
+  }
+
+  .enlace-marca {
+    @apply flex shrink-0 items-center rounded-xl anillo-foco;
+  }
+
+  .logo {
+    @apply size-9 shrink-0 rounded-lg md:size-12 md:rounded-xl;
+  }
+
+  .nombre-barra {
+    @apply sr-only;
+  }
+
+  .barra-nav {
+    @apply fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 mx-auto flex max-w-md items-stretch justify-around gap-0.5 rounded-full bg-hoja/90 p-1.5 text-tinta shadow-flota backdrop-blur-md lg:static lg:inset-auto lg:mx-0 lg:max-w-none lg:flex-col lg:items-center lg:justify-start lg:gap-2 lg:rounded-none lg:bg-transparent lg:p-0 lg:text-barra-tinta lg:shadow-none lg:backdrop-blur-none;
+  }
+
+  .item-nav {
+    @apply flex min-w-0 flex-1 flex-col items-center justify-center rounded-full px-0.5 py-3 text-center anillo-foco hover:bg-secundario/40 lg:size-12 lg:flex-none lg:justify-center lg:rounded-2xl lg:p-0 lg:hover:bg-hoja/40;
+  }
+
+  .item-nav.activo {
+    @apply bg-acento text-acento-tinta lg:bg-hoja lg:text-tinta;
+  }
+
+  .icono {
+    @apply size-5 shrink-0;
+  }
+
+  .avatar-nav {
+    @apply size-7 shrink-0 rounded-full border-2 border-transparent bg-hoja object-cover lg:size-9;
+  }
+
+  .item-nav.activo .avatar-nav {
+    @apply border-hoja;
+  }
+
+  @media (width < 64rem) {
+    .barra-nav {
+      @apply motion-safe:transition-transform motion-safe:duration-200;
+    }
+
+    .barra-nav.oculta {
+      @apply translate-y-[calc(100%+1.5rem+env(safe-area-inset-bottom))] focus-within:translate-y-0;
+    }
+  }
+
+  app-icono {
+    @apply contents;
+  }
+
+  .avatar {
+    @apply size-11 shrink-0 rounded-full object-cover;
+  }
+
+  .avatar-grande {
+    @apply size-24 shrink-0 rounded-full object-cover;
+  }
+
+  .dato {
+    @apply border-t border-linea/25 py-3;
+  }
+
+  .tabla {
+    @apply w-full text-left text-sm;
+  }
+
+  .tabla th {
+    @apply px-3 py-2 text-xs font-normal tracking-[0.16em] text-suave uppercase;
+  }
+
+  .tabla td {
+    @apply border-t border-linea/25 px-3 py-2;
+  }
+}

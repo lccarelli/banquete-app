@@ -2,10 +2,12 @@ import { Injectable, inject } from '@angular/core';
 import {
   createUserWithEmailAndPassword,
   deleteUser,
+  signInWithCustomToken,
   signInWithEmailAndPassword,
   signOut,
 } from 'firebase/auth';
-import { FIREBASE_AUTH } from '@shared/infrastructure/firebase';
+import { httpsCallable } from 'firebase/functions';
+import { FIREBASE_AUTH, FIREBASE_FUNCTIONS } from '@shared/infrastructure/firebase';
 import { AuthenticationGateway } from '../application/ports/authentication-gateway';
 import { Cook, CookProfile } from '../domain/cook';
 import { FirestoreCooks } from './firestore-cooks';
@@ -15,10 +17,16 @@ import { toDomainError } from './to-domain-error';
 export class FirebaseAuthenticationGateway implements AuthenticationGateway {
   private readonly auth = inject(FIREBASE_AUTH);
   private readonly cooks = inject(FirestoreCooks);
+  private readonly usernameSignIn = httpsCallable<
+    { username: string; password: string },
+    { token: string }
+  >(inject(FIREBASE_FUNCTIONS), 'signInWithUsername');
 
-  async signIn(email: string, password: string): Promise<Cook> {
+  async signIn(emailOrUsername: string, password: string): Promise<Cook> {
     try {
-      const { user } = await signInWithEmailAndPassword(this.auth, email, password);
+      const { user } = emailOrUsername.includes('@')
+        ? await signInWithEmailAndPassword(this.auth, emailOrUsername, password)
+        : await this.signInWithUsername(emailOrUsername, password);
       return await this.cooks.find(user.uid);
     } catch (error) {
       throw toDomainError(error);
@@ -35,6 +43,11 @@ export class FirebaseAuthenticationGateway implements AuthenticationGateway {
       await deleteUser(user);
       throw error;
     }
+  }
+
+  private async signInWithUsername(username: string, password: string) {
+    const { data } = await this.usernameSignIn({ username, password });
+    return signInWithCustomToken(this.auth, data.token);
   }
 
   signOut(): Promise<void> {

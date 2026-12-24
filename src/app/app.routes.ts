@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { guestGuard } from '@identity/presentation/guest.guard';
 import { sessionGuard } from '@identity/presentation/session.guard';
-import { Tabs } from './shell/tabs';
+import { Layout } from './shell/layout';
 
 export const routes: Routes = [
   {
@@ -16,26 +16,59 @@ export const routes: Routes = [
   },
   {
     path: '',
-    component: Tabs,
+    component: Layout,
     canActivate: [sessionGuard],
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'recipes' },
       {
+        path: 'recipes',
+        loadComponent: () => import('@recipes/presentation/feed.page').then((m) => m.FeedPage),
+      },
+      {
+        path: 'explore',
+        loadComponent: () => import('./shell/explore.page').then((m) => m.ExplorePage),
+      },
+      {
+        path: 'recipes/new',
+        loadComponent: () =>
+          import('@recipes/presentation/publish-recipe.page').then((m) => m.PublishRecipePage),
+      },
+      {
         path: 'recipes/cook/:username',
         loadComponent: () => import('./shell/cook.page').then((m) => m.CookPage),
+      },
+      {
+        path: 'recipes/:recipeId/edit',
+        loadComponent: () =>
+          import('@recipes/presentation/edit-recipe.page').then((m) => m.EditRecipePage),
       },
       {
         path: 'recipes/:recipeId',
         loadComponent: () => import('./shell/recipe.page').then((m) => m.RecipePage),
       },
       {
-        path: 'recipes',
-        loadChildren: () =>
-          import('@recipes/presentation/recipes.routes').then((m) => m.recipesRoutes),
+        path: 'account',
+        loadComponent: () => import('./shell/my-profile.page').then((m) => m.MyProfilePage),
       },
       {
-        path: 'account',
-        loadComponent: () => import('./shell/my-recipe-book.page').then((m) => m.MyRecipeBookPage),
+        path: 'account/edit',
+        loadComponent: () =>
+          import('@identity/presentation/edit-profile.page').then((m) => m.EditProfilePage),
+      },
+      {
+        path: 'account/recipes',
+        data: { shelf: 'mine' },
+        loadComponent: () => import('./shell/recipe-shelf.page').then((m) => m.RecipeShelfPage),
+      },
+      {
+        path: 'account/saved',
+        data: { shelf: 'saved' },
+        loadComponent: () => import('./shell/recipe-shelf.page').then((m) => m.RecipeShelfPage),
+      },
+      {
+        path: 'account/shared',
+        loadComponent: () =>
+          import('@recipes/presentation/shared-recipes.page').then((m) => m.SharedRecipesPage),
       },
     ],
   },

@@ -1,22 +1,25 @@
+@if (errorMessage(); as message) {
+  <app-notice title="No se pudo abrir el perfil" (closed)="errorMessage.set(null)">{{
+    message
+  }}</app-notice>
+}
+
 @if (profile(); as cook) {
-  <header class="profile">
-    <ion-avatar>
-      <img [src]="cook.avatarUrl ?? 'avatar.svg'" [alt]="cook.displayName" />
-    </ion-avatar>
-    <h1>{{ cook.displayName }}</h1>
-    <p class="username">&#64;{{ cook.username }}</p>
-    @if (cook.bio) {
-      <p class="bio">{{ cook.bio }}</p>
-    }
-    @if (mine()) {
-      <div class="actions">
-        <ion-button size="small" (click)="edit()">Editar perfil</ion-button>
-        <ion-button fill="outline" size="small" color="medium" (click)="leave()">Salir</ion-button>
+  <header class="perfil-cabecera">
+    <div class="perfil-resumen">
+      <img
+        class="avatar-grande"
+        [src]="cook.avatarUrl ?? 'avatar.svg'"
+        [alt]="'Foto de ' + cook.username"
+      />
+      <div class="min-w-0">
+        <h1 class="titulo">{{ cook.displayName }}</h1>
+        <p class="texto-suave">&#64;{{ cook.username }}</p>
       </div>
-    }
+    </div>
   </header>
-} @else if (errorMessage(); as message) {
-  <p class="state">{{ message }}</p>
-} @else {
-  <p class="state"><ion-spinner name="dots" /></p>
+
+  @if (cook.bio) {
+    <p class="nota whitespace-pre-line">{{ cook.bio }}</p>
+  }
 }

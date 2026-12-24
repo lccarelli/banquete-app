@@ -1,5 +1,6 @@
 import { FieldValue, Timestamp } from 'firebase/firestore';
 import { RecipeBody } from '../domain/recipe-body';
+import { StepDocument, StepPhotoFields } from './step-photo-documents';
 
 export interface AuthorDocument {
   readonly id: string;
@@ -8,13 +9,16 @@ export interface AuthorDocument {
   readonly avatarUrl?: string;
 }
 
-export interface RecipeDocument extends RecipeBody {
+export interface RecipeDocument extends Omit<RecipeBody, 'steps'>, StepPhotoFields {
+  readonly steps: readonly StepDocument[];
   readonly photoUrls: readonly string[];
   readonly publishedAt: Timestamp;
   readonly author: AuthorDocument;
   readonly likeCount: number;
   readonly commentCount: number;
   readonly removed: boolean;
+  readonly editedAt?: Timestamp;
+  readonly searchPrefixes?: readonly string[];
 }
 
 export type NewRecipeDocument = Omit<RecipeDocument, 'publishedAt'> & {

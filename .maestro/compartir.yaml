@@ -1,0 +1,29 @@
+appId: com.trantor.banquete
+name: Compartir una receta
+---
+- launchApp
+- extendedWaitUntil:
+    visible: 'Tarta de acelga'
+    timeout: 20000
+- tapOn:
+    text: 'Compartir'
+    index: 0
+- extendedWaitUntil:
+    visible: 'Compartir con…'
+    timeout: 10000
+- tapOn: 'Buscar personas'
+- inputText: 'ana'
+- extendedWaitUntil:
+    visible: '.*Agregar.*'
+    timeout: 30000
+- tapOn: '.*Agregar.*'
+- extendedWaitUntil:
+    visible: '.*Elegidas \(1/20\).*'
+    timeout: 10000
+- tapOn: 'Compartir \(1\)'
+- extendedWaitUntil:
+    visible: 'Compartida con 1 persona.'
+    timeout: 10000
+- takeScreenshot: 11-compartida
+- tapOn: 'Listo'
+- assertNotVisible: 'Compartir con…'

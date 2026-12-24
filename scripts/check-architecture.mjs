@@ -11,6 +11,7 @@ const ALIASES = {
   '@identity/': join(APP, 'identity'),
   '@recipes/': join(APP, 'recipes'),
   '@comments/': join(APP, 'comments'),
+  '@notifications/': join(APP, 'notifications'),
   '@environments/': join(ROOT, 'src', 'environments'),
 };
 
@@ -96,6 +97,7 @@ const COMMENT_PATTERNS = {
   '.ts': /^\s*(\/\/|\/\*|\*)/,
   '.mjs': /^\s*(\/\/|\/\*|\*)/,
   '.scss': /^\s*(\/\/|\/\*|\*)/,
+  '.css': /^\s*(\/\/|\/\*|\*)/,
   '.html': /<!--/,
 };
 

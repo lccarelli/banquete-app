@@ -1,9 +1,35 @@
 import { PublishRecipeCommand } from '../application/publish-recipe.command';
 import { NewRecipe } from '../domain/new-recipe';
 import { hasFacts } from '../domain/recipe-facts';
-import { PublishRecipeForm, newIngredientForm, newStepForm } from './publish-recipe.form';
+import { PreparationStep } from '../domain/preparation-step';
+import { newPhotoContents, storedPhotoUrls, toSelectedPhoto, toStoredPhoto } from './photo-picker';
+import {
+  PublishRecipeForm,
+  StepValue,
+  newIngredientForm,
+  newStepForm,
+} from './publish-recipe.form';
 
 const optional = (value: number | null): number | undefined => value ?? undefined;
+
+const isFilledStep = (step: StepValue): boolean =>
+  step.title.trim() !== '' || step.text.trim() !== '' || step.photos.length > 0;
+
+const toStep = ({ title, text, photos }: StepValue): PreparationStep => ({
+  title,
+  text,
+  photoUrls: storedPhotoUrls(photos),
+  newPhotos: newPhotoContents(photos),
+});
+
+const toStepValue = (step: PreparationStep): StepValue => ({
+  title: step.title ?? '',
+  text: step.text,
+  photos: [
+    ...(step.photoUrls ?? []).map(toStoredPhoto),
+    ...(step.newPhotos ?? []).map(toSelectedPhoto),
+  ],
+});
 
 export function toRecipeDraft(form: PublishRecipeForm, photos: readonly Blob[]): NewRecipe {
   const { kind, title, note, ingredients, steps, facts } = form.getRawValue();
@@ -14,7 +40,7 @@ export function toRecipeDraft(form: PublishRecipeForm, photos: readonly Blob[]):
     ingredients: ingredients
       .filter((ingredient) => ingredient.name.trim() !== '' || ingredient.quantity !== null)
       .map((ingredient) => ({ ...ingredient, quantity: optional(ingredient.quantity) })),
-    steps: steps.filter((step) => step.title.trim() !== '' || step.text.trim() !== ''),
+    steps: steps.filter(isFilledStep).map(toStep),
     facts: {
       yield:
         facts.yieldAmount === null ? undefined : { amount: facts.yieldAmount, per: facts.yieldPer },
@@ -49,9 +75,7 @@ export function restoreRecipeDraft(form: PublishRecipeForm, draft: NewRecipe): v
     ingredients.push(newIngredientForm({ ...ingredient, quantity: ingredient.quantity ?? null })),
   );
   steps.clear();
-  draft.steps.forEach((step) =>
-    steps.push(newStepForm({ title: step.title ?? '', text: step.text })),
-  );
+  draft.steps.forEach((step) => steps.push(newStepForm(toStepValue(step))));
   if (ingredients.length === 0) {
     ingredients.push(newIngredientForm());
   }

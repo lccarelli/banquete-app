@@ -1,31 +1,74 @@
-<section class="photos">
-  @for (photo of photos(); track photo.previewUrl; let first = $first) {
-    <figure>
-      <img [src]="photo.previewUrl" alt="Foto elegida" />
-      @if (first) {
-        <figcaption>Portada</figcaption>
+<div class="portada">
+  <span class="etiqueta">Foto de portada (opcional)</span>
+  @if (photos()[0]; as cover) {
+    <img class="portada-vista" [src]="cover.previewUrl" alt="Vista previa de la portada" />
+    @if (photos().length > 1) {
+      <div class="paso-foto">
+        @for (photo of photos().slice(1); track photo.previewUrl; let n = $index) {
+          <span class="paso-foto-item">
+            <img
+              class="paso-foto-vista"
+              [src]="photo.previewUrl"
+              [alt]="'Foto ' + (n + 2) + ' elegida'"
+            />
+            <button
+              type="button"
+              class="paso-foto-quitar"
+              [attr.aria-label]="'Quitar la foto ' + (n + 2)"
+              (click)="remove(photo)"
+            >
+              <app-icon name="close" [small]="true" />
+            </button>
+          </span>
+        }
+      </div>
+    }
+    <div class="acciones">
+      @if (photos().length < maxPhotos) {
+        <label class="paso-foto-boton">
+          Agregar otra foto
+          <input
+            #more
+            class="archivo-oculto"
+            type="file"
+            accept="image/*"
+            multiple
+            aria-label="Agregar otra foto"
+            (change)="add(more)"
+          />
+        </label>
       }
-      <ion-button
-        class="remove"
-        fill="clear"
-        size="small"
-        aria-label="Quitar foto"
-        (click)="remove(photo)"
+      <button type="button" class="boton-secundario" (click)="remove(cover)">Quitar foto</button>
+    </div>
+  } @else {
+    <label class="portada-vacia">
+      <svg
+        class="icono-grande"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
       >
-        <ion-icon slot="icon-only" name="close-circle" />
-      </ion-button>
-    </figure>
-  }
-  @if (photos().length < maxPhotos) {
-    <label class="add">
-      @if (preparing()) {
-        <ion-spinner name="dots" />
-      } @else {
-        <ion-icon name="camera-outline" />
-        <span>{{ photos().length === 0 ? 'Sumar fotos' : 'Otra foto' }}</span>
-      }
-      <input #picker type="file" accept="image/*" multiple (change)="add(picker)" />
+        <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
+        <circle cx="12" cy="13" r="3.5" />
+      </svg>
+      <span class="portada-texto">Elegir foto de portada</span>
+      <span class="meta">JPG, PNG, WEBP o GIF. Las fotos grandes se reducen solas</span>
+      <input
+        #first
+        class="archivo-oculto"
+        type="file"
+        accept="image/*"
+        multiple
+        aria-label="Elegir foto de portada"
+        (change)="add(first)"
+      />
     </label>
   }
-</section>
-<p class="hint">Hasta {{ maxPhotos }} fotos tuyas. La primera es la portada.</p>
+  @if (preparing()) {
+    <p class="meta" role="status">Preparando la foto…</p>
+  }
+</div>

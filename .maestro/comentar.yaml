@@ -1,0 +1,34 @@
+appId: com.trantor.banquete
+name: Comentar una receta
+---
+- launchApp
+- extendedWaitUntil:
+    visible: 'Tarta de acelga'
+    timeout: 20000
+- tapOn: 'Tarta de acelga'
+- extendedWaitUntil:
+    visible: 'Ingredientes'
+    timeout: 20000
+- tapOn: 'Comentarios.*'
+- tapOn: '.*Escribí el primer comentario.*'
+- extendedWaitUntil:
+    visible: '.*felicitá a quien la publicó.*'
+    timeout: 20000
+- tapOn: 'Tu comentario'
+- inputText: 'La hice el domingo'
+- tapOn:
+    text: 'Ahora no'
+    optional: true
+- tapOn: 'Me encanta.*'
+- tapOn: 'Comentar'
+- extendedWaitUntil:
+    visible: '.*La hice el domingo Me encanta.*'
+    timeout: 20000
+- takeScreenshot: 05-comentario
+- tapOn: 'Cerrar comentarios'
+- extendedWaitUntil:
+    notVisible: 'Cerrar comentarios'
+    timeout: 10000
+- scrollUntilVisible:
+    element: '.*La hice el domingo.*'
+- takeScreenshot: 05b-comentarios-solapa

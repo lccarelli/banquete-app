@@ -1,0 +1,18 @@
+appId: com.trantor.banquete
+name: Guardar una receta
+---
+- launchApp
+- extendedWaitUntil:
+    visible: 'Tarta de acelga'
+    timeout: 20000
+- tapOn:
+    text: 'Guardar receta'
+    index: 0
+- extendedWaitUntil:
+    visible: 'Quitar de guardadas'
+    timeout: 10000
+- tapOn: 'Guardadas'
+- extendedWaitUntil:
+    visible: 'Tarta de acelga'
+    timeout: 20000
+- takeScreenshot: 06-guardadas

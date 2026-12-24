@@ -1,0 +1,19 @@
+appId: com.trantor.banquete
+name: Explorar
+---
+- launchApp
+- extendedWaitUntil:
+    visible: 'Explorar'
+    timeout: 20000
+- tapOn: 'Explorar'
+- extendedWaitUntil:
+    visible: 'Tips de cocina'
+    timeout: 20000
+- takeScreenshot: 08-explorar
+- tapOn:
+    text: 'Ver todo'
+    index: 0
+- extendedWaitUntil:
+    visible: 'Cebolla sin lágrimas'
+    timeout: 20000
+- assertNotVisible: 'Tarta de acelga'

@@ -1,3 +1,4 @@
+import { toSelectedPhoto, toStoredPhoto } from './photo-picker';
 import { newPublishRecipeForm } from './publish-recipe.form';
 import {
   isBlankDraft,
@@ -67,5 +68,36 @@ describe('recipe drafts', () => {
   it('recognizes an untouched form as a blank draft', () => {
     expect(isBlankDraft(toRecipeDraft(newPublishRecipeForm(), []))).toBe(true);
     expect(isBlankDraft(toRecipeDraft(newPublishRecipeForm(), [new Blob()]))).toBe(false);
+  });
+
+  it('keeps the photos of every step, stored and new', () => {
+    const photo = new Blob(['foto'], { type: 'image/jpeg' });
+    const written = newPublishRecipeForm();
+    written.patchValue({ title: 'Empanadas', note: 'Cortadas a cuchillo' });
+    written.controls.steps.at(0).patchValue({
+      text: 'Picar la carne',
+      photos: [toStoredPhoto('https://fotos.test/carne.jpg'), toSelectedPhoto(photo)],
+    });
+    const draft = toRecipeDraft(written, []);
+
+    const restored = newPublishRecipeForm();
+    restoreRecipeDraft(restored, draft);
+
+    expect(draft.steps).toEqual([
+      {
+        title: '',
+        text: 'Picar la carne',
+        photoUrls: ['https://fotos.test/carne.jpg'],
+        newPhotos: [photo],
+      },
+    ]);
+    expect(toRecipeDraft(restored, [])).toEqual(draft);
+  });
+
+  it('keeps a step that only has photos so the cook is asked for its text', () => {
+    const form = newPublishRecipeForm();
+    form.controls.steps.at(0).patchValue({ photos: [toStoredPhoto('https://fotos.test/a.jpg')] });
+
+    expect(toRecipeDraft(form, []).steps).toHaveLength(1);
   });
 });

@@ -44,6 +44,11 @@ firebase-debug.log
 firestore-debug.log
 ui-debug.log
 
+/e2e
+
+/functions/node_modules
+/functions/lib
+
 /banquete-app-*.json
 /banquete-preview-*.json
 *-firebase-adminsdk-*.json

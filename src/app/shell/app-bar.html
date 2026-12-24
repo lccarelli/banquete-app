@@ -1,0 +1,75 @@
+<header class="barra">
+  <a class="enlace-marca" routerLink="/recipes" aria-label="Banquete, inicio">
+    <img class="logo" src="favicon.png" alt="" width="44" height="44" />
+  </a>
+
+  <nav class="barra-nav" [class.oculta]="!scroll.showBars()">
+    <a
+      class="item-nav"
+      routerLink="/recipes"
+      title="Inicio"
+      routerLinkActive="activo"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      <svg
+        class="icono"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M4 11l8-7 8 7v9H4v-9z" />
+        <path d="M10 20v-6h4v6" />
+      </svg>
+      <span class="etiqueta-nav">Inicio</span>
+    </a>
+    <a class="item-nav" routerLink="/explore" title="Explorar" routerLinkActive="activo">
+      <app-icon name="search" />
+      <span class="etiqueta-nav">Explorar</span>
+    </a>
+    <a class="item-nav" routerLink="/account/saved" title="Guardadas" routerLinkActive="activo">
+      <app-icon name="bookmark" />
+      <span class="etiqueta-nav">Guardadas</span>
+    </a>
+    <a
+      class="item-nav"
+      routerLink="/account"
+      title="Mi perfil"
+      routerLinkActive="activo"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      <img
+        class="avatar-nav"
+        [src]="cook()?.avatarUrl ?? 'avatar.svg'"
+        [alt]="'Foto de ' + cook()?.username"
+      />
+      <span class="etiqueta-nav">Mi perfil</span>
+    </a>
+  </nav>
+
+  <div class="barra-utiles">
+    @if (cook(); as me) {
+      <span class="nombre-barra">&#64;{{ me.username }}</span>
+    }
+    <app-notifications-bell />
+    <button type="button" class="boton-salir" (click)="leave()">
+      <svg
+        class="icono"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4" />
+        <path d="M15 8l4 4-4 4M19 12H9" />
+      </svg>
+      <span class="texto-oculto">Salir</span>
+    </button>
+  </div>
+</header>

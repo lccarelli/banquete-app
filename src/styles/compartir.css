@@ -1,0 +1,21 @@
+@layer components {
+  .dialogo-compartir {
+    @apply m-auto max-h-[85dvh] w-[calc(100%-2rem)] overflow-y-auto border-0;
+  }
+
+  .dialogo-compartir::backdrop {
+    background: color-mix(in oklab, var(--color-tinta) 50%, transparent);
+  }
+
+  .pin-acciones app-share-button {
+    @apply ml-auto;
+  }
+
+  .pin-acciones app-share-button .icono-chico {
+    @apply size-[11px];
+  }
+
+  .detalle-acciones app-share-button .icono {
+    @apply size-[13px];
+  }
+}

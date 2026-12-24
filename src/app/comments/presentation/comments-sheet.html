@@ -1,0 +1,70 @@
+<dialog
+  #dialog
+  class="hoja-comentarios"
+  aria-labelledby="titulo-hoja-comentarios"
+  (close)="closed.emit()"
+>
+  <header class="hoja-cabecera">
+    <button
+      type="button"
+      class="boton-mini-icono"
+      aria-label="Cerrar comentarios"
+      (click)="close()"
+    >
+      <app-icon name="close" />
+    </button>
+    <h2 class="hoja-titulo" id="titulo-hoja-comentarios" tabindex="-1" autofocus>
+      Comentarios
+      @if (store.total()) {
+        <span class="hoja-total">{{ store.total() }}</span>
+      }
+    </h2>
+  </header>
+
+  <div class="hoja-cuerpo">
+    @if (store.loadFailed()) {
+      <p class="mensaje-error" role="alert">No se pudieron cargar los comentarios</p>
+      <button type="button" class="enlace self-start" (click)="store.loadMore()">Reintentar</button>
+    }
+
+    @if (store.comments().length) {
+      <ul class="lista-comentarios">
+        @for (comment of store.comments(); track comment.id) {
+          <li class="comentario">
+            <app-comment-item
+              [comment]="comment"
+              [mine]="store.isMine(comment)"
+              (edited)="store.replace($event)"
+            />
+          </li>
+        }
+      </ul>
+    } @else if (!store.loading() && !store.loadFailed()) {
+      <p class="hoja-vacia">
+        Contá cómo te salió, hacé una pregunta o felicitá a quien la publicó.
+      </p>
+    }
+
+    @if (store.hasMore() && !store.loading()) {
+      <button type="button" class="enlace self-center" (click)="store.loadMore()">
+        Ver más comentarios
+      </button>
+    }
+  </div>
+
+  <footer class="hoja-pie">
+    @if (store.writing.errorMessage(); as message) {
+      <app-notice
+        title="No se pudo publicar el comentario"
+        (closed)="store.writing.errorMessage.set(null)"
+        >{{ message }}</app-notice
+      >
+    }
+    <app-comment-composer
+      [myAvatarUrl]="myAvatarUrl()"
+      [placeholder]="
+        store.comments().length ? 'Agregá un comentario' : 'Escribí el primer comentario'
+      "
+    />
+  </footer>
+</dialog>

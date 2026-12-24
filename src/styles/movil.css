@@ -1,0 +1,93 @@
+@layer components {
+  .barra {
+    @apply pt-[calc(0.75rem+env(safe-area-inset-top))] lg:pt-5;
+  }
+
+  .cerrar-detalle {
+    @apply top-[calc(1rem+env(safe-area-inset-top))];
+  }
+
+  .ultima,
+  .pin-contenedor,
+  .tablero {
+    transform: translateZ(0);
+  }
+}
+
+@layer base {
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer base {
+  @media (width < 64rem) {
+    :root {
+      --font-weight-black: 700;
+      --text-5xl: 2.125rem;
+      --text-4xl: 1.875rem;
+      --text-3xl: 1.625rem;
+      --text-2xl: 1.3125rem;
+      --text-xl: 1.125rem;
+      --text-lg: 1rem;
+      --text-base: 0.9375rem;
+      --text-sm: 0.8125rem;
+      --text-xs--line-height: 1.3;
+      --text-sm--line-height: 1.35;
+      --text-base--line-height: 1.4;
+      --text-lg--line-height: 1.35;
+      --text-xl--line-height: 1.3;
+      --text-2xl--line-height: 1.2;
+      --text-3xl--line-height: 1.15;
+      --leading-tight: 1.15;
+      --leading-snug: 1.3;
+      --leading-normal: 1.4;
+      --leading-relaxed: 1.45;
+    }
+
+    body {
+      font-weight: 300;
+      font-size: 0.9375rem;
+      line-height: 1.4;
+    }
+  }
+}
+
+@layer components {
+  @media (width < 64rem) {
+    .home {
+      @apply gap-5;
+    }
+
+    .perfil-cabecera {
+      @apply gap-y-3 pt-0;
+    }
+
+    .home-barra .pestana {
+      @apply my-0;
+    }
+
+    .tableros {
+      @apply gap-x-3 gap-y-5;
+    }
+
+    .tablero-titulo {
+      @apply mt-1 text-lg;
+    }
+  }
+}
+
+@media (width < 64rem) {
+  input,
+  textarea,
+  select {
+    font-size: 1rem;
+  }
+}
+
+@layer base {
+  html:has(dialog[open]) {
+    @apply overflow-hidden overscroll-none;
+  }
+}

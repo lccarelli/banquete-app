@@ -18,15 +18,17 @@ import {
 } from 'firebase/firestore';
 import { FIREBASE_AUTH, FIRESTORE } from '@shared/infrastructure/firebase';
 import { readSignedInAuthor } from '@shared/infrastructure/signed-in-author';
+import { FeedFilter } from '../domain/feed-filter';
 import { FeedOrder } from '../domain/feed-order';
 import { NewRecipe } from '../domain/new-recipe';
 import { Recipe, RecipeId } from '../domain/recipe';
 import { FeedCursor, RecipePage } from '../domain/recipe-page';
+import { RecipeEdit } from '../domain/recipe-edit';
 import { RecipeRepository } from '../domain/recipe-repository';
 import { RecipePhotoStorage } from './recipe-photo-storage';
 import { FirestoreRecipeReader } from './firestore-recipe-reader';
 import { RecipeDocument } from './recipe-document';
-import { toRecipeDocument } from './to-recipe-document';
+import { toRecipeDocument, toRecipeEditDocument } from './to-recipe-document';
 
 const PAGE_SIZE = 10;
 
@@ -42,8 +44,9 @@ export class FirestoreRecipeRepository implements RecipeRepository {
   private readonly photoStorage = inject(RecipePhotoStorage);
   private readonly reader = inject(FirestoreRecipeReader);
 
-  findFeedPage(order: FeedOrder, after: FeedCursor | null): Promise<RecipePage> {
-    return this.findPage([orderBy(SORT_FIELDS[order], 'desc')], after);
+  findFeedPage(filter: FeedFilter, after: FeedCursor | null): Promise<RecipePage> {
+    const byKind = filter.kind ? [where('kind', '==', filter.kind)] : [];
+    return this.findPage([...byKind, orderBy(SORT_FIELDS[filter.order], 'desc')], after);
   }
 
   findByAuthor(username: string, after: FeedCursor | null): Promise<RecipePage> {
@@ -78,9 +81,25 @@ export class FirestoreRecipeRepository implements RecipeRepository {
   async publish(recipe: NewRecipe): Promise<RecipeId> {
     const author = await readSignedInAuthor(this.firestore, this.auth);
     const reference = doc(collection(this.firestore, 'recipes'));
-    const photoUrls = await this.photoStorage.upload(author.id, reference.id, recipe.photos);
-    await setDoc(reference, toRecipeDocument(recipe, author, photoUrls));
+    const [cover, steps] = await Promise.all([
+      this.photoStorage.upload(author.id, reference.id, recipe.photos),
+      this.photoStorage.uploadStepPhotos(author.id, reference.id, recipe.steps),
+    ]);
+    await setDoc(reference, toRecipeDocument(recipe, author, { cover, steps }));
     return reference.id as RecipeId;
+  }
+
+  async edit(id: RecipeId, edit: RecipeEdit): Promise<void> {
+    const author = await readSignedInAuthor(this.firestore, this.auth);
+    const [added, steps] = await Promise.all([
+      this.photoStorage.upload(author.id, id, edit.newPhotos),
+      this.photoStorage.uploadStepPhotos(author.id, id, edit.steps),
+    ]);
+    const cover = [...edit.keptPhotoUrls, ...added];
+    await updateDoc(
+      doc(this.firestore, 'recipes', id),
+      toRecipeEditDocument(edit, author, { cover, steps }),
+    );
   }
 
   async remove(id: RecipeId): Promise<void> {

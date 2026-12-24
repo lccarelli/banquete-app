@@ -1,0 +1,29 @@
+<section class="pagina pagina-publicacion">
+  <a class="enlace" [routerLink]="['/recipes', recipeId()]" [replaceUrl]="true">← Volver</a>
+  <h1 class="titulo">Editar publicación</h1>
+
+  @if (loadError(); as message) {
+    <app-notice title="No se pudo abrir la publicación" (closed)="loadError.set(null)">{{
+      message
+    }}</app-notice>
+  }
+
+  @if (submission.errorMessage(); as message) {
+    <app-notice
+      title="No se pudieron guardar los cambios"
+      (closed)="submission.errorMessage.set(null)"
+      >{{ message }}</app-notice
+    >
+  }
+
+  @if (recipe(); as current) {
+    <app-recipe-form
+      [form]="form"
+      [(photos)]="photos"
+      [submitting]="submission.submitting()"
+      submitLabel="Guardar cambios"
+      submittingLabel="Guardando…"
+      (submitted)="submit(current)"
+    />
+  }
+</section>

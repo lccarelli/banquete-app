@@ -27,12 +27,16 @@ Corre el chequeo de arquitectura, los tests de la app, los tests de las reglas d
 
 ## Dispositivos
 
+Instalación única en macOS: Xcode, Java 21, `brew install --cask android-commandlinetools`, `brew install mobile-dev-inc/tap/maestro`, el SDK de Android en `~/Library/Android/sdk` y un emulador llamado `banquete`.
+
 ```bash
-npm run build
-npx cap sync
-npx cap open android
-npx cap open ios
+npm run movil
+npm run e2e:movil
 ```
+
+`npm run movil` levanta los emuladores de Firebase con datos de prueba, compila la app y la abre en el simulador de iPhone y en el emulador de Android. Con `-- ios` o `-- android` abre uno solo. `BANQUETE_IOS_DEVICE` y `BANQUETE_AVD` eligen otro dispositivo.
+
+`npm run e2e:movil` reinicia los datos y corre los flujos de `.maestro` en cada dispositivo abierto. Las capturas y el reporte quedan en `e2e/`. En cada PR, el workflow E2E móvil corre lo mismo en GitHub y sube las capturas como artefacto.
 
 ## Arquitectura
 

@@ -1,13 +1,14 @@
 import { Likes } from '../domain/likes';
 import { Recipe, RecipeId } from '../domain/recipe';
+import { RecipeKind } from '../domain/recipe-kind';
 
 export function aRecipe(
-  overrides: { id?: string; likes?: Likes; savedByMe?: boolean } = {},
+  overrides: { id?: string; kind?: RecipeKind; likes?: Likes; savedByMe?: boolean } = {},
 ): Recipe {
   return new Recipe(
     (overrides.id ?? 'recipe-1') as RecipeId,
     {
-      kind: 'recipe',
+      kind: overrides.kind ?? 'recipe',
       title: 'Tarta de acelga',
       note: 'La de mi abuela',
       ingredients: [],

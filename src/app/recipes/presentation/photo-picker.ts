@@ -1,12 +1,10 @@
+import { Icon } from '@shared/presentation/icon';
 import { Component, DestroyRef, inject, model, signal } from '@angular/core';
-import { IonButton, IonIcon, IonSpinner } from '@ionic/angular';
-import { addIcons } from 'ionicons';
-import { cameraOutline, closeCircle } from 'ionicons/icons';
 import { MAX_PHOTOS } from '../domain/recipe-photos';
 import { shrinkPhoto } from '@shared/presentation/shrink-photo';
 
 export interface SelectedPhoto {
-  readonly content: Blob;
+  readonly content?: Blob;
   readonly previewUrl: string;
 }
 
@@ -15,11 +13,31 @@ export const toSelectedPhoto = (content: Blob): SelectedPhoto => ({
   previewUrl: URL.createObjectURL(content),
 });
 
+export const toStoredPhoto = (url: string): SelectedPhoto => ({ previewUrl: url });
+
+export const newPhotoContents = (photos: readonly SelectedPhoto[]): Blob[] =>
+  photos.flatMap((photo) => (photo.content ? [photo.content] : []));
+
+export const storedPhotoUrls = (photos: readonly SelectedPhoto[]): string[] =>
+  photos.filter((photo) => !photo.content).map((photo) => photo.previewUrl);
+
+export const release = (photo: SelectedPhoto): void => {
+  if (photo.content) {
+    URL.revokeObjectURL(photo.previewUrl);
+  }
+};
+
+export async function pickPhotos(input: HTMLInputElement, room: number): Promise<SelectedPhoto[]> {
+  const files = Array.from(input.files ?? []).slice(0, room);
+  input.value = '';
+  const shrunk = await Promise.all(files.map((file) => shrinkPhoto(file)));
+  return shrunk.map(toSelectedPhoto);
+}
+
 @Component({
   selector: 'app-photo-picker',
-  imports: [IonButton, IonIcon, IonSpinner],
+  imports: [Icon],
   templateUrl: './photo-picker.html',
-  styleUrl: './photo-picker.scss',
 })
 export class PhotoPicker {
   readonly photos = model<readonly SelectedPhoto[]>([]);
@@ -28,24 +46,18 @@ export class PhotoPicker {
   protected readonly preparing = signal(false);
 
   constructor() {
-    addIcons({ cameraOutline, closeCircle });
-    inject(DestroyRef).onDestroy(() =>
-      this.photos().forEach((photo) => URL.revokeObjectURL(photo.previewUrl)),
-    );
+    inject(DestroyRef).onDestroy(() => this.photos().forEach(release));
   }
 
   protected async add(input: HTMLInputElement): Promise<void> {
-    const room = MAX_PHOTOS - this.photos().length;
-    const files = Array.from(input.files ?? []).slice(0, room);
-    input.value = '';
     this.preparing.set(true);
-    const shrunk = await Promise.all(files.map((file) => shrinkPhoto(file)));
+    const picked = await pickPhotos(input, MAX_PHOTOS - this.photos().length);
     this.preparing.set(false);
-    this.photos.update((photos) => [...photos, ...shrunk.map(toSelectedPhoto)]);
+    this.photos.update((photos) => [...photos, ...picked]);
   }
 
   protected remove(removed: SelectedPhoto): void {
-    URL.revokeObjectURL(removed.previewUrl);
+    release(removed);
     this.photos.update((photos) => photos.filter((photo) => photo !== removed));
   }
 }

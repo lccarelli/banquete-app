@@ -1,48 +1,84 @@
-<ion-list lines="full" [formGroup]="facts()">
-  <ion-list-header><ion-label>Ficha</ion-label></ion-list-header>
-  <ion-item>
-    <div class="row">
-      <ion-input
-        class="name"
-        formControlName="yieldAmount"
-        type="number"
-        inputmode="numeric"
-        label="Rinde"
-        placeholder="Opcional"
-        errorText="De 1 a 100"
-      />
-      <ion-select class="unit" formControlName="yieldPer" aria-label="Rinde en" interface="popover">
-        <ion-select-option value="servings">{{ yieldLabels.servings }}</ion-select-option>
-        <ion-select-option value="units">{{ yieldLabels.units }}</ion-select-option>
-      </ion-select>
+<fieldset class="seccion-ficha" [formGroup]="facts()">
+  <legend class="etiqueta">Ficha</legend>
+  <div class="ficha-campos">
+    <div class="ficha-fila">
+      <label class="ficha-etiqueta" for="ficha-porciones">¿Qué rinde la receta?</label>
+      <div class="ficha-valor">
+        <input
+          class="campo ficha-numero"
+          id="ficha-porciones"
+          type="number"
+          inputmode="numeric"
+          [attr.aria-label]="yieldTitles[facts().controls.yieldPer.value]"
+          [placeholder]="examples.yieldAmount"
+          formControlName="yieldAmount"
+        />
+        <select
+          class="campo ficha-unidad"
+          aria-label="¿Qué rinde la receta?"
+          formControlName="yieldPer"
+        >
+          <option value="servings">Porciones</option>
+          <option value="units">Unidades</option>
+        </select>
+      </div>
     </div>
-  </ion-item>
-  <ion-item>
-    <ion-input
-      formControlName="preparationMinutes"
-      type="number"
-      inputmode="numeric"
-      label="Tiempo en minutos"
-      placeholder="Opcional"
-      errorText="De 1 a 10080"
-    />
-  </ion-item>
-  <ion-item>
-    <ion-select formControlName="cost" label="Costo" placeholder="Opcional" interface="popover">
-      <ion-select-option [value]="null">Sin indicar</ion-select-option>
-      @for (level of costLevels; track level) {
-        <ion-select-option [value]="level">{{ costLabel(level) }}</ion-select-option>
-      }
-    </ion-select>
-  </ion-item>
-  <ion-item>
-    <ion-input
-      formControlName="caloriesPerServing"
-      type="number"
-      inputmode="numeric"
-      label="Calorías por porción"
-      placeholder="Opcional"
-      errorText="De 1 a 10000"
-    />
-  </ion-item>
-</ion-list>
+
+    @for (field of steppers; track field.name) {
+      <div class="ficha-fila">
+        <label class="ficha-etiqueta" [for]="'ficha-' + field.name">{{ field.label() }}</label>
+        <div class="ficha-valor">
+          <button
+            type="button"
+            class="boton-paso-ficha"
+            [attr.aria-label]="'Disminuir ' + field.label()"
+            (click)="adjust(field.name, -1)"
+          >
+            <app-icon name="minus" [small]="true" />
+          </button>
+          <input
+            class="campo ficha-numero ficha-cantidad"
+            type="number"
+            inputmode="numeric"
+            [id]="'ficha-' + field.name"
+            [placeholder]="examples[field.name]"
+            [formControlName]="field.name"
+          />
+          <button
+            type="button"
+            class="boton-paso-ficha"
+            [attr.aria-label]="'Aumentar ' + field.label()"
+            (click)="adjust(field.name, 1)"
+          >
+            <app-icon name="plus" [small]="true" />
+          </button>
+          <span class="ficha-sufijo">{{ field.suffix }}</span>
+          @if (field.name === 'preparationMinutes' && readableTime(); as readable) {
+            <span class="meta">Equivale a {{ readable }}</span>
+          }
+        </div>
+      </div>
+    }
+
+    <div class="ficha-fila">
+      <span class="ficha-etiqueta" id="ficha-costo">Costo</span>
+      <div class="ficha-valor costos" role="group" aria-labelledby="ficha-costo">
+        @for (level of costLevels; track level) {
+          <button
+            type="button"
+            class="costo-signo"
+            [class.activo]="level <= (facts().controls.cost.value ?? 0)"
+            [attr.aria-pressed]="facts().controls.cost.value === level"
+            [attr.aria-label]="'Costo ' + level + ' de 4'"
+            (click)="chooseCost(level)"
+          >
+            $
+          </button>
+        }
+        @if (facts().controls.cost.value; as level) {
+          <span class="meta">{{ costNames[level - 1] }}</span>
+        }
+      </div>
+    </div>
+  </div>
+</fieldset>

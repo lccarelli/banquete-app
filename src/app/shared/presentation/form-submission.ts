@@ -1,7 +1,7 @@
 import { signal } from '@angular/core';
 import { DomainError } from '@shared/domain/domain-error';
 
-const UNEXPECTED_ERROR = 'Algo salió mal. Probá de nuevo en un momento.';
+const UNEXPECTED_ERROR = 'Ocurrió un error inesperado. Intentá de nuevo.';
 
 export class FormSubmission {
   readonly submitting = signal(false);
