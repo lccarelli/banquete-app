@@ -53,4 +53,3 @@ ui-debug.log
 /banquete-preview-*.json
 *-firebase-adminsdk-*.json
 service-account*.json
-/functions/.env.banquete-app

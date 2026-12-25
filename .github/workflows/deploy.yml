@@ -30,23 +30,16 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm --prefix functions ci
       - run: npm run build
-      - name: Clave web para la función de ingreso
-        env:
-          WEB_API_KEY: ${{ vars.FIREBASE_WEB_API_KEY_PRODUCTION }}
-        run: |
-          test -n "$WEB_API_KEY" || { echo "Falta la variable FIREBASE_WEB_API_KEY_PRODUCTION"; exit 1; }
-          printf 'WEB_API_KEY=%s\n' "$WEB_API_KEY" > functions/.env.banquete-app
       - name: Credenciales de Firebase
         env:
           SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_PRODUCTION }}
         run: printf '%s' "$SERVICE_ACCOUNT" > "$RUNNER_TEMP/service-account.json"
-      - name: Hosting, reglas, índices, Storage y funciones
+      - name: Hosting, reglas e índices
         env:
           GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/service-account.json
           COMMIT: ${{ github.event.workflow_run.head_sha }}
-        run: npx firebase deploy --only hosting,firestore:rules,firestore:indexes,storage,functions --project production --non-interactive --message "$COMMIT"
+        run: npx firebase deploy --only hosting,firestore:rules,firestore:indexes --project production --non-interactive --message "$COMMIT"
       - name: Prueba de humo
         run: |
           curl --fail --silent --show-error --retry 5 --retry-delay 5 --retry-all-errors -o /dev/null https://banquete-app.web.app/
