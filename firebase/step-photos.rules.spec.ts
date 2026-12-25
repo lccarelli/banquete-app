@@ -1,6 +1,6 @@
-import { RulesTestEnvironment, assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
+import { RulesTestEnvironment } from '@firebase/rules-unit-testing';
 import { doc, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore';
-import { afterAll, beforeAll, beforeEach, describe, it } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { aRecipeDocument, seedAna } from './recipe-fixtures';
 import { startRulesTestEnvironment } from './rules-test-environment';
 
@@ -37,38 +37,40 @@ describe('step photo links', () => {
     const photos = Array.from({ length: 20 }, (_, n) => stepPhoto((n % 4) + 1, n));
     const cover = [1, 2, 3, 4, 5].map((n) => stepPhoto(n, n).url.replace('step-', 'photo-'));
 
-    await assertSucceeds(publishWithStepPhotos(photos, cover));
+    await expect(publishWithStepPhotos(photos, cover)).toBeAllowed();
   });
 
   it('rejects a twenty-first photo', async () => {
     const photos = Array.from({ length: 21 }, (_, n) => stepPhoto(1, n));
 
-    await assertFails(publishWithStepPhotos(photos));
+    await expect(publishWithStepPhotos(photos)).toBeDenied();
   });
 
   it('rejects photos of another cook, another recipe or outside the storage', async () => {
-    await assertFails(publishWithStepPhotos([stepPhoto(1, 1, 'juan')]));
-    await assertFails(publishWithStepPhotos([stepPhoto(1, 1, 'ana', 'flan')]));
-    await assertFails(publishWithStepPhotos([{ step: 1, url: 'https://example.com/a.jpg' }]));
+    await expect(publishWithStepPhotos([stepPhoto(1, 1, 'juan')])).toBeDenied();
+    await expect(publishWithStepPhotos([stepPhoto(1, 1, 'ana', 'flan')])).toBeDenied();
+    await expect(
+      publishWithStepPhotos([{ step: 1, url: 'https://example.com/a.jpg' }]),
+    ).toBeDenied();
   });
 
   it('rejects a photo without a valid step', async () => {
-    await assertFails(publishWithStepPhotos([{ ...stepPhoto(1, 1), step: 0 }]));
-    await assertFails(publishWithStepPhotos([{ ...stepPhoto(1, 1), step: '1' }]));
-    await assertFails(
+    await expect(publishWithStepPhotos([{ ...stepPhoto(1, 1), step: 0 }])).toBeDenied();
+    await expect(publishWithStepPhotos([{ ...stepPhoto(1, 1), step: '1' }])).toBeDenied();
+    await expect(
       setDoc(
         anasRecipe(),
         aRecipeDocument({ stepPhotoUrls: [stepPhoto(1, 1).url], stepPhotoSteps: [] }),
       ),
-    );
+    ).toBeDenied();
   });
 
   it('checks the step photos when the recipe is edited', async () => {
-    await assertSucceeds(publishWithStepPhotos([]));
+    await expect(publishWithStepPhotos([])).toBeAllowed();
     const edit = (photos: { step: unknown; url: unknown }[]) =>
       updateDoc(anasRecipe(), { ...asFields(photos), editedAt: serverTimestamp() });
 
-    await assertSucceeds(edit([stepPhoto(2, 1)]));
-    await assertFails(edit([stepPhoto(1, 1, 'juan')]));
+    await expect(edit([stepPhoto(2, 1)])).toBeAllowed();
+    await expect(edit([stepPhoto(1, 1, 'juan')])).toBeDenied();
   });
 });

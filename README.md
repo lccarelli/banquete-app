@@ -27,11 +27,11 @@ Corre el chequeo de arquitectura, los tests de la app, los tests de las reglas d
 
 ## Ambientes
 
-| Ambiente | Proyecto de Firebase | Build |
-| --- | --- | --- |
-| Local | `demo-banquete` (emuladores) | `ng serve` |
-| Preview de cada PR | `banquete-preview` | `ng build --configuration preview` |
-| Producción | `banquete-app` | `ng build` |
+| Ambiente           | Proyecto de Firebase         | Build                              |
+| ------------------ | ---------------------------- | ---------------------------------- |
+| Local              | `demo-banquete` (emuladores) | `ng serve`                         |
+| Preview de cada PR | `banquete-preview`           | `ng build --configuration preview` |
+| Producción         | `banquete-app`               | `ng build`                         |
 
 Los dos proyectos reales usan Firestore Standard en `southamerica-east1` y Authentication con correo y clave. Los alias de `.firebaserc` son `production` y `preview`.
 
@@ -53,6 +53,8 @@ npm run e2e:movil
 ```
 
 `npm run movil` levanta los emuladores de Firebase con datos de prueba, compila la app y la abre en el simulador de iPhone y en el emulador de Android. Con `-- ios` o `-- android` abre uno solo. `BANQUETE_IOS_DEVICE` y `BANQUETE_AVD` eligen otro dispositivo.
+
+Las dependencias de Android están fijadas en `android/app/gradle.lockfile` y `android/buildscript-gradle.lockfile`. Al actualizar Capacitor o un plugin, regeneralas con `cd android && ./gradlew buildEnvironment :app:dependencies --write-locks`.
 
 `npm run e2e:movil` reinicia los datos y corre los flujos de `.maestro` en cada dispositivo abierto. Las capturas y el reporte quedan en `e2e/`. En cada PR, el workflow E2E móvil corre lo mismo en GitHub y sube las capturas como artefacto.
 

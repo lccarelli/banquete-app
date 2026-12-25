@@ -1,6 +1,6 @@
-import { RulesTestEnvironment, assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
+import { RulesTestEnvironment } from '@firebase/rules-unit-testing';
 import { addDoc, collection } from 'firebase/firestore';
-import { afterAll, beforeAll, beforeEach, describe, it } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { aRecipeDocument, seedAna } from './recipe-fixtures';
 import { startRulesTestEnvironment } from './rules-test-environment';
 
@@ -28,75 +28,79 @@ const publishAs = (cookId: string, overrides: Record<string, unknown> = {}) =>
 
 describe('the search index of a new recipe', () => {
   it('is accepted when it is a bounded list', async () => {
-    await assertSucceeds(publishAs('ana', { searchPrefixes: ['t', 'ta'] }));
-    await assertFails(publishAs('ana', { searchPrefixes: 'ta' }));
-    await assertFails(
+    await expect(publishAs('ana', { searchPrefixes: ['t', 'ta'] })).toBeAllowed();
+    await expect(publishAs('ana', { searchPrefixes: 'ta' })).toBeDenied();
+    await expect(
       publishAs('ana', { searchPrefixes: Array.from({ length: 201 }, (_, n) => `p${n}`) }),
-    );
+    ).toBeDenied();
   });
 });
 
 describe('publishing a recipe', () => {
   it('lets a cook publish under their own name', async () => {
-    await assertSucceeds(publishAs('ana'));
+    await expect(publishAs('ana')).toBeAllowed();
   });
 
   it('lets a cook publish a tip without recipe body', async () => {
-    await assertSucceeds(publishAs('ana', { kind: 'tip', ingredients: [], steps: [], facts: {} }));
+    await expect(
+      publishAs('ana', { kind: 'tip', ingredients: [], steps: [], facts: {} }),
+    ).toBeAllowed();
   });
 
   it('rejects anonymous cooks', async () => {
     const anonymous = environment.unauthenticatedContext().firestore();
 
-    await assertFails(addDoc(collection(anonymous, 'recipes'), recipe()));
+    await expect(addDoc(collection(anonymous, 'recipes'), recipe())).toBeDenied();
   });
 
   it('rejects publishing in the name of another cook', async () => {
-    await assertFails(publishAs('juan'));
-    await assertFails(
+    await expect(publishAs('juan')).toBeDenied();
+    await expect(
       publishAs('ana', { author: { id: 'ana', username: 'otra', displayName: 'Ana' } }),
-    );
+    ).toBeDenied();
   });
 
   it('rejects a recipe that starts with likes or comments', async () => {
-    await assertFails(publishAs('ana', { likeCount: 5 }));
-    await assertFails(publishAs('ana', { commentCount: 1 }));
+    await expect(publishAs('ana', { likeCount: 5 })).toBeDenied();
+    await expect(publishAs('ana', { commentCount: 1 })).toBeDenied();
   });
 
   it('rejects a publication date other than now', async () => {
-    await assertFails(publishAs('ana', { publishedAt: new Date('2020-01-01') }));
+    await expect(publishAs('ana', { publishedAt: new Date('2020-01-01') })).toBeDenied();
   });
 
   it('rejects an empty or too long title', async () => {
-    await assertFails(publishAs('ana', { title: '' }));
-    await assertFails(publishAs('ana', { title: 'a'.repeat(56) }));
+    await expect(publishAs('ana', { title: '' })).toBeDenied();
+    await expect(publishAs('ana', { title: 'a'.repeat(56) })).toBeDenied();
   });
 
   it('rejects a missing note', async () => {
-    await assertFails(publishAs('ana', { note: '' }));
+    await expect(publishAs('ana', { note: '' })).toBeDenied();
   });
 
   it('rejects an unknown kind', async () => {
-    await assertFails(publishAs('ana', { kind: 'menu', ingredients: [], steps: [], facts: {} }));
+    await expect(
+      publishAs('ana', { kind: 'menu', ingredients: [], steps: [], facts: {} }),
+    ).toBeDenied();
   });
 
   it('rejects ingredients in a tip', async () => {
-    await assertFails(publishAs('ana', { kind: 'tip', steps: [], facts: {} }));
+    await expect(publishAs('ana', { kind: 'tip', steps: [], facts: {} })).toBeDenied();
   });
 
   it('rejects more than 40 steps', async () => {
-    await assertFails(publishAs('ana', { steps: Array(41).fill({ text: 'Revolver' }) }));
+    await expect(publishAs('ana', { steps: Array(41).fill({ text: 'Revolver' }) })).toBeDenied();
   });
 
   it('rejects a recipe without its body fields', async () => {
     const { facts, ...withoutFacts } = recipe();
     const firestore = environment.authenticatedContext('ana').firestore();
 
-    await assertFails(addDoc(collection(firestore, 'recipes'), withoutFacts));
+    await expect(addDoc(collection(firestore, 'recipes'), withoutFacts)).toBeDenied();
   });
 
   it('rejects unknown fields', async () => {
-    await assertFails(publishAs('ana', { featured: true }));
-    await assertFails(publishAs('ana', { facts: { rating: 5 } }));
+    await expect(publishAs('ana', { featured: true })).toBeDenied();
+    await expect(publishAs('ana', { facts: { rating: 5 } })).toBeDenied();
   });
 });

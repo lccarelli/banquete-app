@@ -29,27 +29,27 @@ export class FeedPage {
     { value: 'newest', label: 'Más recientes', icon: 'clock' },
     { value: 'most-liked', label: 'Más me gusta', icon: 'heart' },
   ];
-  readonly requestedOrder = input<FeedOrder | undefined>(undefined, { alias: 'order' });
-  readonly requestedKind = input<RecipeKind | undefined>(undefined, { alias: 'kind' });
+  readonly order = input<FeedOrder | undefined>();
+  readonly kind = input<RecipeKind | undefined>();
 
-  protected readonly order = linkedSignal<FeedOrder>(() => this.requestedOrder() ?? 'newest');
-  protected readonly kind = linkedSignal<KindFilter>(() => this.requestedKind() ?? 'all');
+  protected readonly selectedOrder = linkedSignal<FeedOrder>(() => this.order() ?? 'newest');
+  protected readonly selectedKind = linkedSignal<KindFilter>(() => this.kind() ?? 'all');
   protected readonly source = computed<RecipeSource>(() => {
-    const order = this.order();
-    const kind = this.kind();
+    const order = this.selectedOrder();
+    const kind = this.selectedKind();
     return (after) => this.getFeed.execute({ order, kind: kind === 'all' ? null : kind, after });
   });
 
   protected showKind(kind: KindFilter): void {
-    if (kind !== this.kind()) {
-      this.kind.set(kind);
+    if (kind !== this.selectedKind()) {
+      this.selectedKind.set(kind);
       void this.wall().reload(this.source());
     }
   }
 
   protected showOrder(order: FeedOrder): void {
-    if (order !== this.order()) {
-      this.order.set(order);
+    if (order !== this.selectedOrder()) {
+      this.selectedOrder.set(order);
       void this.wall().reload(this.source());
     }
   }

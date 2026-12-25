@@ -1,0 +1,17 @@
+name: Maestro
+description: Instala una versión fija de Maestro y verifica su checksum
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        MAESTRO_VERSION: 2.14.0
+        MAESTRO_SHA256: 8ec4d45b57d8fe1cabac5063fba93fe8badd1b0768a01918be2c192b28b96500
+      run: |
+        archive="$RUNNER_TEMP/maestro.zip"
+        curl --proto '=https' --tlsv1.2 -fsSL -o "$archive" \
+          "https://github.com/mobile-dev-inc/maestro/releases/download/cli-$MAESTRO_VERSION/maestro.zip"
+        echo "$MAESTRO_SHA256  $archive" | shasum -a 256 -c -
+        unzip -q "$archive" -d "$RUNNER_TEMP/maestro-cli"
+        echo "$RUNNER_TEMP/maestro-cli/maestro/bin" >> "$GITHUB_PATH"

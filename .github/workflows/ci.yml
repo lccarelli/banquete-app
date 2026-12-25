@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm run check:architecture
 
   unit-tests:
@@ -34,7 +34,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm test
 
   rules-tests:
@@ -54,7 +54,8 @@ jobs:
         with:
           path: ~/.cache/firebase/emulators
           key: firebase-emulators-${{ hashFiles('package-lock.json') }}
-      - run: npm ci
+      - run: npm ci --ignore-scripts
+      - run: npm --prefix functions ci --ignore-scripts
       - run: npm run test:rules
 
   build:
@@ -66,7 +67,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm run build
       - uses: actions/upload-artifact@v4
         with:
