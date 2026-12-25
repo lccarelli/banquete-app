@@ -1,6 +1,6 @@
-import { FirebaseSettings } from '@shared/infrastructure/firebase';
+import { EnvironmentSettings } from './environment-settings';
 
-export const environment: { firebase: FirebaseSettings } = {
+export const environment: EnvironmentSettings = {
   firebase: {
     options: {
       apiKey: 'demo-api-key',
@@ -9,5 +9,6 @@ export const environment: { firebase: FirebaseSettings } = {
       storageBucket: 'demo-banquete.appspot.com',
     },
     useEmulators: true,
+    useFunctions: true,
   },
 };

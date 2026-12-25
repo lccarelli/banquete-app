@@ -4,6 +4,7 @@ import { ApplicationConfig, LOCALE_ID, provideBrowserGlobalErrorListeners } from
 import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
 import { environment } from '@environments/environment';
 import { provideFirebase } from '@shared/infrastructure/firebase';
+import { providePhotoUploader } from '@shared/infrastructure/photo-uploader.providers';
 import { provideIdentity } from '@identity/infrastructure/identity.providers';
 import { provideRecipes } from '@recipes/infrastructure/recipes.providers';
 import { provideComments } from '@comments/infrastructure/comments.providers';
@@ -27,6 +28,7 @@ export const appConfig: ApplicationConfig = {
       withInMemoryScrolling({ scrollPositionRestoration: 'enabled' }),
     ),
     provideFirebase(environment.firebase),
+    providePhotoUploader(environment.cloudinary),
     provideIdentity(),
     provideRecipes(),
     provideComments(),

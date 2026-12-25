@@ -19,6 +19,7 @@ afterAll(async () => {
 });
 
 const BUCKET = 'http://localhost:9199/v0/b/demo-banquete.appspot.com/o';
+const CLOUDINARY = 'https://res.cloudinary.com/nksurxz0/image/upload';
 const photoUrl = (cookId: string, recipeId: string, name = 'photo-1') =>
   `${BUCKET}/cooks%2F${cookId}%2Frecipes%2F${recipeId}%2F${name}?alt=media&token=abc`;
 
@@ -61,8 +62,16 @@ describe('recipe photo links', () => {
     await assertFails(publishWithPhotos([photoUrl('ana', 'budin'), photoUrl('ana', 'flan')]));
   });
 
+  it('lets a cook link photos uploaded to the Banquete Cloudinary', async () => {
+    await assertSucceeds(publishWithPhotos([`${CLOUDINARY}/v1766700000/banquete/abc123.jpg`]));
+  });
+
   it('rejects links outside the photo storage', async () => {
     await assertFails(publishWithPhotos(['https://example.com/budin.jpg']));
+    await assertFails(
+      publishWithPhotos(['https://res.cloudinary.com/otra/image/upload/v1/budin.jpg']),
+    );
+    await assertFails(publishWithPhotos([`${CLOUDINARY}/budin.jpg?x=https://example.com`]));
   });
 });
 

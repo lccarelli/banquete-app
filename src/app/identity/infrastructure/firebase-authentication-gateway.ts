@@ -10,6 +10,7 @@ import { httpsCallable } from 'firebase/functions';
 import { FIREBASE_AUTH, FIREBASE_FUNCTIONS } from '@shared/infrastructure/firebase';
 import { AuthenticationGateway } from '../application/ports/authentication-gateway';
 import { Cook, CookProfile } from '../domain/cook';
+import { EmailRequired } from '../domain/email-required';
 import { FirestoreCooks } from './firestore-cooks';
 import { toDomainError } from './to-domain-error';
 
@@ -17,10 +18,7 @@ import { toDomainError } from './to-domain-error';
 export class FirebaseAuthenticationGateway implements AuthenticationGateway {
   private readonly auth = inject(FIREBASE_AUTH);
   private readonly cooks = inject(FirestoreCooks);
-  private readonly usernameSignIn = httpsCallable<
-    { username: string; password: string },
-    { token: string }
-  >(inject(FIREBASE_FUNCTIONS), 'signInWithUsername');
+  private readonly functions = inject(FIREBASE_FUNCTIONS, { optional: true });
 
   async signIn(emailOrUsername: string, password: string): Promise<Cook> {
     try {
@@ -46,7 +44,14 @@ export class FirebaseAuthenticationGateway implements AuthenticationGateway {
   }
 
   private async signInWithUsername(username: string, password: string) {
-    const { data } = await this.usernameSignIn({ username, password });
+    if (!this.functions) {
+      throw new EmailRequired();
+    }
+    const signIn = httpsCallable<{ username: string; password: string }, { token: string }>(
+      this.functions,
+      'signInWithUsername',
+    );
+    const { data } = await signIn({ username, password });
     return signInWithCustomToken(this.auth, data.token);
   }
 
