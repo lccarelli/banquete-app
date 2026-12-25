@@ -15,7 +15,7 @@
   @let author = current.author;
   <article class="detalle" [class.detalle-sin-portada]="!content.photoUrls.length">
     @if (content.photoUrls.length) {
-      <app-recipe-cover [photoUrls]="content.photoUrls" [title]="content.title" />
+      <app-recipe-cover [content]="content" />
     }
     @if (canEdit() || canRemove()) {
       <app-recipe-options
