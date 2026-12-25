@@ -1,11 +1,10 @@
 import { Injectable, inject } from '@angular/core';
-import { getDownloadURL, ref, uploadBytes } from 'firebase/storage';
-import { FIREBASE_STORAGE } from '@shared/infrastructure/firebase';
+import { PhotoUploader } from '@shared/infrastructure/photo-uploader';
 import { PreparationStep } from '../domain/preparation-step';
 
 @Injectable({ providedIn: 'root' })
 export class RecipePhotoStorage {
-  private readonly storage = inject(FIREBASE_STORAGE);
+  private readonly photos = inject(PhotoUploader);
 
   upload(
     cookId: string,
@@ -15,12 +14,12 @@ export class RecipePhotoStorage {
   ): Promise<string[]> {
     const batch = Date.now().toString(36);
     return Promise.all(
-      photos.map(async (photo, index) => {
-        const path = `cooks/${cookId}/recipes/${recipeId}/${name}-${batch}-${index + 1}`;
-        const reference = ref(this.storage, path);
-        await uploadBytes(reference, photo, { contentType: photo.type });
-        return getDownloadURL(reference);
-      }),
+      photos.map((photo, index) =>
+        this.photos.upload(
+          `cooks/${cookId}/recipes/${recipeId}/${name}-${batch}-${index + 1}`,
+          photo,
+        ),
+      ),
     );
   }
 

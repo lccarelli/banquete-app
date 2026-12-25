@@ -61,6 +61,12 @@ describe('editing a profile', () => {
     await assertFails(editAs('ana', { bio: 'a'.repeat(161) }));
   });
 
+  it('lets a cook use a photo uploaded to the Banquete Cloudinary', async () => {
+    const avatarUrl =
+      'https://res.cloudinary.com/nksurxz0/image/upload/v1766700000/banquete/ana.jpg';
+    await assertSucceeds(editAs('ana', { avatarUrl }));
+  });
+
   it('rejects a photo that is not their own avatar', async () => {
     await assertFails(editAs('ana', { avatarUrl: avatarOf('juan') }));
     await assertFails(editAs('ana', { avatarUrl: 'https://example.com/ana.jpg' }));

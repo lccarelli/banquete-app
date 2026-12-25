@@ -1,8 +1,8 @@
 import { Injectable, inject } from '@angular/core';
 import { doc, getDoc, runTransaction, updateDoc } from 'firebase/firestore';
-import { getDownloadURL, ref, uploadBytes } from 'firebase/storage';
 import { searchPrefixes } from '@shared/domain/search-terms';
-import { FIREBASE_STORAGE, FIRESTORE } from '@shared/infrastructure/firebase';
+import { FIRESTORE } from '@shared/infrastructure/firebase';
+import { PhotoUploader } from '@shared/infrastructure/photo-uploader';
 import { Cook, CookId, CookProfile, PublicProfile } from '../domain/cook';
 import { CookDirectory, EditableProfile } from '../domain/cook-directory';
 import { ProfileChanges } from '../domain/profile-changes';
@@ -13,7 +13,7 @@ import { CookDocument, UsernameDocument } from './cook-document';
 @Injectable({ providedIn: 'root' })
 export class FirestoreCooks implements CookDirectory {
   private readonly firestore = inject(FIRESTORE);
-  private readonly storage = inject(FIREBASE_STORAGE);
+  private readonly photos = inject(PhotoUploader);
 
   async find(id: string): Promise<Cook> {
     const snapshot = await getDoc(doc(this.firestore, 'cooks', id));
@@ -51,10 +51,8 @@ export class FirestoreCooks implements CookDirectory {
     return updated;
   }
 
-  private async uploadAvatar(id: string, avatar: Blob): Promise<string> {
-    const reference = ref(this.storage, `cooks/${id}/avatar`);
-    await uploadBytes(reference, avatar, { contentType: avatar.type });
-    return getDownloadURL(reference);
+  private uploadAvatar(id: string, avatar: Blob): Promise<string> {
+    return this.photos.upload(`cooks/${id}/avatar`, avatar);
   }
 
   async create(id: string, profile: CookProfile): Promise<Cook> {

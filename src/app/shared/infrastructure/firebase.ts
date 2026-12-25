@@ -1,5 +1,5 @@
 import { EnvironmentProviders, InjectionToken, makeEnvironmentProviders } from '@angular/core';
-import { FirebaseOptions, initializeApp } from 'firebase/app';
+import { FirebaseApp, FirebaseOptions, initializeApp } from 'firebase/app';
 import {
   Auth,
   browserLocalPersistence,
@@ -14,6 +14,7 @@ import { FirebaseStorage, connectStorageEmulator, getStorage } from 'firebase/st
 export interface FirebaseSettings {
   readonly options: FirebaseOptions;
   readonly useEmulators: boolean;
+  readonly useFunctions: boolean;
 }
 
 export const FIREBASE_AUTH = new InjectionToken<Auth>('FirebaseAuth');
@@ -34,19 +35,25 @@ export function provideFirebase(settings: FirebaseSettings): EnvironmentProvider
   });
   const firestore = initializeFirestore(app, { ignoreUndefinedProperties: true });
   const storage = getStorage(app);
-  const functions = getFunctions(app);
   if (settings.useEmulators) {
     connectAuthEmulator(auth, `http://${EMULATOR_HOST}:${AUTH_EMULATOR_PORT}`, {
       disableWarnings: true,
     });
     connectFirestoreEmulator(firestore, EMULATOR_HOST, FIRESTORE_EMULATOR_PORT);
     connectStorageEmulator(storage, EMULATOR_HOST, STORAGE_EMULATOR_PORT);
-    connectFunctionsEmulator(functions, EMULATOR_HOST, FUNCTIONS_EMULATOR_PORT);
   }
   return makeEnvironmentProviders([
     { provide: FIREBASE_AUTH, useValue: auth },
     { provide: FIRESTORE, useValue: firestore },
     { provide: FIREBASE_STORAGE, useValue: storage },
-    { provide: FIREBASE_FUNCTIONS, useValue: functions },
+    ...(settings.useFunctions ? [provideFunctions(app, settings.useEmulators)] : []),
   ]);
+}
+
+function provideFunctions(app: FirebaseApp, useEmulators: boolean) {
+  const functions = getFunctions(app);
+  if (useEmulators) {
+    connectFunctionsEmulator(functions, EMULATOR_HOST, FUNCTIONS_EMULATOR_PORT);
+  }
+  return { provide: FIREBASE_FUNCTIONS, useValue: functions };
 }

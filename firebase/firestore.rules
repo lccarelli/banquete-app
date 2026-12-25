@@ -70,9 +70,12 @@ service cloud.firestore {
           || (recipe.ingredients.size() == 0 && recipe.steps.size() == 0 && recipe.facts.size() == 0));
     }
 
+    function cloudinaryPhotoPattern() {
+      return 'https://res[.]cloudinary[.]com/nksurxz0/image/upload/[A-Za-z0-9_./-]+';
+    }
+
     function isMyPhoto(recipeId, url) {
-      let folder = 'cooks%2F' + request.auth.uid + '%2Frecipes%2F' + recipeId + '%2F';
-      return url is string && url.matches('https?://[^?]+/o/' + folder + '[^/?]+[?]alt=media.*');
+      return url is string && url.matches(myPhotoPattern(recipeId));
     }
 
     function hasMyPhotos(recipeId, urls) {
@@ -86,7 +89,7 @@ service cloud.firestore {
 
     function myPhotoPattern(recipeId) {
       let folder = 'cooks%2F' + request.auth.uid + '%2Frecipes%2F' + recipeId + '%2F';
-      return 'https?://[^?]+/o/' + folder + '[^/?]+[?]alt=media.*';
+      return '(https?://[^?]+/o/' + folder + '[^/?]+[?]alt=media.*)|(' + cloudinaryPhotoPattern() + ')';
     }
 
     function hasMyStepPhotos(recipeId, recipe) {
@@ -164,7 +167,8 @@ service cloud.firestore {
 
     function isMyAvatar(url) {
       let path = 'cooks%2F' + request.auth.uid + '%2Favatar';
-      return url is string && url.matches('https?://[^?]+/o/' + path + '[?]alt=media.*');
+      return url is string
+        && url.matches('(https?://[^?]+/o/' + path + '[?]alt=media.*)|(' + cloudinaryPhotoPattern() + ')');
     }
 
     function isProfileEdit(cook) {

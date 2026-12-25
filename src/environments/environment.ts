@@ -1,6 +1,6 @@
-import { FirebaseSettings } from '@shared/infrastructure/firebase';
+import { EnvironmentSettings } from './environment-settings';
 
-export const environment: { firebase: FirebaseSettings } = {
+export const environment: EnvironmentSettings = {
   firebase: {
     options: {
       apiKey: 'AIzaSyBSVy-3__nkYqVxUoze-Ksm4FSAnsJ3y2I',
@@ -11,5 +11,7 @@ export const environment: { firebase: FirebaseSettings } = {
       appId: '1:625080497829:web:8f3333b483aeca33c27f4c',
     },
     useEmulators: false,
+    useFunctions: false,
   },
+  cloudinary: { cloudName: 'nksurxz0', uploadPreset: 'banquete_fotos' },
 };
