@@ -17,7 +17,14 @@ const INFINITIVE_ENDING = /(?:ar|er|ir)(?:l[oa]s?)?$/i;
 
 const startsWithInfinitive = (line: string): boolean =>
   INFINITIVE_ENDING.test(line.split(/\s/, 1)[0].replace(/\P{L}/gu, ''));
-const headerOf = (line: string): string => line.replace(/[:\s]+$/, '').replace(/^\W+/, '');
+const withoutTrailingColons = (line: string): string => {
+  let end = line.length;
+  while (end > 0 && (line[end - 1] === ':' || line[end - 1].trim() === '')) {
+    end--;
+  }
+  return line.slice(0, end);
+};
+const headerOf = (line: string): string => withoutTrailingColons(line).replace(/^\W+/, '');
 const withoutBullet = (line: string): string => line.replace(BULLET, '').trim();
 const stepsOf = (line: string): string[] =>
   BULLET.test(line) ? [withoutBullet(line)] : line.split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚÑ¿¡])/);
