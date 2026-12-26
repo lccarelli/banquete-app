@@ -8,13 +8,14 @@ import { FeedOrder } from '../domain/feed-order';
 import { RECIPE_KINDS, RecipeKind } from '../domain/recipe-kind';
 import { RecipeSource } from './recipe-list.store';
 import { KIND_PLURAL_LABELS } from './recipe-labels';
+import { SeasonFlyer } from './season-flyer';
 import { RecipeWall } from './recipe-wall';
 
 type KindFilter = RecipeKind | 'all';
 
 @Component({
   selector: 'app-feed',
-  imports: [RouterLink, Icon, QuickFilters, SortMenu, RecipeWall],
+  imports: [RouterLink, Icon, QuickFilters, SortMenu, RecipeWall, SeasonFlyer],
   templateUrl: './feed.page.html',
 })
 export class FeedPage {
