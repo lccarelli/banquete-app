@@ -1,10 +1,72 @@
 @layer components {
+  .ficha-campos {
+    @apply mt-4 flex flex-col gap-6;
+  }
+
+  .ficha-fila {
+    @apply grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2.5;
+  }
+
+  .ficha-etiqueta {
+    @apply text-sm font-semibold text-tinta;
+  }
+
+  .ficha-valor,
+  .ficha-contador,
+  .ficha-ayuda {
+    @apply col-span-full;
+  }
+
+  .ficha-valor {
+    @apply flex min-w-0 flex-wrap items-center gap-2;
+  }
+
   .chip-ficha {
     @apply min-h-10 rounded-full bg-secundario px-3.5 text-sm text-secundario-tinta anillo-foco transition-colors hover:bg-secundario/70;
   }
 
   .chip-ficha.activo {
-    @apply bg-primario text-sobre-primario hover:bg-primario;
+    @apply bg-primario font-medium text-sobre-primario hover:bg-primario;
+  }
+
+  .chip-costo {
+    @apply min-w-14 font-semibold tracking-wider;
+  }
+
+  .ficha-unidades {
+    @apply flex rounded-full bg-secundario p-1;
+  }
+
+  .ficha-unidad {
+    @apply min-h-8 rounded-full px-3 text-xs font-medium text-secundario-tinta anillo-foco;
+  }
+
+  .ficha-unidad.activo {
+    @apply bg-hoja text-tinta shadow-sm;
+  }
+
+  .ficha-contador {
+    @apply flex w-full max-w-xs items-center justify-between gap-3 rounded-2xl border border-linea-fuerte bg-papel p-1.5;
+  }
+
+  .boton-contador {
+    @apply grid size-10 place-items-center rounded-full bg-hoja text-xl font-medium text-primario shadow-sm anillo-foco;
+  }
+
+  .ficha-cantidad {
+    @apply font-serif text-lg font-bold text-tinta;
+  }
+
+  .ficha-ayuda {
+    @apply text-sm text-suave;
+  }
+
+  .ficha-calorias {
+    @apply col-span-full flex items-center gap-2;
+  }
+
+  .ficha-numero {
+    @apply min-h-11 w-28 rounded-2xl border border-linea-fuerte bg-papel px-4 text-center text-base font-medium anillo-foco placeholder:font-normal placeholder:text-suave/70;
   }
 
   .ficha-sufijo {

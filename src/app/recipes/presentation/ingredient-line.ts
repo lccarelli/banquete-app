@@ -39,7 +39,7 @@ const UNIT_WORDS: Record<string, MeasureUnit> = {
 
 const NUMBER_WORDS: Record<string, number> = { un: 1, una: 1, uno: 1, medio: 0.5, media: 0.5 };
 const VULGAR_FRACTIONS: Record<string, number> = { '½': 0.5, '¼': 0.25, '¾': 0.75 };
-const TO_TASTE = /\s*a gusto$/i;
+const TO_TASTE = /\s*(?:a gusto|c\/n|cantidad necesaria)$/i;
 
 const SINGULAR: Partial<Record<MeasureUnit, string>> = {
   cup: 'taza',

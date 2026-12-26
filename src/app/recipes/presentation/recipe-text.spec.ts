@@ -57,6 +57,42 @@ Rehogar la cebolla 10 min. Sumar la acelga. Hornear 40 minutos a 180°.`);
     expect(recipe.minutes).toBe(50);
   });
 
+  it('keeps short lines with the ingredients and the intro in the note', () => {
+    const recipe = readRecipeText(`100 g chipirones
+2 cebollas picado chiquito
+Pimentón ahumado
+Azafrán
+150 g arroz arborio o carnaroli
+Caldo de pescado c/n
+2 sobres de tinta de calamar
+
+Preparación
+Es un arroz meloso. No queda caldo después de cocinarlo.
+
+PROCEDIMIENTO:
+
+1. Dorar los chipirones. Reservar.
+2. Realizar un sofrito con los vegetales.
+3. Sumar el arroz y el caldo.`);
+
+    expect(recipe.title).toBe('');
+    expect(recipe.ingredients.map((each) => each.name)).toEqual([
+      'chipirones',
+      'cebollas picado chiquito',
+      'Pimentón ahumado',
+      'Azafrán',
+      'arroz arborio o carnaroli',
+      'Caldo de pescado',
+      'sobres de tinta de calamar',
+    ]);
+    expect(recipe.note).toBe('Es un arroz meloso. No queda caldo después de cocinarlo.');
+    expect(recipe.steps.map((step) => step.text)).toEqual([
+      'Dorar los chipirones. Reservar.',
+      'Realizar un sofrito con los vegetales.',
+      'Sumar el arroz y el caldo.',
+    ]);
+  });
+
   it('gives an empty draft for empty text', () => {
     const recipe = readRecipeText('  \n ');
 
