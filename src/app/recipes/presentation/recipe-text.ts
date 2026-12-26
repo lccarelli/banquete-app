@@ -12,13 +12,19 @@ const BULLET = /^(?:[-*•·–]|\d+\s*[.)-](?!\d))\s*/;
 const QUANTITY_START = /^(?:\d|½|¼|¾|una?\s|uno\s|medi[oa]\s|pizca)/i;
 const YIELD = /\b(?:rinde|porciones|para)\s*:?\s*(\d+)/i;
 const TITLE_MAX_LENGTH = 55;
+const SHORT_ITEM_WORDS = 4;
+const INFINITIVE_START = /^\p{L}+(?:ar|er|ir)(?:l[oa]s?)?\b/iu;
 
 const headerOf = (line: string): string => line.replace(/[:\s]+$/, '').replace(/^\W+/, '');
 const withoutBullet = (line: string): string => line.replace(BULLET, '').trim();
 const stepsOf = (line: string): string[] =>
   BULLET.test(line) ? [withoutBullet(line)] : line.split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚÑ¿¡])/);
 const looksLikeIngredient = (line: string): boolean =>
-  QUANTITY_START.test(withoutBullet(line)) || /a gusto$/i.test(line);
+  QUANTITY_START.test(withoutBullet(line)) || /(?:a gusto|c\/n)$/i.test(line);
+const looksLikeItem = (line: string): boolean =>
+  withoutBullet(line).split(/\s+/).length <= SHORT_ITEM_WORDS &&
+  !/[.!?]$/.test(line) &&
+  !INFINITIVE_START.test(withoutBullet(line));
 
 export interface ReadRecipe extends NewRecipe {
   readonly minutes: number;
@@ -29,7 +35,8 @@ export function readRecipeText(text: string): ReadRecipe {
   let title = '';
   const notes: string[] = [];
   const ingredients: Ingredient[] = [];
-  const steps: string[] = [];
+  const steps: { line: string; numbered: boolean }[] = [];
+  const addStep = (line: string) => steps.push({ line, numbered: BULLET.test(line) });
   let servings: number | undefined;
   const addIngredient = (line: string) => {
     const ingredient = readIngredientLine(withoutBullet(line));
@@ -51,29 +58,43 @@ export function readRecipeText(text: string): ReadRecipe {
       continue;
     } else if (section === 'intro' && servings === undefined && YIELD.test(line)) {
       servings = Number(YIELD.exec(line)?.[1]);
-    } else if (section === 'ingredients' && looksLikeIngredient(line)) {
+    } else if (section === 'steps') {
+      addStep(line);
+    } else if (section === 'ingredients' && (looksLikeIngredient(line) || looksLikeItem(line))) {
       addIngredient(line);
-    } else if (section === 'ingredients' || section === 'steps') {
+    } else if (section === 'ingredients') {
       section = 'steps';
-      steps.push(...stepsOf(line));
-    } else if (!title && line.length <= TITLE_MAX_LENGTH && !looksLikeIngredient(line)) {
+      addStep(line);
+    } else if (
+      !title &&
+      !ingredients.length &&
+      line.length <= TITLE_MAX_LENGTH &&
+      !looksLikeIngredient(line)
+    ) {
       title = line;
-    } else if (looksLikeIngredient(line)) {
+    } else if (
+      looksLikeIngredient(line) ||
+      (ingredients.length && !steps.length && looksLikeItem(line))
+    ) {
       addIngredient(line);
     } else if (ingredients.length) {
-      steps.push(...stepsOf(line));
+      addStep(line);
     } else {
       notes.push(line);
     }
   }
 
-  const minutes = steps.flatMap(timesIn).reduce((sum, each) => sum + each, 0);
+  const firstNumbered = steps.findIndex((step) => step.numbered);
+  const lead = firstNumbered > 0 ? steps.splice(0, firstNumbered) : [];
+  notes.push(...lead.map((step) => step.line));
+  const texts = steps.flatMap((step) => stepsOf(step.line));
+  const minutes = texts.flatMap(timesIn).reduce((sum, each) => sum + each, 0);
   return {
     kind: 'recipe',
     title: title.slice(0, TITLE_MAX_LENGTH),
     note: notes.join('\n'),
     ingredients,
-    steps: steps.map((step) => ({ text: step })),
+    steps: texts.map((text) => ({ text })),
     facts: {
       yield: servings ? { amount: servings, per: 'servings' } : undefined,
       preparationMinutes: minutes || undefined,
