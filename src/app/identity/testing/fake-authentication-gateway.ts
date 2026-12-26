@@ -12,6 +12,7 @@ export const LAURA: Cook = {
 
 export class FakeAuthenticationGateway implements AuthenticationGateway {
   readonly accounts = new Map<string, { password: string; cook: Cook }>();
+  readonly passwordResets: string[] = [];
   signedIn: Cook | null = null;
 
   async signIn(emailOrUsername: string, password: string): Promise<Cook> {
@@ -30,6 +31,10 @@ export class FakeAuthenticationGateway implements AuthenticationGateway {
     this.accounts.set(email, { password, cook });
     this.signedIn = cook;
     return cook;
+  }
+
+  async sendPasswordReset(email: string): Promise<void> {
+    this.passwordResets.push(email);
   }
 
   async signOut(): Promise<void> {

@@ -48,6 +48,10 @@
           }
         </label>
 
+        <a class="enlace -mt-3 self-end text-sm" routerLink="/forgot-password"
+          >¿Olvidaste tu clave?</a
+        >
+
         <button type="submit" class="boton-principal w-full" [disabled]="submission.submitting()">
           {{ submission.submitting() ? 'Ingresando…' : 'Ingresar' }}
         </button>
