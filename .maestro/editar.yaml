@@ -14,6 +14,13 @@ name: Editar una receta
 - extendedWaitUntil:
     visible: 'Título'
     timeout: 20000
+- scrollUntilVisible:
+    element: 'Título'
+    direction: DOWN
+    timeout: 30000
+    speed: 40
+    centerElement: true
+- waitForAnimationToEnd
 - tapOn: 'Título'
 - eraseText: 40
 - inputText: 'Tarta de acelga y queso'

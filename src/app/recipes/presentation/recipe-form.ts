@@ -24,6 +24,7 @@ export class RecipeForm {
   readonly form = input.required<PublishRecipeForm>();
   readonly photos = model<readonly SelectedPhoto[]>([]);
   readonly submitting = input(false);
+  readonly status = input<string | null>(null);
   readonly submitLabel = input.required<string>();
   readonly submittingLabel = input.required<string>();
   readonly submitted = output<void>();

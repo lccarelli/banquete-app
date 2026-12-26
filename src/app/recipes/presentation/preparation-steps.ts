@@ -1,3 +1,4 @@
+import { followForm } from '@shared/presentation/follow-form';
 import { CdkDrag, CdkDragDrop, CdkDragHandle, CdkDropList } from '@angular/cdk/drag-drop';
 import { Component, input } from '@angular/core';
 import { FormArray, ReactiveFormsModule } from '@angular/forms';
@@ -13,6 +14,10 @@ import { StepPhotoPicker } from './step-photo-picker';
 })
 export class PreparationSteps {
   readonly steps = input.required<FormArray<StepForm>>();
+
+  constructor() {
+    followForm(this.steps);
+  }
 
   protected readonly maxSteps = 40;
 

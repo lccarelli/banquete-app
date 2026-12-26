@@ -14,12 +14,17 @@
         </button>
       }
     </div>
-    <div class="plantilla plantilla-publicacion">
+    <div class="plantilla plantilla-receta">
       <app-photo-picker [(photos)]="photos" />
 
       <label class="caja">
         <span class="etiqueta">Título</span>
-        <input class="campo" formControlName="title" maxlength="55" />
+        <input
+          class="campo campo-titulo-receta"
+          formControlName="title"
+          maxlength="55"
+          placeholder="Tarta de acelga de la abuela"
+        />
         @if (fieldError(form().controls.title, 'Hasta 55 caracteres'); as message) {
           <span class="mensaje-error">{{ message }}</span>
         }
@@ -34,14 +39,25 @@
       </label>
 
       @if (kind() === 'recipe') {
-        <app-recipe-facts-fields [facts]="form().controls.facts" />
-        <app-ingredient-rows [ingredients]="form().controls.ingredients" />
-        <app-preparation-steps [steps]="form().controls.steps" />
+        <section class="tarjeta-seccion">
+          <app-ingredient-rows [ingredients]="form().controls.ingredients" />
+        </section>
+        <section class="tarjeta-seccion">
+          <app-preparation-steps [steps]="form().controls.steps" />
+        </section>
+        <section class="tarjeta-seccion">
+          <app-recipe-facts-fields [facts]="form().controls.facts" />
+        </section>
       }
 
-      <button type="submit" class="boton-principal w-full" [disabled]="submitting()">
-        {{ submitting() ? submittingLabel() : submitLabel() }}
-      </button>
+      <div class="barra-publicar">
+        @if (status()) {
+          <p class="estado-borrador" aria-live="polite">{{ status() }}</p>
+        }
+        <button type="submit" class="boton-principal" [disabled]="submitting()">
+          {{ submitting() ? submittingLabel() : submitLabel() }}
+        </button>
+      </div>
     </div>
   </div>
 </form>

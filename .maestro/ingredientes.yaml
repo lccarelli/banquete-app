@@ -26,10 +26,11 @@ name: Cargar ingredientes
     commands:
       - tapOn: 'Descartar borrador'
 - scrollUntilVisible:
-    element: 'Agregar ingrediente'
+    element: 'Ingredientes'
     direction: DOWN
     timeout: 60000
-    speed: 80
+    speed: 40
+    centerElement: true
 - waitForAnimationToEnd
 - runFlow:
     when:

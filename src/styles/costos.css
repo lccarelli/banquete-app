@@ -54,11 +54,11 @@
   }
 
   .portada-vista {
-    @apply aspect-[16/7] max-h-44 w-full rounded-2xl object-cover lg:aspect-[4/3] lg:max-h-none;
+    @apply aspect-[4/3] w-full rounded-3xl object-cover;
   }
 
   .portada-vacia {
-    @apply relative flex aspect-[16/7] max-h-44 w-full lg:aspect-[4/3] lg:max-h-none cursor-pointer flex-col items-center justify-center gap-1 px-4 rounded-2xl border-2 border-dashed border-linea-fuerte bg-hoja text-center text-suave hover:border-barra focus-within:border-barra;
+    @apply relative flex aspect-[16/7] w-full cursor-pointer flex-col items-center justify-center gap-1 px-4 rounded-3xl border-2 border-dashed border-linea-fuerte bg-hoja text-center text-suave hover:border-barra focus-within:border-barra;
   }
 
   .portada-texto {

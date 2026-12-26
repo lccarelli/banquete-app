@@ -1,30 +1,53 @@
 <section class="pagina pagina-publicacion">
-  <a class="enlace" routerLink="/recipes">← Volver</a>
-  <h1 class="titulo">Nueva publicación</h1>
+  @if (previewing()) {
+    <button type="button" class="enlace" (click)="previewing.set(false)">← Seguir editando</button>
+    <app-recipe-preview class="vista-previa" [form]="form" [photos]="photos()" />
+    @if (submission.errorMessage(); as message) {
+      <app-notice title="No se pudo publicar" (closed)="submission.errorMessage.set(null)">{{
+        message
+      }}</app-notice>
+    }
+    <div class="barra-publicar">
+      <button type="button" class="boton-secundario" (click)="previewing.set(false)">
+        Seguir editando
+      </button>
+      <button
+        type="button"
+        class="boton-principal"
+        [disabled]="submission.submitting()"
+        (click)="submit()"
+      >
+        {{ submission.submitting() ? 'Publicando…' : 'Publicar' }}
+      </button>
+    </div>
+  } @else {
+    <a class="enlace" routerLink="/recipes">← Volver</a>
+    <h1 class="titulo">Nueva publicación</h1>
 
-  @if (draft.restored()) {
-    <app-notice title="Recuperamos tu borrador" (closed)="draft.dismiss()">
-      Seguís donde lo dejaste.
-      <span class="acciones mt-2">
-        <button type="button" class="boton-secundario" (click)="draft.startOver()">
-          Descartar borrador
-        </button>
-      </span>
-    </app-notice>
+    @if (draft.restored()) {
+      <app-notice title="Recuperamos tu borrador" (closed)="draft.dismiss()">
+        Seguís donde lo dejaste.
+        <span class="acciones mt-2">
+          <button type="button" class="boton-secundario" (click)="draft.startOver()">
+            Descartar borrador
+          </button>
+        </span>
+      </app-notice>
+    }
+
+    @if (submission.errorMessage(); as message) {
+      <app-notice title="Revisá la receta" (closed)="submission.errorMessage.set(null)">{{
+        message
+      }}</app-notice>
+    }
+
+    <app-recipe-form
+      [form]="form"
+      [(photos)]="photos"
+      [status]="draft.saved() ? 'Guardado como borrador' : 'Se guarda solo mientras escribís'"
+      submitLabel="Ver cómo queda"
+      submittingLabel="Abriendo…"
+      (submitted)="preview()"
+    />
   }
-
-  @if (submission.errorMessage(); as message) {
-    <app-notice title="No se pudo publicar" (closed)="submission.errorMessage.set(null)">{{
-      message
-    }}</app-notice>
-  }
-
-  <app-recipe-form
-    [form]="form"
-    [(photos)]="photos"
-    [submitting]="submission.submitting()"
-    submitLabel="Publicar"
-    submittingLabel="Publicando…"
-    (submitted)="submit()"
-  />
 </section>

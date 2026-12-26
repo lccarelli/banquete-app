@@ -8,10 +8,13 @@ import { newPublishRecipeForm } from './publish-recipe.form';
 import { RecipeDraftAutosave } from './recipe-draft-autosave';
 import { toPublishRecipeCommand } from './recipe-draft.mapping';
 import { RecipeForm } from './recipe-form';
+import { RecipePreview } from './recipe-preview';
+import { toNewRecipe } from '../domain/new-recipe';
+import { DomainError } from '@shared/domain/domain-error';
 
 @Component({
   selector: 'app-publish-recipe',
-  imports: [RouterLink, Notice, RecipeForm],
+  imports: [RouterLink, Notice, RecipeForm, RecipePreview],
   templateUrl: './publish-recipe.page.html',
 })
 export class PublishRecipePage implements OnInit {
@@ -21,6 +24,7 @@ export class PublishRecipePage implements OnInit {
   protected readonly form = newPublishRecipeForm();
   protected readonly photos = signal<readonly SelectedPhoto[]>([]);
   protected readonly submission = new FormSubmission();
+  protected readonly previewing = signal(false);
   protected readonly draft = new RecipeDraftAutosave(
     this.form,
     this.photos,
@@ -29,6 +33,21 @@ export class PublishRecipePage implements OnInit {
 
   ngOnInit(): void {
     void this.draft.start();
+  }
+
+  protected preview(): void {
+    try {
+      toNewRecipe(toPublishRecipeCommand(this.form, newPhotoContents(this.photos())));
+      this.submission.errorMessage.set(null);
+      this.previewing.set(true);
+      window.scrollTo({ top: 0 });
+    } catch (error) {
+      if (!(error instanceof DomainError)) {
+        throw error;
+      }
+      this.submission.errorMessage.set(error.message);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }
 
   protected submit(): void {
