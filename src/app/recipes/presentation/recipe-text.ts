@@ -5,8 +5,8 @@ import { timesIn } from './kitchen-times';
 
 type Section = 'intro' | 'ingredients' | 'steps';
 
-const INGREDIENT_HEADER = /^ingredientes?$/i;
-const STEP_HEADER =
+export const INGREDIENT_HEADER = /^ingredientes?$/i;
+export const STEP_HEADER =
   /^(preparaci[oó]n|procedimiento|pasos|elaboraci[oó]n|instrucciones|modo de preparaci[oó]n)$/i;
 const BULLET = /^(?:[-*•·–]|\d+\s*[.)-](?!\d))\s*/;
 const QUANTITY_START = /^(?:\d|½|¼|¾|una?\s|uno\s|medi[oa]\s|pizca)/i;
@@ -56,7 +56,12 @@ export function readRecipeText(text: string): ReadRecipe {
       section = 'steps';
     } else if (line.endsWith(':')) {
       continue;
-    } else if (section === 'intro' && servings === undefined && YIELD.test(line)) {
+    } else if (
+      section !== 'steps' &&
+      servings === undefined &&
+      YIELD.test(line) &&
+      !looksLikeIngredient(line)
+    ) {
       servings = Number(YIELD.exec(line)?.[1]);
     } else if (section === 'steps') {
       addStep(line);
@@ -84,9 +89,11 @@ export function readRecipeText(text: string): ReadRecipe {
     }
   }
 
+  const lastNumbered = steps.map((step) => step.numbered).lastIndexOf(true);
+  const tail = lastNumbered >= 0 ? steps.splice(lastNumbered + 1) : [];
   const firstNumbered = steps.findIndex((step) => step.numbered);
   const lead = firstNumbered > 0 ? steps.splice(0, firstNumbered) : [];
-  notes.push(...lead.map((step) => step.line));
+  notes.push(...[...lead, ...tail].map((step) => step.line));
   const texts = steps.flatMap((step) => stepsOf(step.line));
   const minutes = texts.flatMap(timesIn).reduce((sum, each) => sum + each, 0);
   return {
