@@ -1,0 +1,71 @@
+<section class="pagina guardadas">
+  <h1 class="titulo">Guardadas</h1>
+
+  @if (failed()) {
+    <p class="tarjeta estado-vacio" role="alert">
+      No pudimos traer tus guardadas. Revisá la conexión y
+      <button type="button" class="enlace" (click)="load()">probá de nuevo</button>.
+    </p>
+  } @else if (recipes(); as saved) {
+    @if (saved.length === 0) {
+      <p class="tarjeta estado-vacio">
+        Todavía no guardaste ninguna receta. Tocá el marcador en cualquiera y la vas a encontrar
+        acá, en su letra.
+      </p>
+    } @else {
+      <label class="buscar-guardadas">
+        <span class="sr-only">Buscar en tus guardadas</span>
+        <input
+          type="search"
+          placeholder="Buscar en tus guardadas"
+          [ngModel]="search()"
+          (ngModelChange)="search.set($event)"
+        />
+      </label>
+
+      @for (group of groups(); track group.letter) {
+        <section class="letra-guardadas" [attr.aria-labelledby]="'letra-' + group.letter">
+          <h2 class="letra-titulo" [id]="'letra-' + group.letter">
+            <span class="letra-pestana">{{ group.letter }}</span>
+            <span class="letra-cuenta">{{ countText(group.items.length) }}</span>
+          </h2>
+          <ul class="lista-guardadas">
+            @for (recipe of group.items; track recipe.id) {
+              <li>
+                <a class="guardada" [routerLink]="['/recipes', recipe.id]">
+                  @if (recipe.content.photoUrls[0]; as cover) {
+                    <img class="guardada-foto" [src]="cover" alt="" loading="lazy" />
+                  } @else {
+                    <span class="guardada-foto"
+                      ><app-generic-cover [kind]="recipe.content.kind" [small]="true"
+                    /></span>
+                  }
+                  <span class="guardada-texto">
+                    <span class="guardada-titulo">{{ recipe.content.title }}</span>
+                    <span class="guardada-autor">&#64;{{ recipe.author.username }}</span>
+                  </span>
+                </a>
+              </li>
+            }
+          </ul>
+        </section>
+      } @empty {
+        <p class="tarjeta estado-vacio">Ninguna guardada se llama así.</p>
+      }
+
+      <nav class="indice-letras" aria-label="Índice de la A a la Z">
+        @for (letter of letters; track letter) {
+          @if (present().has(letter)) {
+            <button type="button" class="indice-letra" (click)="jumpTo(letter)">
+              {{ letter }}
+            </button>
+          } @else {
+            <span class="indice-letra apagada" aria-hidden="true">{{ letter }}</span>
+          }
+        }
+      </nav>
+    }
+  } @else {
+    <p class="meta" role="status">Abriendo tu recetario…</p>
+  }
+</section>
