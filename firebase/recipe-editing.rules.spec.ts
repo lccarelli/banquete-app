@@ -90,7 +90,8 @@ describe('editing a recipe', () => {
     await expect(
       editAs('ana', { kind: 'postre', ingredients: [], steps: [], facts: {} }),
     ).toBeDenied();
-    await expect(editAs('ana', { note: '' })).toBeDenied();
+    await expect(editAs('ana', { note: 'a'.repeat(2001) })).toBeDenied();
+    await expect(editAs('ana', { note: '' })).toBeAllowed();
     await expect(editAs('ana', { photoUrls: [photoUrl('juan')] })).toBeDenied();
   });
 
