@@ -1,9 +1,8 @@
 import { Icon } from '@shared/presentation/icon';
-import { Component, input } from '@angular/core';
+import { Component, ElementRef, afterNextRender, inject, input, Injector } from '@angular/core';
 import { FormArray, ReactiveFormsModule } from '@angular/forms';
-import { MEASURE_UNITS } from '../domain/measure-unit';
+import { measureText, readIngredientLine } from './ingredient-line';
 import { IngredientForm, newIngredientForm } from './publish-recipe.form';
-import { UNIT_NAMES } from './recipe-labels';
 
 @Component({
   selector: 'app-ingredient-rows',
@@ -11,17 +10,41 @@ import { UNIT_NAMES } from './recipe-labels';
   templateUrl: './ingredient-rows.html',
 })
 export class IngredientRows {
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly injector = inject(Injector);
+
   readonly ingredients = input.required<FormArray<IngredientForm>>();
 
-  protected readonly units = MEASURE_UNITS;
-  protected readonly unitNames = UNIT_NAMES;
   protected readonly maxRows = 40;
+
+  protected reading(line: string): { measure: string; name: string } | null {
+    const ingredient = readIngredientLine(line);
+    return ingredient && { measure: measureText(ingredient), name: ingredient.name };
+  }
 
   protected add(): void {
     this.ingredients().push(newIngredientForm());
+    afterNextRender(() => this.focusRow(this.ingredients().length - 1), {
+      injector: this.injector,
+    });
+  }
+
+  protected next(event: Event, index: number): void {
+    event.preventDefault();
+    if (index < this.ingredients().length - 1) {
+      this.focusRow(index + 1);
+    } else if (this.ingredients().length < this.maxRows) {
+      this.add();
+    }
   }
 
   protected remove(index: number): void {
     this.ingredients().removeAt(index);
+  }
+
+  private focusRow(index: number): void {
+    this.host.nativeElement
+      .querySelectorAll<HTMLInputElement>('.ingrediente-linea input')
+      [index]?.focus();
   }
 }

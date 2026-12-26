@@ -2,6 +2,7 @@ import { PublishRecipeCommand } from '../application/publish-recipe.command';
 import { NewRecipe } from '../domain/new-recipe';
 import { hasFacts } from '../domain/recipe-facts';
 import { PreparationStep } from '../domain/preparation-step';
+import { readIngredientLine, writeIngredientLine } from './ingredient-line';
 import { newPhotoContents, storedPhotoUrls, toSelectedPhoto, toStoredPhoto } from './photo-picker';
 import {
   PublishRecipeForm,
@@ -38,8 +39,8 @@ export function toRecipeDraft(form: PublishRecipeForm, photos: readonly Blob[]):
     title,
     note,
     ingredients: ingredients
-      .filter((ingredient) => ingredient.name.trim() !== '' || ingredient.quantity !== null)
-      .map((ingredient) => ({ ...ingredient, quantity: optional(ingredient.quantity) })),
+      .map(({ line }) => readIngredientLine(line))
+      .filter((ingredient) => ingredient !== null),
     steps: steps.filter(isFilledStep).map(toStep),
     facts: {
       yield:
@@ -72,7 +73,7 @@ export function restoreRecipeDraft(form: PublishRecipeForm, draft: NewRecipe): v
   const { ingredients, steps } = form.controls;
   ingredients.clear();
   draft.ingredients.forEach((ingredient) =>
-    ingredients.push(newIngredientForm({ ...ingredient, quantity: ingredient.quantity ?? null })),
+    ingredients.push(newIngredientForm(writeIngredientLine(ingredient))),
   );
   steps.clear();
   draft.steps.forEach((step) => steps.push(newStepForm(toStepValue(step))));

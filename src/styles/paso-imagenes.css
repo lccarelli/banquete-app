@@ -71,10 +71,6 @@
     @apply flex items-baseline gap-3;
   }
 
-  .ingrediente-medida {
-    @apply min-w-16 shrink-0 text-right font-sans text-[0.95rem] font-semibold text-primario;
-  }
-
   .texto-suave {
     @apply text-suave;
   }

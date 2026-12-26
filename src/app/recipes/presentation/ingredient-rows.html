@@ -1,33 +1,25 @@
 <fieldset class="seccion-ingredientes">
   <legend class="etiqueta">Ingredientes</legend>
+  <p class="meta">Escribilo como lo dirías, por ejemplo “200 g de harina” o “sal a gusto”.</p>
   <div class="ingredientes">
     @for (row of ingredients().controls; track row; let index = $index) {
       <div class="ingrediente-fila" [formGroup]="row">
         <span class="numero-paso" aria-hidden="true">{{ index + 1 }}</span>
-        <input
-          class="campo ingrediente-nombre"
-          formControlName="name"
-          placeholder="Ingrediente"
-          [attr.aria-label]="'Ingrediente ' + (index + 1)"
-        />
-        <div class="ingrediente-medida">
-          @if (row.controls.unit.value !== 'to-taste') {
-            <input
-              class="campo ingrediente-cantidad"
-              type="number"
-              inputmode="decimal"
-              min="0"
-              step="any"
-              formControlName="quantity"
-              placeholder="Cantidad"
-              aria-label="Cantidad"
-            />
+        <div class="ingrediente-linea">
+          <input
+            class="campo"
+            formControlName="line"
+            autocomplete="off"
+            [placeholder]="index === 0 ? '200 g de harina' : 'Otro ingrediente'"
+            [attr.aria-label]="'Ingrediente ' + (index + 1)"
+            [attr.aria-describedby]="'lectura-' + index"
+            (keydown.enter)="next($event, index)"
+          />
+          @if (reading(row.controls.line.value); as read) {
+            <span class="ingrediente-lectura" [id]="'lectura-' + index">
+              <strong>{{ read.measure }}</strong> {{ read.name }}
+            </span>
           }
-          <select class="campo ingrediente-unidad" aria-label="Medida" formControlName="unit">
-            @for (unit of units; track unit) {
-              <option [value]="unit">{{ unitNames[unit] }}</option>
-            }
-          </select>
         </div>
         <button
           type="button"
