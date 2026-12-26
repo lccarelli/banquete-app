@@ -5,7 +5,7 @@ const BLOCKS = 'h1, h2, h3, h4, h5, h6, p, li, div, tr, section, article';
 const HEADING_MARK = '\u0002';
 const INGREDIENTS_START = /^ingredientes?\b/i;
 const STEPS_START =
-  /^(?:preparaci[oó]n|procedimiento|pasos|elaboraci[oó]n|instrucciones|modo de preparaci[oó]n)\b|paso a paso/i;
+  /(?:^(?:preparaci[oó]n|procedimiento|pasos|elaboraci[oó]n|instrucciones|modo de preparaci[oó]n)\b)|(?:paso a paso)/i;
 const TITLE_MAX_LENGTH = 55;
 const NOTE_MAX_LENGTH = 2000;
 const INGREDIENT_LOOKAHEAD = 3;
