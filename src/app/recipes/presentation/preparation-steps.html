@@ -24,19 +24,34 @@
         </button>
         <span class="numero-paso" aria-hidden="true">{{ index + 1 }}</span>
         <div class="paso-cuerpo">
-          <input
-            class="campo paso-titulo"
-            formControlName="title"
-            placeholder="Título del paso (opcional)"
-            aria-label="Título del paso (opcional)"
-          />
+          @if (step.controls.title.value || titled().has(step)) {
+            <input
+              class="campo paso-titulo"
+              formControlName="title"
+              placeholder="Por ejemplo: La masa"
+              aria-label="Título de la etapa"
+            />
+          }
           <textarea
             class="campo"
-            rows="5"
+            rows="3"
             formControlName="text"
-            placeholder="Descripción del paso (opcional)"
+            placeholder="Contá qué hacés en este paso"
+            enterkeyhint="next"
             [attr.aria-label]="'Paso ' + (index + 1)"
+            (keydown.enter)="next($event, index)"
           ></textarea>
+          @if (timerOf(step.controls.text.value); as timer) {
+            <span class="chip-temporizador">
+              <app-icon name="clock" [small]="true" />
+              Temporizador de {{ timer }}
+            </span>
+          }
+          @if (!step.controls.title.value && !titled().has(step)) {
+            <button type="button" class="enlace-chico" (click)="addTitle(step)">
+              Ponerle título a esta etapa
+            </button>
+          }
           <app-step-photo-picker
             [step]="index + 1"
             [room]="photoRoom(step)"

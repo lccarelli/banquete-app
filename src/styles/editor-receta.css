@@ -46,4 +46,12 @@
   .seccion-vista-previa {
     @apply mt-6 flex flex-col gap-3;
   }
+
+  .enlace-chico {
+    @apply self-start text-sm text-enlace underline-offset-2 hover:underline;
+  }
+
+  .chip-temporizador {
+    @apply inline-flex min-h-9 items-center gap-1.5 self-start rounded-full bg-acento px-3 text-sm text-acento-tinta;
+  }
 }
