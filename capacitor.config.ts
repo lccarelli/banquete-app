@@ -6,6 +6,10 @@ const config: CapacitorConfig = {
   appName: 'Banquete',
   webDir: 'dist/banquete-app/browser',
   plugins: {
+    SplashScreen: {
+      backgroundColor: '#eeece8',
+      launchShowDuration: 300,
+    },
     Keyboard: {
       resize: KeyboardResize.None,
     },
