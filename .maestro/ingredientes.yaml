@@ -44,6 +44,11 @@ name: Cargar ingredientes
 - waitForAnimationToEnd
 - inputText: '1 1/2 tazas de leche'
 - pressKey: Enter
+- runFlow:
+    when:
+      notVisible: 'Otro ingrediente'
+    commands:
+      - tapOn: 'Agregar ingrediente'
 - inputText: 'sal a gusto'
 - assertVisible: '1,5 tazas'
 - assertVisible: 'sal a gusto'

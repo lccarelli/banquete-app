@@ -43,3 +43,20 @@ name: Pegar una receta
     visible: 'Nueva publicación'
     timeout: 10000
 - assertVisible: 'Locro'
+- scrollUntilVisible:
+    element: 'Temporizador de 3 h'
+    direction: DOWN
+    timeout: 60000
+    speed: 40
+    centerElement: true
+- assertVisible: 'Ponerle título a esta etapa'
+- takeScreenshot: 17-pasos
+- tapOn: 'Cocinar 3 horas.'
+- pressKey: Enter
+- runFlow:
+    when:
+      notVisible: 'Contá qué hacés en este paso'
+    commands:
+      - tapOn: 'Agregar paso'
+- inputText: 'Servir caliente.'
+- assertVisible: 'Servir caliente.'

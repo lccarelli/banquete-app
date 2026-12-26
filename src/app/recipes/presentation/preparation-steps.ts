@@ -1,11 +1,20 @@
 import { followForm } from '@shared/presentation/follow-form';
 import { CdkDrag, CdkDragDrop, CdkDragHandle, CdkDropList } from '@angular/cdk/drag-drop';
-import { Component, input } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  Injector,
+  afterNextRender,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
 import { FormArray, ReactiveFormsModule } from '@angular/forms';
 import { Icon } from '@shared/presentation/icon';
 import { MAX_RECIPE_STEP_PHOTOS, MAX_STEP_PHOTOS } from '../domain/step-photos';
 import { StepForm, newStepForm } from './publish-recipe.form';
 import { StepPhotoPicker } from './step-photo-picker';
+import { timerText, timesIn } from './kitchen-times';
 
 @Component({
   selector: 'app-preparation-steps',
@@ -19,7 +28,37 @@ export class PreparationSteps {
     followForm(this.steps);
   }
 
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly injector = inject(Injector);
+
   protected readonly maxSteps = 40;
+  protected readonly titled = signal<ReadonlySet<StepForm>>(new Set());
+
+  protected timerOf(text: string): string | null {
+    const [minutes] = timesIn(text);
+    return minutes ? timerText(minutes) : null;
+  }
+
+  protected addTitle(step: StepForm): void {
+    this.titled.update((steps) => new Set([...steps, step]));
+  }
+
+  protected next(event: Event, index: number): void {
+    if ((event as KeyboardEvent).shiftKey) {
+      return;
+    }
+    event.preventDefault();
+    if (index === this.steps().length - 1) {
+      this.add();
+    }
+    afterNextRender(() => this.focusStep(index + 1), { injector: this.injector });
+  }
+
+  private focusStep(index: number): void {
+    this.host.nativeElement
+      .querySelectorAll<HTMLTextAreaElement>('.paso-cuerpo textarea')
+      [index]?.focus();
+  }
 
   protected add(): void {
     this.steps().push(newStepForm());
