@@ -19,7 +19,7 @@ const headerOf = (line: string): string => line.replace(/[:\s]+$/, '').replace(/
 const withoutBullet = (line: string): string => line.replace(BULLET, '').trim();
 const stepsOf = (line: string): string[] =>
   BULLET.test(line) ? [withoutBullet(line)] : line.split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚÑ¿¡])/);
-const looksLikeIngredient = (line: string): boolean =>
+export const looksLikeIngredient = (line: string): boolean =>
   QUANTITY_START.test(withoutBullet(line)) || /(?:a gusto|c\/n)$/i.test(line);
 const looksLikeItem = (line: string): boolean =>
   withoutBullet(line).split(/\s+/).length <= SHORT_ITEM_WORDS &&
@@ -54,6 +54,9 @@ export function readRecipeText(text: string): ReadRecipe {
       section = 'ingredients';
     } else if (STEP_HEADER.test(header)) {
       section = 'steps';
+    } else if (line.includes('|')) {
+      notes.push(line);
+      servings ??= YIELD.test(line) ? Number(YIELD.exec(line)?.[1]) : undefined;
     } else if (line.endsWith(':')) {
       continue;
     } else if (
@@ -94,7 +97,8 @@ export function readRecipeText(text: string): ReadRecipe {
   const firstNumbered = steps.findIndex((step) => step.numbered);
   const lead = firstNumbered > 0 ? steps.splice(0, firstNumbered) : [];
   notes.push(...[...lead, ...tail].map((step) => step.line));
-  const texts = steps.flatMap((step) => stepsOf(step.line));
+  const texts =
+    steps.length === 1 ? stepsOf(steps[0].line) : steps.map((step) => withoutBullet(step.line));
   const minutes = texts.flatMap(timesIn).reduce((sum, each) => sum + each, 0);
   return {
     kind: 'recipe',

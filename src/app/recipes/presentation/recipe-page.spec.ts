@@ -47,6 +47,33 @@ describe('readRecipePage', () => {
     );
   });
 
+  it('finds the recipe below headings that only index the page', () => {
+    const recipe = readRecipePage(
+      `<h1>Manzanas asadas: el postre más fácil</h1>
+      <h3>Ingredientes para hacer manzanas asadas:</h3><h3>Receta paso a paso:</h3>
+      <h2>Por qué hacerlas</h2><p>Porque son ricas.</p>
+      <p><strong>Ingredientes para hacer manzanas asadas:</strong></p>
+      <ul><li>4 manzanas medianas</li><li>1 cdita. de canela</li></ul>
+      <p><strong>Receta paso a paso:</strong></p>
+      <ol><li>Vaciar las manzanas. Rellenarlas.</li><li>Cocinar a 180°C 15 minutos.</li></ol>
+      <p>Tiempo: 10 min | Porciones: 4</p>
+      <h2>Preguntas frecuentes</h2><p>¿Se pueden congelar? Sí.</p>`,
+      'https://cocina.test/manzanas',
+    );
+
+    expect(recipe?.title).toBe('Manzanas asadas');
+    expect(recipe?.facts.yield).toEqual({ amount: 4, per: 'servings' });
+    expect(recipe?.ingredients).toEqual([
+      { name: 'manzanas medianas', quantity: 4, unit: 'unit' },
+      { name: 'canela', quantity: 1, unit: 'teaspoon' },
+    ]);
+    expect(recipe?.steps.map((step) => step.text)).toEqual([
+      'Vaciar las manzanas. Rellenarlas.',
+      'Cocinar a 180°C 15 minutos.',
+    ]);
+    expect(recipe?.note).toBe('Tiempo: 10 min | Porciones: 4\n\nReceta de cocina.test');
+  });
+
   it('gives nothing for a page without ingredients', () => {
     expect(readRecipePage('<h1>Hola</h1><p>Nada</p>', 'https://cocina.test')).toBeNull();
   });

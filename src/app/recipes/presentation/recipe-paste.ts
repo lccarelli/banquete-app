@@ -41,7 +41,9 @@ export class RecipePaste implements OnInit {
     this.reading.set(true);
     try {
       const html = await this.pages.read(text);
-      this.show(readRecipeJsonLd(html, text) ?? readRecipePage(html, text));
+      const fromData = readRecipeJsonLd(html, text);
+      const hasContent = !!fromData && fromData.ingredients.length + fromData.steps.length > 0;
+      this.show(hasContent ? fromData : (readRecipePage(html, text) ?? fromData));
     } catch (error) {
       if (!(error instanceof PageUnavailable)) {
         throw error;
