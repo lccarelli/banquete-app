@@ -1,4 +1,4 @@
-const TIME = /(\d+(?:[.,]\d+)?)\s*(horas?|hs?|minutos?|min)\b/gi;
+const TIME = /(?<![\d.,])(\d+(?:[.,]\d+)?) ?(horas?|hs?|minutos?|min)\b/gi;
 const ISO_DURATION = /^P(?:\d+D)?T?(?:(\d+)H)?(?:(\d+)M)?/i;
 
 export function timesIn(text: string): number[] {
