@@ -8,9 +8,9 @@ type Section = 'intro' | 'ingredients' | 'steps';
 export const INGREDIENT_HEADER = /^ingredientes?$/i;
 export const STEP_HEADER =
   /^(preparaci[oó]n|procedimiento|pasos|elaboraci[oó]n|instrucciones|modo de preparaci[oó]n)$/i;
-const BULLET = /^(?:[-*•·–]|\d+\s*[.)-](?!\d))\s*/;
+const BULLET = /^(?:[-*•·–]|\d{1,3} ?[.)-](?!\d))/;
 const QUANTITY_START = /^(?:\d|½|¼|¾|una?\s|uno\s|medi[oa]\s|pizca)/i;
-const YIELD = /\b(?:rinde|porciones|para)\s*:?\s*(\d+)/i;
+const YIELD = /\b(?:rinde|porciones|para):? ?(\d+)/i;
 const TITLE_MAX_LENGTH = 55;
 const SHORT_ITEM_WORDS = 4;
 const INFINITIVE_START = /^\p{L}+(?:ar|er|ir)(?:l[oa]s?)?\b/iu;

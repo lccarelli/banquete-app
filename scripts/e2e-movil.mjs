@@ -3,8 +3,13 @@ import { resetFirebaseData } from './devices/firebase-emulators.mjs';
 import { iosDeviceId } from './devices/ios.mjs';
 import { ANDROID_HOME, read, run, runAsync } from './devices/processes.mjs';
 
-const requested = process.argv[2];
-const platforms = requested ? [requested] : ['ios', 'android'];
+const PLATFORMS = ['ios', 'android'];
+const requested = PLATFORMS.find((platform) => platform === process.argv[2]);
+if (process.argv[2] && !requested) {
+  console.error('Uso: npm run e2e:movil [-- ios | android]');
+  process.exit(1);
+}
+const platforms = requested ? [requested] : PLATFORMS;
 const deviceIds = {
   ios: () =>
     read('xcrun', ['simctl', 'list', 'devices', 'booted']).includes(iosDeviceId())
