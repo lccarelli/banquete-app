@@ -3,6 +3,7 @@ flows:
 executionOrder:
   continueOnFailure: false
   flowsOrder:
+    - Recuperar la clave
     - Ingresar
     - Ver el feed
     - Abrir una receta

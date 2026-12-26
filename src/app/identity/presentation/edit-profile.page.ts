@@ -1,6 +1,7 @@
 import { Router, RouterLink } from '@angular/router';
 import { fieldError } from '@shared/presentation/field-error';
 import { Notice } from '@shared/presentation/notice';
+import { LockSetting } from './lock-setting';
 import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { FormSubmission } from '@shared/presentation/form-submission';
@@ -13,7 +14,7 @@ const AVATAR_SIDE = 512;
 
 @Component({
   selector: 'app-edit-profile',
-  imports: [ReactiveFormsModule, RouterLink, Notice],
+  imports: [ReactiveFormsModule, RouterLink, Notice, LockSetting],
   templateUrl: './edit-profile.page.html',
 })
 export class EditProfilePage implements OnInit {
