@@ -1,0 +1,82 @@
+<section class="pagina recetarios">
+  <h1 class="titulo">Guardadas</h1>
+  <app-saved-tabs />
+  <p class="meta">
+    Armá recetarios para una ocasión. Todo lo que sumes queda también en tus guardadas.
+  </p>
+
+  @if (failed()) {
+    <p class="tarjeta estado-vacio" role="alert">
+      No pudimos traer tus recetarios. Revisá la conexión y
+      <button type="button" class="enlace" (click)="load()">probá de nuevo</button>.
+    </p>
+  } @else if (cookbooks(); as mine) {
+    <ul class="lista-recetarios">
+      @for (cookbook of mine; track cookbook.id) {
+        <li>
+          <a class="recetario" [routerLink]="['/account/saved/cookbooks', cookbook.id]">
+            <span class="recetario-tapa" aria-hidden="true">
+              @for (cover of cookbook.coverUrls; track $index) {
+                <img [src]="cover" alt="" loading="lazy" />
+              } @empty {
+                <app-icon name="bookmark" />
+              }
+            </span>
+            <span class="recetario-texto">
+              <span class="recetario-nombre">{{ cookbook.name }}</span>
+              <span class="recetario-cuenta">{{ countText(cookbook.recipeCount) }}</span>
+              @if (cookbook.about) {
+                <span class="recetario-para">{{ cookbook.about }}</span>
+              }
+            </span>
+          </a>
+        </li>
+      }
+    </ul>
+
+    @if (creating()) {
+      <form class="tarjeta nuevo-recetario" (ngSubmit)="create()">
+        <h2 class="titulo-seccion">Nuevo recetario</h2>
+        @if (createError(); as message) {
+          <p class="mensaje-error" role="alert">{{ message }}</p>
+        }
+        <label class="caja">
+          <span class="etiqueta">Nombre</span>
+          <input
+            class="campo"
+            name="name"
+            placeholder="Fiestas 2026"
+            [maxlength]="nameMax"
+            [ngModel]="name()"
+            (ngModelChange)="name.set($event)"
+          />
+        </label>
+        <label class="caja">
+          <span class="etiqueta">Para qué es (opcional)</span>
+          <input
+            class="campo"
+            name="about"
+            placeholder="Navidad y Año Nuevo con la familia"
+            [maxlength]="aboutMax"
+            [ngModel]="about()"
+            (ngModelChange)="about.set($event)"
+          />
+        </label>
+        <div class="modal-acciones">
+          <button type="button" class="boton-secundario" (click)="creating.set(false)">
+            Cancelar
+          </button>
+          <button type="submit" class="boton-principal" [disabled]="sending() || !name().trim()">
+            {{ sending() ? 'Creando…' : 'Crear recetario' }}
+          </button>
+        </div>
+      </form>
+    } @else {
+      <button type="button" class="boton-nuevo-recetario" (click)="creating.set(true)">
+        <app-icon name="plus" [small]="true" /> Nuevo recetario
+      </button>
+    }
+  } @else {
+    <p class="meta" role="status">Abriendo tus recetarios…</p>
+  }
+</section>

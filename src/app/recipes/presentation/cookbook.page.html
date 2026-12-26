@@ -1,0 +1,79 @@
+@let state = opened();
+<section class="pagina recetarios">
+  <a class="enlace volver-recetarios" routerLink="/account/saved/cookbooks">Mis recetarios</a>
+
+  @if (state === 'failed') {
+    <p class="tarjeta estado-vacio" role="alert">
+      No pudimos abrir el recetario. Revisá la conexión y
+      <button type="button" class="enlace" (click)="retry()">probá de nuevo</button>.
+    </p>
+  } @else if (state === 'missing') {
+    <p class="tarjeta estado-vacio">Este recetario ya no existe o no te invitaron.</p>
+  } @else if (state) {
+    <header class="recetario-encabezado">
+      <h1 class="titulo">{{ state.cookbook.name }}</h1>
+      <p class="meta">
+        {{ countText(state.cookbook.recipeCount) }}
+        @if (state.cookbook.about) {
+          <br />{{ state.cookbook.about }}
+        }
+      </p>
+    </header>
+
+    @if (actionError(); as message) {
+      <p class="mensaje-error" role="alert">{{ message }}</p>
+    }
+
+    <ul class="lista-guardadas">
+      @for (recipe of state.recipes; track recipe.id) {
+        <li class="recetario-receta">
+          <a class="guardada" [routerLink]="['/recipes', recipe.id]">
+            @if (recipe.content.photoUrls[0]; as cover) {
+              <img class="guardada-foto" [src]="cover" alt="" loading="lazy" />
+            } @else {
+              <span class="guardada-foto"
+                ><app-generic-cover [kind]="recipe.content.kind" [small]="true"
+              /></span>
+            }
+            <span class="guardada-texto">
+              <span class="guardada-titulo">{{ recipe.content.title }}</span>
+              <span class="guardada-autor">&#64;{{ recipe.author.username }}</span>
+            </span>
+          </a>
+          <button
+            type="button"
+            class="boton-secundario recetario-quitar"
+            [attr.aria-label]="'Sacar ' + recipe.content.title + ' del recetario'"
+            (click)="take(state, recipe.id)"
+          >
+            Sacar
+          </button>
+        </li>
+      } @empty {
+        <li class="tarjeta estado-vacio">
+          Todavía no tiene recetas. Abrí una receta, tocá Guardar y elegí este recetario.
+        </li>
+      }
+    </ul>
+
+    @if (confirmingRemoval()) {
+      <div class="tarjeta borrar-recetario" role="alertdialog" aria-labelledby="borrar-titulo">
+        <p id="borrar-titulo">
+          ¿Borrar {{ state.cookbook.name }}? Las recetas siguen en tus guardadas.
+        </p>
+        <div class="modal-acciones">
+          <button type="button" class="boton-secundario" (click)="confirmingRemoval.set(false)">
+            Cancelar
+          </button>
+          <button type="button" class="boton-principal" (click)="remove(state)">Borrar</button>
+        </div>
+      </div>
+    } @else {
+      <button type="button" class="enlace borrar-enlace" (click)="confirmingRemoval.set(true)">
+        Borrar recetario
+      </button>
+    }
+  } @else {
+    <p class="meta" role="status">Abriendo el recetario…</p>
+  }
+</section>

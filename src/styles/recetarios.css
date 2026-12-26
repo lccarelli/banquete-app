@@ -1,0 +1,119 @@
+@layer components {
+  .solapas-guardadas {
+    @apply flex rounded-full bg-hoja p-1;
+  }
+
+  .solapas-guardadas a {
+    @apply grid min-h-10 flex-1 place-items-center rounded-full text-sm font-medium text-tinta no-underline anillo-foco;
+  }
+
+  .solapas-guardadas a.activa {
+    @apply bg-primario text-sobre-primario;
+  }
+
+  .pagina.recetarios {
+    @apply gap-5;
+  }
+
+  .lista-recetarios {
+    @apply m-0 flex list-none flex-col gap-3 p-0;
+  }
+
+  .recetario {
+    @apply flex items-center gap-4 rounded-3xl bg-hoja p-3 text-tinta no-underline anillo-foco hover:shadow-hoja;
+  }
+
+  .recetario-tapa {
+    @apply grid size-20 flex-none grid-cols-2 grid-rows-2 place-items-center overflow-hidden rounded-2xl bg-secundario text-primario;
+  }
+
+  .recetario-tapa img {
+    @apply size-full object-cover;
+  }
+
+  .recetario-tapa img:only-child,
+  .recetario-tapa app-icon {
+    @apply col-span-2 row-span-2;
+  }
+
+  .recetario-texto {
+    @apply flex min-w-0 flex-col gap-1;
+  }
+
+  .recetario-nombre {
+    @apply truncate font-serif text-lg font-bold;
+  }
+
+  .recetario-cuenta,
+  .recetario-para {
+    @apply text-sm text-suave;
+  }
+
+  .boton-nuevo-recetario {
+    @apply flex min-h-13 items-center justify-center gap-2 rounded-full border-2 border-dashed border-linea text-[0.9375rem] font-medium text-primario anillo-foco;
+  }
+
+  .nuevo-recetario,
+  .borrar-recetario {
+    @apply flex flex-col gap-3;
+  }
+
+  .recetario-receta {
+    @apply flex items-center gap-2;
+  }
+
+  .recetario-receta .guardada {
+    @apply min-w-0 flex-1;
+  }
+
+  .recetario-quitar {
+    @apply min-h-11 flex-none px-4;
+  }
+
+  .volver-recetarios,
+  .borrar-enlace {
+    @apply self-start;
+  }
+
+  .hoja-guardar {
+    @apply mx-auto mt-auto max-w-lg overflow-y-auto rounded-t-3xl rounded-b-none pb-[max(1.5rem,env(safe-area-inset-bottom))];
+    margin-bottom: var(--teclado, 0px);
+    max-height: calc(100dvh - var(--teclado, 0px) - 2rem);
+  }
+
+  .hoja-guardar::backdrop {
+    background: color-mix(in oklab, var(--color-tinta) 50%, transparent);
+  }
+
+  .hoja-guardar-encabezado {
+    @apply flex items-center gap-3;
+  }
+
+  .hoja-guardar-foto {
+    @apply size-14 rounded-xl object-cover;
+  }
+
+  .opciones-guardar {
+    @apply m-0 flex list-none flex-col gap-1 p-0;
+  }
+
+  .opcion-guardar {
+    @apply flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl px-2 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-primario;
+  }
+
+  .opcion-guardar input {
+    @apply size-6 flex-none accent-primario;
+  }
+
+  .opcion-guardar-texto {
+    @apply flex min-w-0 flex-col;
+  }
+
+  .opcion-guardar-nombre {
+    @apply font-medium;
+  }
+
+  .nuevo-recetario-rapido {
+    @apply flex flex-col gap-2;
+  }
+}

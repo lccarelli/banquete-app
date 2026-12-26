@@ -1,0 +1,43 @@
+appId: com.trantor.banquete
+name: Armar un recetario
+---
+- launchApp
+- extendedWaitUntil:
+    visible: 'Tarta de acelga'
+    timeout: 20000
+- tapOn: 'Tarta de acelga'
+- extendedWaitUntil:
+    visible: 'Ingredientes'
+    timeout: 20000
+- tapOn: 'Guardar receta|Guardada, elegir dónde'
+- extendedWaitUntil:
+    visible: 'Guardar en…'
+    timeout: 10000
+- tapOn: '.*Nuevo recetario'
+- tapOn: 'Nombre del recetario'
+- inputText: 'Fiestas 2026'
+- hideKeyboard
+- tapOn:
+    text: 'Crear y sumar'
+    optional: true
+- extendedWaitUntil:
+    notVisible: 'Crear y sumar'
+    timeout: 10000
+- assertVisible: 'Fiestas 2026'
+- takeScreenshot: 07-guardar-en
+- tapOn: 'Listo'
+- extendedWaitUntil:
+    notVisible: 'Guardar en…'
+    timeout: 10000
+- tapOn: 'Cerrar'
+- extendedWaitUntil:
+    visible: 'Guardadas'
+    timeout: 10000
+- tapOn: 'Guardadas'
+- tapOn: 'Mis recetarios'
+- tapOn: 'Fiestas 2026.*'
+- extendedWaitUntil:
+    visible: 'Tarta de acelga.*'
+    timeout: 20000
+- assertVisible: 'Sacar Tarta de acelga del recetario'
+- takeScreenshot: 08-recetario
