@@ -18,34 +18,23 @@
   }
 
   .ingrediente-fila > .numero-paso {
-    @apply col-start-1 row-start-1;
+    @apply self-start mt-3;
   }
 
-  .ingrediente-fila > .ingrediente-medida {
-    @apply col-span-full row-start-2 grid grid-cols-[7rem_minmax(0,1fr)] gap-2 sm:col-span-1 sm:col-start-2 sm:row-start-1;
+  .ingrediente-linea {
+    @apply flex min-w-0 flex-col gap-1;
   }
 
-  .ingrediente-cantidad {
-    @apply min-w-0 text-center;
-    appearance: textfield;
+  .ingrediente-lectura {
+    @apply px-1 text-xs text-suave;
   }
 
-  .ingrediente-cantidad::-webkit-inner-spin-button,
-  .ingrediente-cantidad::-webkit-outer-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-  }
-
-  .ingrediente-unidad {
-    @apply min-h-11 min-w-0 cursor-pointer;
-  }
-
-  .ingrediente-fila > .ingrediente-nombre {
-    @apply col-start-2 row-start-1 sm:col-start-3;
+  .ingrediente-lectura strong {
+    @apply font-semibold text-primario;
   }
 
   .ingrediente-fila > .boton-icono {
-    @apply col-start-3 row-start-1 size-9 sm:col-start-4 sm:size-10;
+    @apply size-9 self-start mt-1 sm:size-10;
   }
 
   .ingrediente-error {

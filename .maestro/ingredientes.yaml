@@ -1,0 +1,50 @@
+appId: com.trantor.banquete
+name: Cargar ingredientes
+---
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: 'Experiencias'
+    timeout: 20000
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn:
+          point: '90%,84%'
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn: 'Publicar receta'
+- extendedWaitUntil:
+    visible: 'Nueva publicación'
+    timeout: 10000
+- runFlow:
+    when:
+      visible: 'Descartar borrador'
+    commands:
+      - tapOn: 'Descartar borrador'
+- scrollUntilVisible:
+    element: 'Agregar ingrediente'
+    direction: DOWN
+    timeout: 60000
+    speed: 80
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: '200 g de harina'
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn: 'Ingrediente 1'
+- waitForAnimationToEnd
+- inputText: '1 1/2 tazas de leche'
+- pressKey: Enter
+- inputText: 'sal a gusto'
+- assertVisible: '1,5 tazas'
+- assertVisible: 'sal a gusto'
+- takeScreenshot: 13-ingredientes

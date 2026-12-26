@@ -27,7 +27,7 @@ describe('toPublishRecipeCommand', () => {
   it('sends no recipe body for a tip', () => {
     const form = newPublishRecipeForm();
     form.patchValue({ kind: 'tip', title: 'Arroz suelto', note: 'Lavalo' });
-    form.controls.ingredients.at(0).patchValue({ name: 'Arroz', quantity: 1 });
+    form.controls.ingredients.at(0).patchValue({ line: '1 taza de arroz' });
 
     const command = toPublishRecipeCommand(form, []);
 
@@ -47,7 +47,7 @@ describe('recipe drafts', () => {
   it('restores everything the cook wrote', () => {
     const written = newPublishRecipeForm();
     written.patchValue({ title: 'Flan', note: 'Baño María', facts: { cost: 3 } });
-    written.controls.ingredients.at(0).patchValue({ name: 'Sal', unit: 'to-taste' });
+    written.controls.ingredients.at(0).patchValue({ line: 'Sal a gusto' });
     written.controls.steps.at(0).patchValue({ text: 'Batir' });
     const draft = toRecipeDraft(written, []);
 
@@ -60,7 +60,7 @@ describe('recipe drafts', () => {
   it('keeps the recipe body while the cook tries another kind', () => {
     const form = newPublishRecipeForm();
     form.patchValue({ kind: 'tip' });
-    form.controls.ingredients.at(0).patchValue({ name: 'Arroz', quantity: 1 });
+    form.controls.ingredients.at(0).patchValue({ line: '1 taza de arroz' });
 
     expect(toRecipeDraft(form, []).ingredients).toHaveLength(1);
   });
