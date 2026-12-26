@@ -1,6 +1,6 @@
-import { RulesTestEnvironment, assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
+import { RulesTestEnvironment } from '@firebase/rules-unit-testing';
 import { doc, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore';
-import { afterAll, beforeAll, beforeEach, describe, it } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { Fields, aRecipeDocument, seedAna } from './recipe-fixtures';
 import { startRulesTestEnvironment } from './rules-test-environment';
 
@@ -47,49 +47,51 @@ const editAs = (cookId: string, change: Fields = {}) =>
 
 describe('editing a recipe', () => {
   it('lets the author change its content and photos', async () => {
-    await assertSucceeds(editAs('ana'));
-    await assertSucceeds(editAs('ana', { photoUrls: [photoUrl('ana')], facts: { cost: 3 } }));
+    await expect(editAs('ana')).toBeAllowed();
+    await expect(editAs('ana', { photoUrls: [photoUrl('ana')], facts: { cost: 3 } })).toBeAllowed();
   });
 
   it('lets the author refresh the search index, bounded in size', async () => {
-    await assertSucceeds(editAs('ana', { searchPrefixes: ['b', 'bu', 'bud'] }));
-    await assertFails(editAs('ana', { searchPrefixes: 'bud' }));
-    await assertFails(
+    await expect(editAs('ana', { searchPrefixes: ['b', 'bu', 'bud'] })).toBeAllowed();
+    await expect(editAs('ana', { searchPrefixes: 'bud' })).toBeDenied();
+    await expect(
       editAs('ana', { searchPrefixes: Array.from({ length: 201 }, (_, n) => `p${n}`) }),
-    );
+    ).toBeDenied();
   });
 
   it('rejects edits by another cook or an admin', async () => {
-    await assertFails(editAs('juan'));
-    await assertFails(editAs('jefa'));
+    await expect(editAs('juan')).toBeDenied();
+    await expect(editAs('jefa')).toBeDenied();
   });
 
   it('rejects touching the author, counters or publication date', async () => {
-    await assertFails(
+    await expect(
       editAs('ana', { author: { id: 'ana', username: 'otra', displayName: 'Otra' } }),
-    );
-    await assertFails(editAs('ana', { likeCount: 0 }));
-    await assertFails(editAs('ana', { commentCount: 9 }));
-    await assertFails(editAs('ana', { publishedAt: new Date('2020-01-01') }));
+    ).toBeDenied();
+    await expect(editAs('ana', { likeCount: 0 })).toBeDenied();
+    await expect(editAs('ana', { commentCount: 9 })).toBeDenied();
+    await expect(editAs('ana', { publishedAt: new Date('2020-01-01') })).toBeDenied();
   });
 
   it('rejects a fake edit date or an edit without it', async () => {
-    await assertFails(editAs('ana', { editedAt: new Date('2020-01-01') }));
+    await expect(editAs('ana', { editedAt: new Date('2020-01-01') })).toBeDenied();
     const withoutDate = doc(
       environment.authenticatedContext('ana').firestore(),
       'recipes',
       'budin',
     );
-    await assertFails(updateDoc(withoutDate, { title: 'Otro' }));
+    await expect(updateDoc(withoutDate, { title: 'Otro' })).toBeDenied();
   });
 
   it('rejects invalid content', async () => {
-    await assertFails(editAs('ana', { title: '' }));
-    await assertFails(editAs('ana', { title: 'x'.repeat(56) }));
-    await assertFails(editAs('ana', { kind: 'tip' }));
-    await assertFails(editAs('ana', { kind: 'postre', ingredients: [], steps: [], facts: {} }));
-    await assertFails(editAs('ana', { note: '' }));
-    await assertFails(editAs('ana', { photoUrls: [photoUrl('juan')] }));
+    await expect(editAs('ana', { title: '' })).toBeDenied();
+    await expect(editAs('ana', { title: 'x'.repeat(56) })).toBeDenied();
+    await expect(editAs('ana', { kind: 'tip' })).toBeDenied();
+    await expect(
+      editAs('ana', { kind: 'postre', ingredients: [], steps: [], facts: {} }),
+    ).toBeDenied();
+    await expect(editAs('ana', { note: '' })).toBeDenied();
+    await expect(editAs('ana', { photoUrls: [photoUrl('juan')] })).toBeDenied();
   });
 
   it('rejects editing a removed recipe', async () => {
@@ -97,6 +99,6 @@ describe('editing a recipe', () => {
       await updateDoc(doc(context.firestore(), 'recipes', 'budin'), { removed: true });
     });
 
-    await assertFails(editAs('ana'));
+    await expect(editAs('ana')).toBeDenied();
   });
 });

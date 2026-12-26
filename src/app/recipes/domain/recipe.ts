@@ -1,5 +1,6 @@
 import { Author } from './author';
 import { Likes } from './likes';
+import { PhotoCredit } from './photo-credit';
 import { RecipeBody } from './recipe-body';
 import { RecipeAlreadySaved } from './recipe-already-saved';
 import { RecipeNotSaved } from './recipe-not-saved';
@@ -10,6 +11,7 @@ export type RecipeId = string & { readonly brand: 'RecipeId' };
 
 export interface RecipeContent extends RecipeBody {
   readonly photoUrls: readonly string[];
+  readonly photoCredits?: readonly PhotoCredit[];
   readonly publishedAt: Date;
   readonly editedAt?: Date;
 }

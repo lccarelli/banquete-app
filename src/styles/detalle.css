@@ -19,6 +19,10 @@
     @apply pointer-events-none absolute inset-x-0 bottom-12 flex justify-center gap-1.5;
   }
 
+  .portada-creditos {
+    @apply absolute inset-x-4 bottom-[4.25rem] line-clamp-2 text-right text-[0.625rem] leading-snug text-white/85 [text-shadow:0_1px_2px_rgb(0_0_0/0.6)] [&_a]:underline;
+  }
+
   .portada-punto {
     @apply h-1.5 w-1.5 rounded-full bg-white/60 transition-all;
   }

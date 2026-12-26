@@ -35,7 +35,7 @@ export class IndexedDbRecipeDrafts implements RecipeDrafts {
     return new Promise((resolve, reject) => {
       const request = operation(database.transaction(STORE, mode).objectStore(STORE));
       request.onsuccess = () => resolve(request.result);
-      request.onerror = () => reject(request.error);
+      request.onerror = () => reject(new Error('IndexedDB falló', { cause: request.error }));
     });
   }
 
@@ -44,7 +44,7 @@ export class IndexedDbRecipeDrafts implements RecipeDrafts {
       const request = indexedDB.open(DATABASE, 1);
       request.onupgradeneeded = () => request.result.createObjectStore(STORE);
       request.onsuccess = () => resolve(request.result);
-      request.onerror = () => reject(request.error);
+      request.onerror = () => reject(new Error('IndexedDB falló', { cause: request.error }));
     });
   }
 }

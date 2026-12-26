@@ -2,10 +2,12 @@ import { Injectable, inject } from '@angular/core';
 import {
   createUserWithEmailAndPassword,
   deleteUser,
+  sendPasswordResetEmail,
   signInWithCustomToken,
   signInWithEmailAndPassword,
   signOut,
 } from 'firebase/auth';
+import { FirebaseError } from 'firebase/app';
 import { httpsCallable } from 'firebase/functions';
 import { FIREBASE_AUTH, FIREBASE_FUNCTIONS } from '@shared/infrastructure/firebase';
 import { AuthenticationGateway } from '../application/ports/authentication-gateway';
@@ -53,6 +55,17 @@ export class FirebaseAuthenticationGateway implements AuthenticationGateway {
     );
     const { data } = await signIn({ username, password });
     return signInWithCustomToken(this.auth, data.token);
+  }
+
+  async sendPasswordReset(email: string): Promise<void> {
+    this.auth.languageCode = 'es';
+    try {
+      await sendPasswordResetEmail(this.auth, email);
+    } catch (error) {
+      if (!(error instanceof FirebaseError && error.code === 'auth/user-not-found')) {
+        throw toDomainError(error);
+      }
+    }
   }
 
   signOut(): Promise<void> {

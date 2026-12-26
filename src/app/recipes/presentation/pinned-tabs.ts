@@ -55,6 +55,6 @@ export class PinnedTabs<T> {
 
   private stickyY(scroller = this.scroller()): number {
     const edge = scroller === document.scrollingElement ? 0 : scroller.getBoundingClientRect().top;
-    return edge + parseFloat(getComputedStyle(this.bar).top);
+    return edge + Number.parseFloat(getComputedStyle(this.bar).top);
   }
 }

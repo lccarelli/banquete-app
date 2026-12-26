@@ -18,3 +18,8 @@ env:
 - extendedWaitUntil:
     visible: 'Tarta de acelga'
     timeout: 20000
+- runFlow:
+    when:
+      visible: 'Ahora no'
+    commands:
+      - tapOn: 'Ahora no'

@@ -19,6 +19,7 @@ export function toRecipe(id: string, document: RecipeDocument, mine: MyMarks): R
       steps: withStepPhotos(document.steps, document),
       facts: document.facts,
       photoUrls: document.photoUrls,
+      photoCredits: document.photoCredits,
       publishedAt: document.publishedAt.toDate(),
       editedAt: document.editedAt?.toDate(),
     },

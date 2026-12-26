@@ -1,4 +1,5 @@
 import { Component, computed, input, signal } from '@angular/core';
+import { RecipeContent } from '../domain/recipe';
 
 @Component({
   selector: 'app-recipe-cover',
@@ -17,11 +18,23 @@ import { Component, computed, input, signal } from '@angular/core';
       </span>
       <span class="texto-oculto" aria-live="polite">{{ position() }}</span>
     }
+    @if (credits().length) {
+      <p class="portada-creditos">
+        Fotos:
+        @for (credit of credits(); track $index; let last = $last) {
+          <a [href]="credit.source" target="_blank" rel="noopener">{{ credit.author }}</a>
+          ({{ credit.license }}){{ last ? '' : ',' }}
+        }
+      </p>
+    }
   `,
 })
 export class RecipeCover {
-  readonly photoUrls = input.required<readonly string[]>();
-  readonly title = input.required<string>();
+  readonly content = input.required<RecipeContent>();
+
+  protected readonly photoUrls = computed(() => this.content().photoUrls);
+  protected readonly title = computed(() => this.content().title);
+  protected readonly credits = computed(() => this.content().photoCredits ?? []);
 
   protected readonly current = signal(0);
   protected readonly position = computed(

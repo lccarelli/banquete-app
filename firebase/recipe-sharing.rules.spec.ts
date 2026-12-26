@@ -1,4 +1,4 @@
-import { RulesTestEnvironment, assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
+import { RulesTestEnvironment } from '@firebase/rules-unit-testing';
 import {
   collection,
   deleteDoc,
@@ -8,7 +8,7 @@ import {
   setDoc,
   updateDoc,
 } from 'firebase/firestore';
-import { afterAll, beforeAll, beforeEach, describe, it } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { Fields, aRecipeDocument, seedAna } from './recipe-fixtures';
 import { startRulesTestEnvironment } from './rules-test-environment';
 
@@ -51,42 +51,46 @@ const share = (sender: string, recipient: string, shareId: string, fields: Field
 
 describe('sharing a recipe', () => {
   it('lets a cook share a published recipe with another cook', async () => {
-    await assertSucceeds(share('ana', 'juan', 'budin'));
+    await expect(share('ana', 'juan', 'budin')).toBeAllowed();
   });
 
   it('keeps one share per recipe, renewed by whoever shares it again', async () => {
-    await assertSucceeds(share('ana', 'juan', 'budin'));
-    await assertSucceeds(share('ana', 'juan', 'budin'));
-    await assertSucceeds(share('laura', 'juan', 'budin', aShare({ from: LAURA })));
-    await assertFails(share('ana', 'juan', 'otra', aShare()));
+    await expect(share('ana', 'juan', 'budin')).toBeAllowed();
+    await expect(share('ana', 'juan', 'budin')).toBeAllowed();
+    await expect(share('laura', 'juan', 'budin', aShare({ from: LAURA }))).toBeAllowed();
+    await expect(share('ana', 'juan', 'otra', aShare())).toBeDenied();
   });
 
   it('rejects sharing with oneself or with a cook that does not exist', async () => {
-    await assertFails(share('ana', 'ana', 'budin'));
-    await assertFails(share('ana', 'nadie', 'budin'));
+    await expect(share('ana', 'ana', 'budin')).toBeDenied();
+    await expect(share('ana', 'nadie', 'budin')).toBeDenied();
   });
 
   it('rejects sharing a removed recipe or one that does not exist', async () => {
-    await assertFails(share('ana', 'juan', 'borrada', aShare({ recipeId: 'borrada' })));
-    await assertFails(share('ana', 'juan', 'inexistente', aShare({ recipeId: 'inexistente' })));
+    await expect(share('ana', 'juan', 'borrada', aShare({ recipeId: 'borrada' }))).toBeDenied();
+    await expect(
+      share('ana', 'juan', 'inexistente', aShare({ recipeId: 'inexistente' })),
+    ).toBeDenied();
   });
 
   it('rejects pretending to be someone else', async () => {
-    await assertFails(share('juan', 'ana', 'budin', aShare()));
-    await assertFails(
+    await expect(share('juan', 'ana', 'budin', aShare())).toBeDenied();
+    await expect(
       share('ana', 'juan', 'budin', aShare({ from: { ...ANA, displayName: 'Otra' } })),
-    );
+    ).toBeDenied();
   });
 
   it('rejects other fields, a date that is not now or one already seen', async () => {
-    await assertFails(share('ana', 'juan', 'budin', aShare({ note: 'probala' })));
-    await assertFails(share('ana', 'juan', 'budin', aShare({ sharedAt: new Date('2020-01-01') })));
-    await assertFails(share('ana', 'juan', 'budin', aShare({ seen: true })));
+    await expect(share('ana', 'juan', 'budin', aShare({ note: 'probala' }))).toBeDenied();
+    await expect(
+      share('ana', 'juan', 'budin', aShare({ sharedAt: new Date('2020-01-01') })),
+    ).toBeDenied();
+    await expect(share('ana', 'juan', 'budin', aShare({ seen: true }))).toBeDenied();
   });
 
   it('requires a signed-in cook', async () => {
     const guest = environment.unauthenticatedContext().firestore();
-    await assertFails(setDoc(doc(guest, 'cooks', 'juan', 'shared', 'budin'), aShare()));
+    await expect(setDoc(doc(guest, 'cooks', 'juan', 'shared', 'budin'), aShare())).toBeDenied();
   });
 });
 
@@ -96,20 +100,22 @@ describe('the shared list', () => {
   });
 
   it('is visible only to whom it was shared with', async () => {
-    await assertSucceeds(getDocs(collection(firestoreOf('juan'), 'cooks', 'juan', 'shared')));
-    await assertFails(getDocs(collection(firestoreOf('ana'), 'cooks', 'juan', 'shared')));
+    await expect(getDocs(collection(firestoreOf('juan'), 'cooks', 'juan', 'shared'))).toBeAllowed();
+    await expect(getDocs(collection(firestoreOf('ana'), 'cooks', 'juan', 'shared'))).toBeDenied();
   });
 
   it('lets only whom it was shared with mark it as seen, and nothing else', async () => {
     const seenBy = (cookId: string, fields: Fields = { seen: true }) =>
       updateDoc(doc(firestoreOf(cookId), 'cooks', 'juan', 'shared', 'budin'), fields);
-    await assertFails(seenBy('ana'));
-    await assertFails(seenBy('juan', { seen: false }));
-    await assertFails(seenBy('juan', { seen: true, recipeId: 'borrada' }));
-    await assertSucceeds(seenBy('juan'));
+    await expect(seenBy('ana')).toBeDenied();
+    await expect(seenBy('juan', { seen: false })).toBeDenied();
+    await expect(seenBy('juan', { seen: true, recipeId: 'borrada' })).toBeDenied();
+    await expect(seenBy('juan')).toBeAllowed();
   });
 
   it('cannot be deleted by the sender', async () => {
-    await assertFails(deleteDoc(doc(firestoreOf('ana'), 'cooks', 'juan', 'shared', 'budin')));
+    await expect(
+      deleteDoc(doc(firestoreOf('ana'), 'cooks', 'juan', 'shared', 'budin')),
+    ).toBeDenied();
   });
 });

@@ -15,6 +15,12 @@ export const routes: Routes = [
     loadComponent: () => import('@identity/presentation/sign-up.page').then((m) => m.SignUpPage),
   },
   {
+    path: 'forgot-password',
+    canActivate: [guestGuard],
+    loadComponent: () =>
+      import('@identity/presentation/forgot-password.page').then((m) => m.ForgotPasswordPage),
+  },
+  {
     path: '',
     component: Layout,
     canActivate: [sessionGuard],

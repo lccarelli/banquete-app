@@ -1,0 +1,19 @@
+appId: com.trantor.banquete
+name: Recuperar la clave
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: 'Qué bueno verte de nuevo.'
+    timeout: 20000
+- tapOn: '¿Olvidaste tu clave?'
+- extendedWaitUntil:
+    visible: 'Recuperar la clave'
+    timeout: 10000
+- tapOn: 'Correo'
+- inputText: laura@banquete.test
+- tapOn: 'Enviarme el enlace'
+- extendedWaitUntil:
+    visible: '.*te llega un correo.*'
+    timeout: 20000
+- takeScreenshot: 00-recuperar-clave
