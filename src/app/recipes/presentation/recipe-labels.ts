@@ -2,6 +2,7 @@ import { Ingredient } from '../domain/ingredient';
 import { MeasureUnit } from '../domain/measure-unit';
 import { RecipeFacts, YieldKind } from '../domain/recipe-facts';
 import { RecipeKind } from '../domain/recipe-kind';
+import { timerText } from './kitchen-times';
 
 export const KIND_LABELS: Record<RecipeKind, string> = {
   recipe: 'Receta',
@@ -51,7 +52,7 @@ export function describeIngredient(ingredient: Ingredient): string {
 export function describeFacts(facts: RecipeFacts): string {
   return [
     facts.yield && `${facts.yield.amount} ${YIELD_LABELS[facts.yield.per]}`,
-    facts.preparationMinutes && `${amountOf(facts.preparationMinutes)} min`,
+    facts.preparationMinutes && timerText(facts.preparationMinutes),
     facts.cost && costLabel(facts.cost),
     facts.caloriesPerServing && `${amountOf(facts.caloriesPerServing)} kcal por porción`,
   ]

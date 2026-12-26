@@ -5,13 +5,28 @@
     @for (choice of choices; track choice.name) {
       <div class="ficha-fila">
         <span class="ficha-etiqueta" [id]="'ficha-' + choice.name">{{ choice.label }}</span>
+        @if (choice.name === 'yieldAmount') {
+          <div class="ficha-unidades" role="group" aria-label="Rinde en">
+            @for (unit of yieldUnits; track unit) {
+              <button
+                type="button"
+                class="ficha-unidad"
+                [class.activo]="facts().controls.yieldPer.value === unit"
+                [attr.aria-pressed]="facts().controls.yieldPer.value === unit"
+                (click)="chooseUnit(unit)"
+              >
+                {{ yieldLabels[unit] }}
+              </button>
+            }
+          </div>
+        }
         <div class="ficha-valor" role="group" [attr.aria-labelledby]="'ficha-' + choice.name">
           @for (option of choice.options; track option) {
             <button
               type="button"
               class="chip-ficha"
-              [class.activo]="!isTyped(choice) && facts().controls[choice.name].value === option"
-              [attr.aria-pressed]="facts().controls[choice.name].value === option"
+              [class.activo]="!isTyped(choice) && valueOf(choice) === option"
+              [attr.aria-pressed]="!isTyped(choice) && valueOf(choice) === option"
               (click)="choose(choice, option)"
             >
               {{ choice.text(option) }}
@@ -26,56 +41,61 @@
           >
             Otro
           </button>
-          @if (isTyped(choice)) {
-            <input
-              class="campo ficha-numero"
-              type="number"
-              inputmode="numeric"
-              [formControlName]="choice.name"
-              [attr.aria-label]="choice.label"
-            />
-            @if (choice.suffix) {
-              <span class="ficha-sufijo">{{ choice.suffix }}</span>
-            }
-          }
-          @if (choice.name === 'yieldAmount') {
-            <select class="campo ficha-unidad" aria-label="Rinde en" formControlName="yieldPer">
-              <option value="servings">porciones</option>
-              <option value="units">unidades</option>
-            </select>
-          }
         </div>
+        @if (isTyped(choice)) {
+          <div class="ficha-contador">
+            <button
+              type="button"
+              class="boton-contador"
+              [attr.aria-label]="'Menos ' + choice.label"
+              (click)="nudge(choice, -1)"
+            >
+              −
+            </button>
+            <output class="ficha-cantidad" aria-live="polite">
+              {{ choice.text(valueOf(choice) ?? choice.start) }}
+            </output>
+            <button
+              type="button"
+              class="boton-contador"
+              [attr.aria-label]="'Más ' + choice.label"
+              (click)="nudge(choice, 1)"
+            >
+              +
+            </button>
+          </div>
+        }
       </div>
     }
 
     <div class="ficha-fila">
       <span class="ficha-etiqueta" id="ficha-costo">Costo</span>
-      <div class="ficha-valor costos" role="group" aria-labelledby="ficha-costo">
+      <div class="ficha-valor" role="group" aria-labelledby="ficha-costo">
         @for (level of costLevels; track level) {
           <button
             type="button"
-            class="costo-signo"
-            [class.activo]="level <= (facts().controls.cost.value ?? 0)"
+            class="chip-ficha chip-costo"
+            [class.activo]="facts().controls.cost.value === level"
             [attr.aria-pressed]="facts().controls.cost.value === level"
-            [attr.aria-label]="'Costo ' + level + ' de 4'"
+            [attr.aria-label]="costNames[level - 1]"
             (click)="chooseCost(level)"
           >
-            $
+            {{ costLabel(level) }}
           </button>
         }
-        @if (facts().controls.cost.value; as level) {
-          <span class="meta">{{ costNames[level - 1] }}</span>
-        }
       </div>
+      @if (facts().controls.cost.value; as level) {
+        <span class="ficha-ayuda">{{ costNames[level - 1] }}</span>
+      }
     </div>
 
     <details class="mas-datos">
       <summary>Más datos</summary>
       <label class="ficha-fila">
         <span class="ficha-etiqueta">{{ caloriesLabel() }}</span>
-        <span class="ficha-valor">
+        <span class="ficha-calorias">
           <input
-            class="campo ficha-numero"
+            class="ficha-numero"
             type="number"
             inputmode="numeric"
             placeholder="250"
