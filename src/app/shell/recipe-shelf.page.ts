@@ -3,15 +3,10 @@ import { RouterLink } from '@angular/router';
 import { RecipeWall } from '@recipes/presentation/recipe-wall';
 import { RecipeSources } from './recipe-sources';
 
-export type Shelf = 'mine' | 'saved';
+export type Shelf = 'mine';
 
 const SHELVES = {
   mine: { title: 'Mis publicaciones', empty: 'Todavía no publicaste nada.' },
-  saved: {
-    title: 'Guardadas',
-    empty:
-      'Todavía no guardaste ninguna publicación. Tocá el marcador en cualquiera para encontrarla acá.',
-  },
 } as const;
 
 @Component({
@@ -31,7 +26,5 @@ export class RecipeShelfPage {
   readonly shelf = input.required<Shelf>();
 
   protected readonly texts = computed(() => SHELVES[this.shelf()]);
-  protected readonly source = computed(() =>
-    this.shelf() === 'mine' ? this.sources.mine() : this.sources.saved(),
-  );
+  protected readonly source = computed(() => this.sources.mine());
 }

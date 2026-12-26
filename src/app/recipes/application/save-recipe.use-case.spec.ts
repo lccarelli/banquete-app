@@ -23,6 +23,14 @@ describe('SaveRecipe, UnsaveRecipe and GetSavedRecipes', () => {
     expect(page.recipes.map((each) => each.id)).toEqual([recipe.id]);
   });
 
+  it('lists every saved recipe at once', async () => {
+    const first = await TestBed.inject(SaveRecipe).execute({ recipe: aRecipe() });
+
+    const all = await TestBed.inject(GetSavedRecipes).all();
+
+    expect(all.map((each) => each.id)).toEqual([first.id]);
+  });
+
   it('does not persist saving twice', async () => {
     const recipe = aRecipe({ savedByMe: true });
 

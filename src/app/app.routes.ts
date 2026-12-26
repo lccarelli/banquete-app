@@ -72,8 +72,8 @@ export const routes: Routes = [
       },
       {
         path: 'account/saved',
-        data: { shelf: 'saved' },
-        loadComponent: () => import('./shell/recipe-shelf.page').then((m) => m.RecipeShelfPage),
+        loadComponent: () =>
+          import('@recipes/presentation/saved-recipes.page').then((m) => m.SavedRecipesPage),
       },
       {
         path: 'account/shared',

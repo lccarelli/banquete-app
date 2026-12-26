@@ -13,6 +13,8 @@ name: Guardar una receta
     timeout: 10000
 - tapOn: 'Guardadas'
 - extendedWaitUntil:
-    visible: 'Tarta de acelga'
+    visible: 'Tarta de acelga.*'
     timeout: 20000
+- assertVisible: 'Buscar en tus guardadas'
+- assertVisible: 'T'
 - takeScreenshot: 06-guardadas
