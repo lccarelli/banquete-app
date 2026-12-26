@@ -17,7 +17,13 @@ name: Editar una receta
 - tapOn: 'Título'
 - eraseText: 40
 - inputText: 'Tarta de acelga y queso'
-- pressKey: Enter
+- scrollUntilVisible:
+    element:
+      text: 'Guardar cambios'
+    direction: DOWN
+    timeout: 60000
+    speed: 80
+- tapOn: 'Guardar cambios'
 - extendedWaitUntil:
     visible: '.*editada.*'
     timeout: 20000
