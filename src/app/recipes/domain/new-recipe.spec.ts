@@ -27,8 +27,11 @@ describe('toNewRecipe', () => {
     expect(rejection({ title: 'a'.repeat(56) })).toThrow('El nombre lleva hasta 55 caracteres');
   });
 
-  it('requires a note', () => {
-    expect(rejection({ note: '' })).toThrow(InvalidRecipe);
+  it('lets a recipe go without a note but asks one of a tip', () => {
+    expect(toNewRecipe(draft({ note: '  ' })).note).toBe('');
+    expect(rejection({ kind: 'tip', note: '', ingredients: [], steps: [], facts: {} })).toThrow(
+      InvalidRecipe,
+    );
   });
 
   it('keeps ingredients, steps and facts for recipes only', () => {

@@ -1,0 +1,33 @@
+@layer components {
+  .chip-ficha {
+    @apply min-h-10 rounded-full bg-secundario px-3.5 text-sm text-secundario-tinta anillo-foco transition-colors hover:bg-secundario/70;
+  }
+
+  .chip-ficha.activo {
+    @apply bg-primario text-sobre-primario hover:bg-primario;
+  }
+
+  .ficha-sufijo {
+    @apply text-sm text-suave;
+  }
+
+  .mas-datos > summary {
+    @apply min-h-10 cursor-pointer list-none py-2 text-sm font-medium text-enlace;
+  }
+
+  .mas-datos > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .mas-datos > summary::before {
+    content: '+ ';
+  }
+
+  .mas-datos[open] > summary::before {
+    content: '− ';
+  }
+
+  .mas-datos[open] > summary {
+    @apply mb-3;
+  }
+}

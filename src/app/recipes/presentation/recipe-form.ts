@@ -10,7 +10,7 @@ import { RecipeFactsFields } from './recipe-facts-fields';
 import { KIND_LABELS } from './recipe-labels';
 
 const NOTE_PROMPTS: Record<RecipeKind, string> = {
-  recipe: 'Contanos sobre tu receta',
+  recipe: 'Contanos sobre tu receta (opcional)',
   tip: 'Tu tip',
   experience: 'Tu experiencia',
 };

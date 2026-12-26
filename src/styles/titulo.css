@@ -103,18 +103,6 @@
     @apply mt-0 min-h-11 w-[7.25rem] min-w-0 flex-none cursor-pointer px-3;
   }
 
-  .ficha-valor .ficha-numero.ficha-cantidad {
-    @apply w-20;
-  }
-
-  .boton-paso-ficha {
-    @apply grid size-10 shrink-0 place-items-center rounded-full bg-secundario text-secundario-tinta anillo-foco hover:bg-secundario/70;
-  }
-
-  .ficha-sufijo {
-    @apply min-w-0 flex-1 text-center text-sm text-suave;
-  }
-
   .ficha-valor > .meta {
     @apply basis-full;
   }

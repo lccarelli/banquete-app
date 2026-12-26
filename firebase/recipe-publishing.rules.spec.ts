@@ -74,8 +74,12 @@ describe('publishing a recipe', () => {
     await expect(publishAs('ana', { title: 'a'.repeat(56) })).toBeDenied();
   });
 
-  it('rejects a missing note', async () => {
-    await expect(publishAs('ana', { note: '' })).toBeDenied();
+  it('lets a recipe go without a note, but not a tip', async () => {
+    await expect(publishAs('ana', { note: '' })).toBeAllowed();
+    await expect(
+      publishAs('ana', { kind: 'tip', note: '', ingredients: [], steps: [], facts: {} }),
+    ).toBeDenied();
+    await expect(publishAs('ana', { note: 'a'.repeat(2001) })).toBeDenied();
   });
 
   it('rejects an unknown kind', async () => {

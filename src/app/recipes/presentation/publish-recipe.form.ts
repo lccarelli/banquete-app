@@ -42,7 +42,7 @@ export const newPublishRecipeForm = () =>
   new FormGroup({
     kind: new FormControl<RecipeKind>('recipe', { nonNullable: true }),
     title: text(55, true),
-    note: text(2000, true),
+    note: text(2000),
     facts: newFactsForm(),
     ingredients: new FormArray([newIngredientForm()]),
     steps: new FormArray([newStepForm()]),

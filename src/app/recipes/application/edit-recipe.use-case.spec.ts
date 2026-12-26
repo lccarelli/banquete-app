@@ -56,7 +56,7 @@ describe('EditRecipe', () => {
 
   it('rejects an invalid edit', async () => {
     await expect(
-      editAs({ id: 'cook-laura', isAdmin: false }, anEdit({ note: '' })),
+      editAs({ id: 'cook-laura', isAdmin: false }, anEdit({ title: '' })),
     ).rejects.toThrow(InvalidRecipe);
   });
 });
