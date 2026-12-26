@@ -16,10 +16,11 @@
       media="print"
       onload="this.media = 'all'"
     />
+    <link rel="stylesheet" href="cargando.css" />
   </head>
   <body>
     <app-root>
-      <div class="pantalla-carga" role="status" aria-label="Cargando Banquete">
+      <div class="pantalla-carga" role="status" aria-live="polite">
         <svg class="logo-cargando" viewBox="0 0 200 200" aria-hidden="true">
           <rect class="logo-cargando-fondo" width="200" height="200" rx="46" />
           <path
@@ -42,6 +43,7 @@
             stroke-linecap="round"
           />
         </svg>
+        <p class="cargando-mensaje">Abriendo Banquete…</p>
       </div>
     </app-root>
   </body>
