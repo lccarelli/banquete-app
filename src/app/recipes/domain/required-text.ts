@@ -11,3 +11,7 @@ export function requiredText(raw: string, maxLength: number, fieldName: string):
   }
   return text;
 }
+
+export function optionalText(raw: string, maxLength: number, fieldName: string): string {
+  return raw.trim() === '' ? '' : requiredText(raw, maxLength, fieldName);
+}

@@ -53,6 +53,11 @@ service cloud.firestore {
       return value is string && value.size() > 0 && value.size() <= maxLength;
     }
 
+    function isNoteFor(recipe) {
+      return recipe.note is string && recipe.note.size() <= 2000
+        && (recipe.kind == 'recipe' || recipe.note.size() > 0);
+    }
+
     function isMeAsAuthor(author) {
       let cook = get(cookPath(request.auth.uid)).data;
       return author.keys().hasOnly(['id', 'username', 'displayName'])
@@ -140,7 +145,7 @@ service cloud.firestore {
       return recipe.keys().hasOnly(fields)
         && recipe.kind in ['recipe', 'tip', 'experience']
         && textUpTo(recipe.title, 55)
-        && textUpTo(recipe.note, 2000)
+        && isNoteFor(recipe)
         && recipe.publishedAt == request.time
         && recipe.likeCount == 0
         && recipe.commentCount == 0
@@ -159,7 +164,7 @@ service cloud.firestore {
         && after.editedAt == request.time
         && after.kind in ['recipe', 'tip', 'experience']
         && textUpTo(after.title, 55)
-        && textUpTo(after.note, 2000)
+        && isNoteFor(after)
         && hasRecipeBody(after)
         && hasMyPhotos(recipeId, after.photoUrls)
         && hasMyStepPhotos(recipeId, after);

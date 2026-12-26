@@ -4,7 +4,7 @@ import { toPreparationStep } from './preparation-step';
 import { RecipeBody } from './recipe-body';
 import { hasFacts, toRecipeFacts } from './recipe-facts';
 import { toRecipePhotos } from './recipe-photos';
-import { requiredText } from './required-text';
+import { optionalText, requiredText } from './required-text';
 import { assertRecipeStepPhotos } from './step-photos';
 
 export interface NewRecipe extends RecipeBody {
@@ -33,7 +33,10 @@ export function toNewRecipe(draft: NewRecipe): NewRecipe {
   return {
     kind: draft.kind,
     title: requiredText(draft.title, TITLE_MAX_LENGTH, 'el nombre'),
-    note: requiredText(draft.note, NOTE_MAX_LENGTH, 'la nota'),
+    note:
+      draft.kind === 'recipe'
+        ? optionalText(draft.note, NOTE_MAX_LENGTH, 'la nota')
+        : requiredText(draft.note, NOTE_MAX_LENGTH, 'la nota'),
     ingredients: draft.ingredients.map((ingredient, index) => toIngredient(ingredient, index + 1)),
     steps: draft.steps.map((step, index) => toPreparationStep(step, index + 1)),
     facts: toRecipeFacts(draft.facts),

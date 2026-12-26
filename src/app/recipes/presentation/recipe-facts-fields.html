@@ -1,60 +1,48 @@
 <fieldset class="seccion-ficha" [formGroup]="facts()">
   <legend class="etiqueta">Ficha</legend>
+  <p class="meta">Opcional. Tocá lo que más se parezca.</p>
   <div class="ficha-campos">
-    <div class="ficha-fila">
-      <label class="ficha-etiqueta" for="ficha-porciones">¿Qué rinde la receta?</label>
-      <div class="ficha-valor">
-        <input
-          class="campo ficha-numero"
-          id="ficha-porciones"
-          type="number"
-          inputmode="numeric"
-          [attr.aria-label]="yieldTitles[facts().controls.yieldPer.value]"
-          [placeholder]="examples.yieldAmount"
-          formControlName="yieldAmount"
-        />
-        <select
-          class="campo ficha-unidad"
-          aria-label="¿Qué rinde la receta?"
-          formControlName="yieldPer"
-        >
-          <option value="servings">Porciones</option>
-          <option value="units">Unidades</option>
-        </select>
-      </div>
-    </div>
-
-    @for (field of steppers; track field.name) {
+    @for (choice of choices; track choice.name) {
       <div class="ficha-fila">
-        <label class="ficha-etiqueta" [for]="'ficha-' + field.name">{{ field.label() }}</label>
-        <div class="ficha-valor">
+        <span class="ficha-etiqueta" [id]="'ficha-' + choice.name">{{ choice.label }}</span>
+        <div class="ficha-valor" role="group" [attr.aria-labelledby]="'ficha-' + choice.name">
+          @for (option of choice.options; track option) {
+            <button
+              type="button"
+              class="chip-ficha"
+              [class.activo]="!isTyped(choice) && facts().controls[choice.name].value === option"
+              [attr.aria-pressed]="facts().controls[choice.name].value === option"
+              (click)="choose(choice, option)"
+            >
+              {{ choice.text(option) }}
+            </button>
+          }
           <button
             type="button"
-            class="boton-paso-ficha"
-            [attr.aria-label]="'Disminuir ' + field.label()"
-            (click)="adjust(field.name, -1)"
+            class="chip-ficha"
+            [class.activo]="isTyped(choice)"
+            [attr.aria-pressed]="isTyped(choice)"
+            (click)="typeOther(choice)"
           >
-            <app-icon name="minus" [small]="true" />
+            Otro
           </button>
-          <input
-            class="campo ficha-numero ficha-cantidad"
-            type="number"
-            inputmode="numeric"
-            [id]="'ficha-' + field.name"
-            [placeholder]="examples[field.name]"
-            [formControlName]="field.name"
-          />
-          <button
-            type="button"
-            class="boton-paso-ficha"
-            [attr.aria-label]="'Aumentar ' + field.label()"
-            (click)="adjust(field.name, 1)"
-          >
-            <app-icon name="plus" [small]="true" />
-          </button>
-          <span class="ficha-sufijo">{{ field.suffix }}</span>
-          @if (field.name === 'preparationMinutes' && readableTime(); as readable) {
-            <span class="meta">Equivale a {{ readable }}</span>
+          @if (isTyped(choice)) {
+            <input
+              class="campo ficha-numero"
+              type="number"
+              inputmode="numeric"
+              [formControlName]="choice.name"
+              [attr.aria-label]="choice.label"
+            />
+            @if (choice.suffix) {
+              <span class="ficha-sufijo">{{ choice.suffix }}</span>
+            }
+          }
+          @if (choice.name === 'yieldAmount') {
+            <select class="campo ficha-unidad" aria-label="Rinde en" formControlName="yieldPer">
+              <option value="servings">porciones</option>
+              <option value="units">unidades</option>
+            </select>
           }
         </div>
       </div>
@@ -80,5 +68,22 @@
         }
       </div>
     </div>
+
+    <details class="mas-datos">
+      <summary>Más datos</summary>
+      <label class="ficha-fila">
+        <span class="ficha-etiqueta">{{ caloriesLabel() }}</span>
+        <span class="ficha-valor">
+          <input
+            class="campo ficha-numero"
+            type="number"
+            inputmode="numeric"
+            placeholder="250"
+            formControlName="caloriesPerServing"
+          />
+          <span class="ficha-sufijo">kcal</span>
+        </span>
+      </label>
+    </details>
   </div>
 </fieldset>
