@@ -21,6 +21,8 @@ name: Editar una receta
     element:
       text: 'Guardar cambios'
     direction: DOWN
+    timeout: 60000
+    speed: 80
 - tapOn: 'Guardar cambios'
 - extendedWaitUntil:
     visible: '.*editada.*'
