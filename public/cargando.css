@@ -1,0 +1,88 @@
+html,
+body {
+  margin: 0;
+  background: #eeece8;
+}
+.pantalla-carga {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: #eeece8;
+}
+.cargando-mensaje {
+  margin: 0;
+  font-family: 'Roboto Serif', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #262221;
+}
+.logo-cargando {
+  display: block;
+  width: 6rem;
+  height: 6rem;
+}
+.logo-cargando-fondo {
+  fill: #404d63;
+}
+.logo-cargando-letra {
+  fill: #ffffff;
+}
+.logo-aro {
+  stroke: #404d63;
+}
+.logo-cuchara,
+.logo-punto,
+.logo-aro {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.logo-cuchara {
+  transform-origin: 50% 65%;
+  animation: logo-cuchara 2.4s ease-in-out infinite;
+}
+.logo-punto {
+  animation: logo-punto 2.4s ease-in-out infinite;
+}
+.logo-aro {
+  animation: logo-aro 3.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+@keyframes logo-cuchara {
+  0%,
+  50%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-3px) rotate(-2.5deg);
+  }
+  75% {
+    transform: translateY(-2px) rotate(2.5deg);
+  }
+}
+@keyframes logo-punto {
+  50% {
+    transform: scale(0.78);
+    opacity: 0.72;
+  }
+}
+@keyframes logo-aro {
+  50% {
+    transform: rotate(180deg) scale(1.07);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-cuchara,
+  .logo-punto,
+  .logo-aro {
+    animation: none;
+  }
+}

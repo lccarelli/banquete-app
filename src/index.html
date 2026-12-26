@@ -16,8 +16,35 @@
       media="print"
       onload="this.media = 'all'"
     />
+    <link rel="stylesheet" href="cargando.css" />
   </head>
   <body>
-    <app-root></app-root>
+    <app-root>
+      <div class="pantalla-carga" role="status" aria-live="polite">
+        <svg class="logo-cargando" viewBox="0 0 200 200" aria-hidden="true">
+          <rect class="logo-cargando-fondo" width="200" height="200" rx="46" />
+          <path
+            class="logo-cargando-letra"
+            d="M38 25 H114 C147 25 162 43 162 67 C162 84 152 95 137 100 C156 105 168 119 168 139 C168 164 148 176 114 176 H38 V25 Z"
+          />
+          <g class="logo-cuchara">
+            <ellipse class="logo-cargando-fondo" cx="70" cy="64" rx="14" ry="21" />
+            <rect class="logo-cargando-fondo" x="64" y="80" width="12" height="96" rx="6" />
+          </g>
+          <circle class="logo-punto logo-cargando-fondo" cx="114" cy="62" r="14" />
+          <circle
+            class="logo-aro"
+            cx="116"
+            cy="133"
+            r="18"
+            fill="none"
+            stroke-width="11"
+            stroke-dasharray="92 22"
+            stroke-linecap="round"
+          />
+        </svg>
+        <p class="cargando-mensaje">Abriendo Banquete…</p>
+      </div>
+    </app-root>
   </body>
 </html>
