@@ -14,6 +14,7 @@ export class RecipeDraftAutosave {
   private readonly photoChanges;
 
   readonly restored = signal(false);
+  readonly saved = signal(false);
 
   constructor(
     private readonly form: PublishRecipeForm,
@@ -51,8 +52,10 @@ export class RecipeDraftAutosave {
     this.restored.set(false);
   }
 
-  private save(): Promise<void> {
+  private async save(): Promise<void> {
     const draft = toRecipeDraft(this.form, newPhotoContents(this.photos()));
-    return isBlankDraft(draft) ? this.drafts.discard() : this.drafts.save(draft);
+    const blank = isBlankDraft(draft);
+    await (blank ? this.drafts.discard() : this.drafts.save(draft));
+    this.saved.set(!blank);
   }
 }

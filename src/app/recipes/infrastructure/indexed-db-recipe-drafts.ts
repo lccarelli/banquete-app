@@ -5,6 +5,7 @@ import { NewRecipe } from '../domain/new-recipe';
 
 const DATABASE = 'banquete';
 const STORE = 'recipe-drafts';
+const VERSION = 2;
 
 @Injectable()
 export class IndexedDbRecipeDrafts implements RecipeDrafts {
@@ -12,18 +13,22 @@ export class IndexedDbRecipeDrafts implements RecipeDrafts {
   private database: Promise<IDBDatabase> | null = null;
 
   async load(): Promise<NewRecipe | null> {
-    return (await this.request('readonly', (store) => store.get(this.key()))) ?? null;
+    const key = await this.key();
+    return (await this.request('readonly', (store) => store.get(key))) ?? null;
   }
 
   async save(draft: NewRecipe): Promise<void> {
-    await this.request('readwrite', (store) => store.put(draft, this.key()));
+    const key = await this.key();
+    await this.request('readwrite', (store) => store.put(draft, key));
   }
 
   async discard(): Promise<void> {
-    await this.request('readwrite', (store) => store.delete(this.key()));
+    const key = await this.key();
+    await this.request('readwrite', (store) => store.delete(key));
   }
 
-  private key(): string {
+  private async key(): Promise<string> {
+    await this.auth.authStateReady();
     return this.auth.currentUser?.uid ?? 'guest';
   }
 
@@ -41,8 +46,12 @@ export class IndexedDbRecipeDrafts implements RecipeDrafts {
 
   private open(): Promise<IDBDatabase> {
     return new Promise((resolve, reject) => {
-      const request = indexedDB.open(DATABASE, 1);
-      request.onupgradeneeded = () => request.result.createObjectStore(STORE);
+      const request = indexedDB.open(DATABASE, VERSION);
+      request.onupgradeneeded = () => {
+        if (!request.result.objectStoreNames.contains(STORE)) {
+          request.result.createObjectStore(STORE);
+        }
+      };
       request.onsuccess = () => resolve(request.result);
       request.onerror = () => reject(new Error('IndexedDB falló', { cause: request.error }));
     });

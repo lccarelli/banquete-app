@@ -1,0 +1,49 @@
+@layer components {
+  .plantilla.plantilla-receta {
+    @apply mt-4 gap-5 rounded-none border-0 p-0 md:p-0;
+  }
+
+  .campo-titulo-receta {
+    @apply font-serif text-2xl font-bold;
+  }
+
+  .tarjeta-seccion {
+    @apply rounded-3xl bg-hoja p-4 shadow-hoja md:p-5;
+  }
+
+  .tarjeta-seccion fieldset {
+    @apply m-0 border-0 p-0;
+  }
+
+  .barra-publicar {
+    @apply flex flex-wrap items-center justify-end gap-3;
+  }
+
+  .estado-borrador {
+    @apply mr-auto text-sm text-suave;
+  }
+
+  .barra-publicar .boton-principal {
+    @apply min-w-44;
+  }
+
+  .aviso-vista-previa {
+    @apply mb-4 rounded-2xl bg-acento px-4 py-2 text-center text-sm text-acento-tinta;
+  }
+
+  .vista-previa {
+    @apply my-3 block;
+  }
+
+  .vista-previa .detalle {
+    @apply min-h-0 overflow-hidden rounded-3xl pb-2 shadow-hoja;
+  }
+
+  .vista-previa .detalle-sin-portada .detalle-hoja {
+    @apply pt-6;
+  }
+
+  .seccion-vista-previa {
+    @apply mt-6 flex flex-col gap-3;
+  }
+}

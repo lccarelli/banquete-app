@@ -32,50 +32,7 @@
   }
 
   .pagina-publicacion {
-    @apply max-w-6xl;
-  }
-
-  .plantilla.plantilla-publicacion {
-    @apply gap-4 lg:grid lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-0 lg:gap-y-3;
-  }
-
-  .plantilla-publicacion > .portada {
-    @apply lg:col-span-4 lg:row-span-2 lg:pr-6;
-  }
-
-  .plantilla-publicacion > .caja {
-    @apply lg:col-span-8;
-  }
-
-  .plantilla-publicacion > .caja + .caja {
-    @apply lg:self-stretch;
-  }
-
-  .plantilla-publicacion > .caja > textarea {
-    @apply lg:min-h-24 lg:flex-1;
-  }
-
-  .plantilla-publicacion > fieldset {
-    @apply relative pt-4 lg:mt-3;
-  }
-
-  .plantilla-publicacion > fieldset::before {
-    content: '';
-    @apply absolute inset-x-0 top-0 h-px bg-linea-fuerte/60;
-  }
-
-  .plantilla-publicacion > .seccion-ficha {
-    @apply lg:col-span-5 lg:pr-6;
-  }
-
-  .plantilla-publicacion > .seccion-ingredientes {
-    @apply lg:col-span-7 lg:border-l lg:pl-6;
-  }
-
-  .plantilla-publicacion > .seccion-pasos,
-  .plantilla-publicacion > p,
-  .plantilla-publicacion > button {
-    @apply lg:col-span-full;
+    @apply max-w-2xl;
   }
 
   .pagina-angosta {

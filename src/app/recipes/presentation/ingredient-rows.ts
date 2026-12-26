@@ -1,3 +1,4 @@
+import { followForm } from '@shared/presentation/follow-form';
 import { Icon } from '@shared/presentation/icon';
 import { Component, ElementRef, afterNextRender, inject, input, Injector } from '@angular/core';
 import { FormArray, ReactiveFormsModule } from '@angular/forms';
@@ -14,6 +15,10 @@ export class IngredientRows {
   private readonly injector = inject(Injector);
 
   readonly ingredients = input.required<FormArray<IngredientForm>>();
+
+  constructor() {
+    followForm(this.ingredients);
+  }
 
   protected readonly maxRows = 40;
 

@@ -13,7 +13,7 @@ import {
 
 const optional = (value: number | null): number | undefined => value ?? undefined;
 
-const isFilledStep = (step: StepValue): boolean =>
+export const isFilledStep = (step: StepValue): boolean =>
   step.title.trim() !== '' || step.text.trim() !== '' || step.photos.length > 0;
 
 const toStep = ({ title, text, photos }: StepValue): PreparationStep => ({

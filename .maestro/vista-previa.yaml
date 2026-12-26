@@ -1,0 +1,79 @@
+appId: com.trantor.banquete
+name: Publicar con vista previa
+---
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: 'Experiencias'
+    timeout: 20000
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn:
+          point: '90%,84%'
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn: 'Publicar receta'
+- extendedWaitUntil:
+    visible: 'Nueva publicación'
+    timeout: 10000
+- runFlow:
+    when:
+      visible: 'Descartar borrador'
+    commands:
+      - tapOn: 'Descartar borrador'
+- scrollUntilVisible:
+    element: 'Título'
+    direction: DOWN
+    timeout: 60000
+    speed: 40
+    centerElement: true
+- waitForAnimationToEnd
+- tapOn: 'Título'
+- waitForAnimationToEnd
+- inputText: 'Budín de pan'
+- scrollUntilVisible:
+    element: 'Ingredientes'
+    direction: DOWN
+    timeout: 60000
+    speed: 40
+    centerElement: true
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: '200 g de harina'
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn: 'Ingrediente 1'
+- waitForAnimationToEnd
+- inputText: '4 huevos'
+- scrollUntilVisible:
+    element: 'Ver cómo queda'
+    direction: DOWN
+    timeout: 60000
+    speed: 40
+    centerElement: true
+- waitForAnimationToEnd
+- tapOn: 'Ver cómo queda'
+- extendedWaitUntil:
+    visible: 'Así la va a ver la gente'
+    timeout: 10000
+- assertVisible: 'Budín de pan'
+- assertVisible: 'Ingredientes · 1'
+- takeScreenshot: 14-vista-previa
+- scrollUntilVisible:
+    element: 'Publicar'
+    direction: DOWN
+    timeout: 30000
+- tapOn: 'Publicar'
+- extendedWaitUntil:
+    visible: 'Budín de pan'
+    timeout: 20000
+- assertVisible: 'Experiencias'
