@@ -2,6 +2,7 @@ import { Component, OnInit, inject, input, output, signal } from '@angular/core'
 import { FormsModule } from '@angular/forms';
 import { PageUnavailable, RecipePages } from '../application/ports/recipe-pages';
 import { readRecipeJsonLd } from './recipe-json-ld';
+import { readRecipePage } from './recipe-page';
 import { ReadRecipe, readRecipeText } from './recipe-text';
 
 const LINK = /^https?:\/\/\S+$/i;
@@ -39,7 +40,8 @@ export class RecipePaste implements OnInit {
     }
     this.reading.set(true);
     try {
-      this.show(readRecipeJsonLd(await this.pages.read(text), text));
+      const html = await this.pages.read(text);
+      this.show(readRecipeJsonLd(html, text) ?? readRecipePage(html, text));
     } catch (error) {
       if (!(error instanceof PageUnavailable)) {
         throw error;
