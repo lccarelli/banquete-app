@@ -1,6 +1,6 @@
-import { RulesTestEnvironment, assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
+import { RulesTestEnvironment } from '@firebase/rules-unit-testing';
 import { doc, getDoc, increment, serverTimestamp, writeBatch } from 'firebase/firestore';
-import { afterAll, beforeAll, beforeEach, describe, it } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { startRulesTestEnvironment } from './rules-test-environment';
 
 let environment: RulesTestEnvironment;
@@ -52,26 +52,26 @@ function likeBatch(cookId: string, delta: number, withLike = true) {
 
 describe('sign up', () => {
   it('lets a cook create a profile while claiming a free username', async () => {
-    await assertSucceeds(signUpBatch('ana', 'ana.cocina').commit());
+    await expect(signUpBatch('ana', 'ana.cocina').commit()).toBeAllowed();
   });
 
   it('accepts a bounded search index with the profile', async () => {
     const tooMany = Array.from({ length: 201 }, (_, n) => `p${n}`);
 
-    await assertFails(
+    await expect(
       signUpBatch('ana', 'ana.cocina', 'cook', { searchPrefixes: tooMany }).commit(),
-    );
-    await assertSucceeds(
+    ).toBeDenied();
+    await expect(
       signUpBatch('ana', 'ana.cocina', 'cook', { searchPrefixes: ['a', 'an'] }).commit(),
-    );
+    ).toBeAllowed();
   });
 
   it('rejects a username that is already claimed', async () => {
-    await assertFails(signUpBatch('ana', 'tomada').commit());
+    await expect(signUpBatch('ana', 'tomada').commit()).toBeDenied();
   });
 
   it('rejects a cook that tries to make itself admin', async () => {
-    await assertFails(signUpBatch('ana', 'ana.cocina', 'admin').commit());
+    await expect(signUpBatch('ana', 'ana.cocina', 'admin').commit()).toBeDenied();
   });
 
   it('rejects a second username for the same cook', async () => {
@@ -80,13 +80,13 @@ describe('sign up', () => {
     const batch = writeBatch(firestore);
     batch.set(doc(firestore, 'usernames', 'ana.dos'), { cookId: 'ana' });
 
-    await assertFails(batch.commit());
+    await expect(batch.commit()).toBeDenied();
   });
 });
 
 describe('likes', () => {
   it('lets a cook like a recipe while counting the like', async () => {
-    await assertSucceeds(likeBatch('ana', 1).commit());
+    await expect(likeBatch('ana', 1).commit()).toBeAllowed();
   });
 
   it('rejects a like that is not counted', async () => {
@@ -94,29 +94,29 @@ describe('likes', () => {
     const batch = writeBatch(firestore);
     batch.set(doc(firestore, 'recipes', RECIPE, 'likes', 'ana'), { likedAt: serverTimestamp() });
 
-    await assertFails(batch.commit());
+    await expect(batch.commit()).toBeDenied();
   });
 
   it('rejects a count without a like', async () => {
-    await assertFails(likeBatch('ana', 1, false).commit());
+    await expect(likeBatch('ana', 1, false).commit()).toBeDenied();
   });
 
   it('allows only one like per cook', async () => {
     await likeBatch('ana', 1).commit();
 
-    await assertFails(likeBatch('ana', 1).commit());
+    await expect(likeBatch('ana', 1).commit()).toBeDenied();
   });
 
   it('lets a cook take back the like', async () => {
     await likeBatch('ana', 1).commit();
 
-    await assertSucceeds(likeBatch('ana', -1).commit());
+    await expect(likeBatch('ana', -1).commit()).toBeAllowed();
   });
 
   it('hides the likes of other cooks', async () => {
     await likeBatch('ana', 1).commit();
 
-    await assertFails(getDoc(doc(firestoreOf('juan'), 'recipes', RECIPE, 'likes', 'ana')));
+    await expect(getDoc(doc(firestoreOf('juan'), 'recipes', RECIPE, 'likes', 'ana'))).toBeDenied();
   });
 });
 
@@ -124,7 +124,7 @@ describe('recipes', () => {
   it('are visible only to signed-in cooks', async () => {
     const anonymous = environment.unauthenticatedContext().firestore();
 
-    await assertFails(getDoc(doc(anonymous, 'recipes', RECIPE)));
-    await assertSucceeds(getDoc(doc(firestoreOf('ana'), 'recipes', RECIPE)));
+    await expect(getDoc(doc(anonymous, 'recipes', RECIPE))).toBeDenied();
+    await expect(getDoc(doc(firestoreOf('ana'), 'recipes', RECIPE))).toBeAllowed();
   });
 });

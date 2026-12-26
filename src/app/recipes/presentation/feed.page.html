@@ -4,7 +4,7 @@
     <app-sort-menu
       label="Ordenar por"
       [options]="orders"
-      [selected]="order()"
+      [selected]="selectedOrder()"
       (chosen)="showOrder($event)"
     />
   </div>
@@ -12,7 +12,7 @@
   <app-quick-filters
     label="Tipo de publicación"
     [options]="kinds"
-    [selected]="kind()"
+    [selected]="selectedKind()"
     (chosen)="showKind($event)"
   />
 

@@ -1,4 +1,4 @@
-import { RulesTestEnvironment, assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
+import { RulesTestEnvironment } from '@firebase/rules-unit-testing';
 import {
   collection,
   deleteDoc,
@@ -8,7 +8,7 @@ import {
   setDoc,
   updateDoc,
 } from 'firebase/firestore';
-import { afterAll, beforeAll, beforeEach, describe, it } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { Fields, aRecipeDocument, seedAna } from './recipe-fixtures';
 import { startRulesTestEnvironment } from './rules-test-environment';
 
@@ -58,47 +58,41 @@ const SHARE = aNotification({ kind: 'share' });
 
 describe('telling a cook about something', () => {
   it('lets whoever liked, commented or shared tell about it', async () => {
-    await assertSucceeds(notify('juan', 'ana', 'like_tarta_juan'));
-    await assertSucceeds(notify('juan', 'ana', 'comment_c1', COMMENT));
-    await assertSucceeds(notify('juan', 'laura', 'share_tarta_juan', SHARE));
+    await expect(notify('juan', 'ana', 'like_tarta_juan')).toBeAllowed();
+    await expect(notify('juan', 'ana', 'comment_c1', COMMENT)).toBeAllowed();
+    await expect(notify('juan', 'laura', 'share_tarta_juan', SHARE)).toBeAllowed();
   });
 
   it('rejects telling about something that did not happen', async () => {
-    await assertFails(
+    await expect(
       notify(
         'laura',
         'ana',
         'like_tarta_laura',
         aNotification({ author: { id: 'laura', username: 'laura', displayName: 'Laura' } }),
       ),
-    );
-    await assertFails(
+    ).toBeDenied();
+    await expect(
       notify('juan', 'ana', 'comment_c2', aNotification({ kind: 'comment', commentId: 'c2' })),
-    );
-    await assertFails(notify('juan', 'ana', 'share_tarta_juan', SHARE));
+    ).toBeDenied();
+    await expect(notify('juan', 'ana', 'share_tarta_juan', SHARE)).toBeDenied();
   });
 
   it('rejects telling someone other than the author, or oneself', async () => {
-    await assertFails(notify('juan', 'laura', 'like_tarta_juan'));
-    await assertFails(notify('juan', 'juan', 'like_tarta_juan'));
+    await expect(notify('juan', 'laura', 'like_tarta_juan')).toBeDenied();
+    await expect(notify('juan', 'juan', 'like_tarta_juan')).toBeDenied();
   });
 
   it('rejects pretending to be someone else or changing what happened', async () => {
-    await assertFails(notify('laura', 'ana', 'like_tarta_juan'));
-    await assertFails(
-      notify('juan', 'ana', 'like_tarta_juan', aNotification({ recipeTitle: 'Otra' })),
-    );
-    await assertFails(notify('juan', 'ana', 'like_tarta_juan', aNotification({ read: true })));
-    await assertFails(
-      notify(
-        'juan',
-        'ana',
-        'like_tarta_juan',
-        aNotification({ createdAt: new Date('2020-01-01') }),
-      ),
-    );
-    await assertFails(notify('juan', 'ana', 'like_tarta_juan', aNotification({ note: 'hola' })));
-    await assertFails(notify('juan', 'ana', 'like_otra_juan'));
+    const likeWith = (fields: Fields) =>
+      notify('juan', 'ana', 'like_tarta_juan', aNotification(fields));
+
+    await expect(notify('laura', 'ana', 'like_tarta_juan')).toBeDenied();
+    await expect(likeWith({ recipeTitle: 'Otra' })).toBeDenied();
+    await expect(likeWith({ read: true })).toBeDenied();
+    await expect(likeWith({ createdAt: new Date('2020-01-01') })).toBeDenied();
+    await expect(likeWith({ note: 'hola' })).toBeDenied();
+    await expect(notify('juan', 'ana', 'like_otra_juan')).toBeDenied();
   });
 });
 
@@ -111,19 +105,23 @@ describe('the notifications of a cook', () => {
     doc(firestoreOf(cookId), 'cooks', 'ana', 'notifications', 'like_tarta_juan');
 
   it('are seen only by their owner', async () => {
-    await assertSucceeds(getDocs(collection(firestoreOf('ana'), 'cooks', 'ana', 'notifications')));
-    await assertFails(getDocs(collection(firestoreOf('juan'), 'cooks', 'ana', 'notifications')));
+    await expect(
+      getDocs(collection(firestoreOf('ana'), 'cooks', 'ana', 'notifications')),
+    ).toBeAllowed();
+    await expect(
+      getDocs(collection(firestoreOf('juan'), 'cooks', 'ana', 'notifications')),
+    ).toBeDenied();
   });
 
   it('can only be marked as read by their owner, and nothing else', async () => {
-    await assertFails(updateDoc(ofAna('juan'), { read: true }));
-    await assertFails(updateDoc(ofAna('ana'), { read: true, recipeTitle: 'Otra' }));
-    await assertSucceeds(updateDoc(ofAna('ana'), { read: true }));
-    await assertFails(updateDoc(ofAna('ana'), { read: false }));
+    await expect(updateDoc(ofAna('juan'), { read: true })).toBeDenied();
+    await expect(updateDoc(ofAna('ana'), { read: true, recipeTitle: 'Otra' })).toBeDenied();
+    await expect(updateDoc(ofAna('ana'), { read: true })).toBeAllowed();
+    await expect(updateDoc(ofAna('ana'), { read: false })).toBeDenied();
   });
 
   it('can only be deleted by their owner', async () => {
-    await assertFails(deleteDoc(ofAna('juan')));
-    await assertSucceeds(deleteDoc(ofAna('ana')));
+    await expect(deleteDoc(ofAna('juan'))).toBeDenied();
+    await expect(deleteDoc(ofAna('ana'))).toBeAllowed();
   });
 });

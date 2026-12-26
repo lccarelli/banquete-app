@@ -1,4 +1,4 @@
-import { RulesTestEnvironment, assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
+import { RulesTestEnvironment } from '@firebase/rules-unit-testing';
 import {
   collection,
   doc,
@@ -11,7 +11,7 @@ import {
   updateDoc,
   where,
 } from 'firebase/firestore';
-import { afterAll, beforeAll, beforeEach, describe, it } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { Fields, aRecipeDocument, seedAna } from './recipe-fixtures';
 import { startRulesTestEnvironment } from './rules-test-environment';
 
@@ -53,29 +53,29 @@ const removeAs = (cookId: string, change: Fields = {}) =>
 
 describe('removing a recipe', () => {
   it('lets the author remove it', async () => {
-    await assertSucceeds(removeAs('ana'));
+    await expect(removeAs('ana')).toBeAllowed();
   });
 
   it('lets an admin remove any recipe', async () => {
-    await assertSucceeds(removeAs('jefa'));
+    await expect(removeAs('jefa')).toBeAllowed();
   });
 
   it('rejects removal by another cook', async () => {
-    await assertFails(removeAs('juan'));
+    await expect(removeAs('juan')).toBeDenied();
   });
 
   it('rejects a fake removal date or other changes along with it', async () => {
-    await assertFails(removeAs('ana', { removedAt: new Date('2020-01-01') }));
-    await assertFails(removeAs('ana', { title: 'Otro' }));
-    await assertFails(removeAs('ana', { removed: false }));
+    await expect(removeAs('ana', { removedAt: new Date('2020-01-01') })).toBeDenied();
+    await expect(removeAs('ana', { title: 'Otro' })).toBeDenied();
+    await expect(removeAs('ana', { removed: false })).toBeDenied();
   });
 
   it('rejects publishing a recipe already removed', async () => {
     const firestore = environment.authenticatedContext('ana').firestore();
 
-    await assertFails(
+    await expect(
       setDoc(doc(firestore, 'recipes', 'flan'), aRecipeDocument({ removed: true })),
-    );
+    ).toBeDenied();
   });
 });
 
@@ -87,9 +87,9 @@ describe('a removed recipe', () => {
   it('is hidden from everyone, also from the feed', async () => {
     const recipes = collection(environment.authenticatedContext('juan').firestore(), 'recipes');
 
-    await assertFails(getDoc(recipeAs('ana')));
-    await assertFails(getDocs(recipes));
-    await assertSucceeds(getDocs(query(recipes, where('removed', '==', false))));
+    await expect(getDoc(recipeAs('ana'))).toBeDenied();
+    await expect(getDocs(recipes)).toBeDenied();
+    await expect(getDocs(query(recipes, where('removed', '==', false)))).toBeAllowed();
   });
 
   it('does not let its comments be edited', async () => {
@@ -101,14 +101,14 @@ describe('a removed recipe', () => {
       'c1',
     );
 
-    await assertFails(updateDoc(comment, { text: 'Otra', editedAt: serverTimestamp() }));
+    await expect(updateDoc(comment, { text: 'Otra', editedAt: serverTimestamp() })).toBeDenied();
   });
 
   it('cannot be removed again, liked or commented', async () => {
-    await assertFails(removeAs('ana'));
-    await assertFails(updateDoc(recipeAs('juan'), { likeCount: increment(1) }));
-    await assertFails(
+    await expect(removeAs('ana')).toBeDenied();
+    await expect(updateDoc(recipeAs('juan'), { likeCount: increment(1) })).toBeDenied();
+    await expect(
       updateDoc(recipeAs('juan'), { commentCount: increment(1), lastCommentId: 'c1' }),
-    );
+    ).toBeDenied();
   });
 });

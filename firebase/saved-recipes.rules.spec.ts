@@ -1,4 +1,4 @@
-import { RulesTestEnvironment, assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
+import { RulesTestEnvironment } from '@firebase/rules-unit-testing';
 import {
   collection,
   deleteDoc,
@@ -8,7 +8,7 @@ import {
   setDoc,
   updateDoc,
 } from 'firebase/firestore';
-import { afterAll, beforeAll, beforeEach, describe, it } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { aRecipeDocument, seedAna } from './recipe-fixtures';
 import { startRulesTestEnvironment } from './rules-test-environment';
 
@@ -42,37 +42,41 @@ const save = (cookId: string, owner: string, recipeId: string, fields: object = 
 
 describe('saving a recipe', () => {
   it('lets a cook save a recipe that is still published', async () => {
-    await assertSucceeds(save('ana', 'ana', 'budin'));
+    await expect(save('ana', 'ana', 'budin')).toBeAllowed();
   });
 
   it('rejects saving into the list of another cook', async () => {
-    await assertFails(save('juan', 'ana', 'budin'));
+    await expect(save('juan', 'ana', 'budin')).toBeDenied();
   });
 
   it('rejects saving a removed recipe or one that does not exist', async () => {
-    await assertFails(save('ana', 'ana', 'borrada'));
-    await assertFails(save('ana', 'ana', 'inexistente'));
+    await expect(save('ana', 'ana', 'borrada')).toBeDenied();
+    await expect(save('ana', 'ana', 'inexistente')).toBeDenied();
   });
 
   it('rejects other fields or a date that is not now', async () => {
-    await assertFails(save('ana', 'ana', 'budin', { note: 'para el domingo' }));
-    await assertFails(save('ana', 'ana', 'budin', { savedAt: new Date('2020-01-01') }));
+    await expect(save('ana', 'ana', 'budin', { note: 'para el domingo' })).toBeDenied();
+    await expect(save('ana', 'ana', 'budin', { savedAt: new Date('2020-01-01') })).toBeDenied();
   });
 
   it('rejects changing a saved recipe', async () => {
     const saved = doc(firestoreOf('ana'), 'cooks', 'ana', 'saved', 'guardada');
-    await assertFails(updateDoc(saved, { savedAt: serverTimestamp() }));
+    await expect(updateDoc(saved, { savedAt: serverTimestamp() })).toBeDenied();
   });
 });
 
 describe('the saved list', () => {
   it('is visible only to its owner', async () => {
-    await assertSucceeds(getDocs(collection(firestoreOf('ana'), 'cooks', 'ana', 'saved')));
-    await assertFails(getDocs(collection(firestoreOf('juan'), 'cooks', 'ana', 'saved')));
+    await expect(getDocs(collection(firestoreOf('ana'), 'cooks', 'ana', 'saved'))).toBeAllowed();
+    await expect(getDocs(collection(firestoreOf('juan'), 'cooks', 'ana', 'saved'))).toBeDenied();
   });
 
   it('can be emptied only by its owner', async () => {
-    await assertFails(deleteDoc(doc(firestoreOf('juan'), 'cooks', 'ana', 'saved', 'guardada')));
-    await assertSucceeds(deleteDoc(doc(firestoreOf('ana'), 'cooks', 'ana', 'saved', 'guardada')));
+    await expect(
+      deleteDoc(doc(firestoreOf('juan'), 'cooks', 'ana', 'saved', 'guardada')),
+    ).toBeDenied();
+    await expect(
+      deleteDoc(doc(firestoreOf('ana'), 'cooks', 'ana', 'saved', 'guardada')),
+    ).toBeAllowed();
   });
 });

@@ -31,16 +31,17 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - run: npm ci
-      - run: curl -fsSL https://get.maestro.mobile.dev | bash
-      - uses: reactivecircus/android-emulator-runner@v2
+      - run: npm ci --ignore-scripts
+      - run: npm --prefix functions ci --ignore-scripts
+      - uses: ./.github/actions/maestro
+      - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: 35
           arch: x86_64
           target: google_apis
           script: |
             npm run movil -- android
-            PATH="$PATH:$HOME/.maestro/bin" npm run e2e:movil -- android
+            npm run e2e:movil -- android
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -61,12 +62,13 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - run: npm ci
-      - run: curl -fsSL https://get.maestro.mobile.dev | bash
+      - run: npm ci --ignore-scripts
+      - run: npm --prefix functions ci --ignore-scripts
+      - uses: ./.github/actions/maestro
       - name: Elegir un iPhone disponible
         run: echo "BANQUETE_IOS_DEVICE=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone [0-9]+( Pro)?' )" >> "$GITHUB_ENV"
       - run: npm run movil -- ios
-      - run: PATH="$PATH:$HOME/.maestro/bin" npm run e2e:movil -- ios
+      - run: npm run e2e:movil -- ios
       - uses: actions/upload-artifact@v4
         if: always()
         with:
