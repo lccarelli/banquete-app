@@ -1,0 +1,64 @@
+<h1 class="titulo">¿Qué cocinaste?</h1>
+<p class="meta">Elegí cómo empezar. Lo demás lo completás cuando quieras, se guarda solo.</p>
+
+@if (draft(); as pending) {
+  <div class="borrador-pendiente">
+    <div class="min-w-0">
+      <p class="borrador-aviso">Tenés un borrador sin publicar</p>
+      <p class="borrador-titulo">{{ pending.title }}</p>
+      <p class="borrador-aviso">{{ pending.missing }}</p>
+    </div>
+    <button type="button" class="boton-principal" (click)="chosen.emit('continue')">Seguir</button>
+  </div>
+}
+
+<div class="opciones-inicio">
+  <label class="opcion-inicio">
+    <span class="opcion-icono"><app-icon name="camera" /></span>
+    <span class="opcion-texto">
+      <strong>Empezar con la foto</strong>
+      <span class="meta">Sacala o elegila de tu galería. Es lo primero que ve la gente.</span>
+    </span>
+    <input
+      #photo
+      class="archivo-oculto"
+      type="file"
+      accept="image/*"
+      multiple
+      aria-label="Empezar con la foto"
+      (change)="pick(photo)"
+    />
+  </label>
+  <button type="button" class="opcion-inicio" (click)="chosen.emit('paste')">
+    <span class="opcion-icono"><app-icon name="paste" /></span>
+    <span class="opcion-texto">
+      <strong>Pegar una receta</strong>
+      <span class="meta"
+        >Texto de WhatsApp, de tus notas o un link. La armamos y vos la revisás.</span
+      >
+    </span>
+  </button>
+  @if (canDictate()) {
+    <button type="button" class="opcion-inicio" (click)="chosen.emit('voice')">
+      <span class="opcion-icono"><app-icon name="mic" /></span>
+      <span class="opcion-texto">
+        <strong>Contarla en voz alta</strong>
+        <span class="meta">Ideal con las manos en la masa: cada frase es una línea.</span>
+      </span>
+    </button>
+  }
+  <button type="button" class="opcion-inicio" (click)="chosen.emit('blank')">
+    <span class="opcion-icono"><app-icon name="pencil" /></span>
+    <span class="opcion-texto">
+      <strong>Empezar en blanco</strong>
+      <span class="meta">Título, ingredientes y pasos, a tu ritmo.</span>
+    </span>
+  </button>
+</div>
+
+<p class="meta">
+  ¿No es una receta? Compartí un
+  <button type="button" class="enlace" (click)="chosen.emit('tip')">tip culinario</button>
+  o una
+  <button type="button" class="enlace" (click)="chosen.emit('experience')">experiencia</button>.
+</p>

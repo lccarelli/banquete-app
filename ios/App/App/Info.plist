@@ -4,6 +4,10 @@
 <dict>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Banquete usa Face ID para que solo vos puedas abrir tu cuenta.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Banquete usa el micrófono para que puedas contar tu receta en voz alta.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Banquete pasa a texto lo que contás para armar tu receta.</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>

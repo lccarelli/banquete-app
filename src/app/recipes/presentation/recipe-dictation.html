@@ -1,0 +1,38 @@
+<h1 class="titulo">Contarla en voz alta</h1>
+<p class="meta">
+  Empezá por el nombre, después cada ingrediente y cada paso. Cada frase es una línea.
+</p>
+
+<ol class="dictado-lineas" aria-live="polite">
+  @for (line of lines(); track $index) {
+    <li>{{ line }}</li>
+  }
+  @if (hearing() !== null) {
+    <li class="dictado-escuchando">{{ hearing() || 'Te escuchamos…' }}</li>
+  }
+</ol>
+
+@if (problem(); as message) {
+  <p class="mensaje-error" role="alert">{{ message }}</p>
+}
+
+<div class="acciones">
+  @if (hearing() === null) {
+    <button type="button" class="boton-microfono" (click)="listen()">
+      <app-icon name="mic" />
+      {{ lines().length ? 'Decir otra frase' : 'Empezar a contar' }}
+    </button>
+  } @else {
+    <button type="button" class="boton-microfono escuchando" (click)="stop()">
+      <app-icon name="mic" />
+      Terminar la frase
+    </button>
+  }
+  @if (lines().length && hearing() === null) {
+    <button type="button" class="boton-secundario" (click)="removeLast()">Borrar la última</button>
+  }
+</div>
+
+@if (lines().length && hearing() === null) {
+  <button type="button" class="boton-principal" (click)="finish()">Armar la receta</button>
+}

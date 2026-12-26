@@ -1,0 +1,52 @@
+<h1 class="titulo">Pegar una receta</h1>
+<label class="caja">
+  <span class="etiqueta">Pegá la receta como la tengas, o un link</span>
+  <textarea
+    class="campo campo-pegar"
+    rows="9"
+    aria-label="Texto o link de la receta"
+    placeholder="Tarta de acelga&#10;1 atado de acelga&#10;200 g de queso cremoso&#10;Rehogar la cebolla 10 min…"
+    [ngModel]="pasted()"
+    (ngModelChange)="pasted.set($event); result.set(null)"
+  ></textarea>
+</label>
+@if (problem(); as message) {
+  <p class="mensaje-error" role="alert">{{ message }}</p>
+}
+@if (result(); as recipe) {
+  <section class="entendimos" aria-live="polite">
+    <h2 class="etiqueta">Esto es lo que entendimos</h2>
+    <ul class="entendimos-cifras">
+      <li>
+        <strong>{{ recipe.ingredients.length }}</strong>
+        {{ recipe.ingredients.length === 1 ? 'ingrediente' : 'ingredientes' }}
+      </li>
+      <li>
+        <strong>{{ recipe.steps.length }}</strong>
+        {{ recipe.steps.length === 1 ? 'paso' : 'pasos' }}
+      </li>
+      @if (recipe.minutes) {
+        <li>
+          <strong>{{ recipe.minutes }}</strong> minutos
+        </li>
+      }
+    </ul>
+    @if (recipe.title) {
+      <p class="meta">Título: {{ recipe.title }}</p>
+    }
+    <p class="meta">Lo que no reconocimos queda en la nota para que lo acomodes.</p>
+    <button type="button" class="boton-principal" (click)="understood.emit(recipe)">
+      Revisar la receta
+    </button>
+  </section>
+} @else {
+  <button
+    type="button"
+    class="boton-principal self-start"
+    [disabled]="!pasted().trim() || reading()"
+    (click)="read()"
+  >
+    {{ reading() ? 'Leyendo…' : 'Leer la receta' }}
+  </button>
+}
+<p class="meta">Con un link de otra página, guardamos de dónde salió.</p>

@@ -18,13 +18,12 @@ name: Cargar ingredientes
     commands:
       - tapOn: 'Publicar receta'
 - extendedWaitUntil:
+    visible: '¿Qué cocinaste?'
+    timeout: 10000
+- tapOn: 'Empezar en blanco.*'
+- extendedWaitUntil:
     visible: 'Nueva publicación'
     timeout: 10000
-- runFlow:
-    when:
-      visible: 'Descartar borrador'
-    commands:
-      - tapOn: 'Descartar borrador'
 - scrollUntilVisible:
     element: 'Ingredientes'
     direction: DOWN

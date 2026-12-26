@@ -1,0 +1,45 @@
+appId: com.trantor.banquete
+name: Pegar una receta
+---
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: 'Experiencias'
+    timeout: 20000
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn:
+          point: '90%,84%'
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn: 'Publicar receta'
+- extendedWaitUntil:
+    visible: '¿Qué cocinaste?'
+    timeout: 10000
+- tapOn: 'Pegar una receta.*'
+- extendedWaitUntil:
+    visible: 'Leer la receta'
+    timeout: 10000
+- tapOn: 'Texto o link de la receta'
+- inputText: 'Locro'
+- pressKey: Enter
+- inputText: '500 g de maiz blanco'
+- pressKey: Enter
+- inputText: '1 kg de zapallo'
+- pressKey: Enter
+- inputText: 'Remojar el maiz. Cocinar 3 horas.'
+- tapOn: 'Leer la receta'
+- extendedWaitUntil:
+    visible: 'Esto es lo que entendimos'
+    timeout: 10000
+- assertVisible: 'Título: Locro'
+- takeScreenshot: 16-pegar
+- tapOn: 'Revisar la receta'
+- extendedWaitUntil:
+    visible: 'Nueva publicación'
+    timeout: 10000
+- assertVisible: 'Locro'
