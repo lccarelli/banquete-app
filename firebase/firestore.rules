@@ -238,6 +238,35 @@ service cloud.firestore {
         && request.resource.data.read == true;
     }
 
+    function cookbookPath(cookbookId) {
+      return /databases/$(database)/documents/cookbooks/$(cookbookId);
+    }
+
+    function isCookbookMember(cookbookId) {
+      return signedIn() && request.auth.uid in get(cookbookPath(cookbookId)).data.memberIds;
+    }
+
+    function isCookbookOwner(cookbookId) {
+      return signedIn() && get(cookbookPath(cookbookId)).data.ownerId == request.auth.uid;
+    }
+
+    function isCookbookDraft(cookbook) {
+      return cookbook.name is string
+        && cookbook.name.size() > 0
+        && cookbook.name.size() <= 60
+        && cookbook.about is string
+        && cookbook.about.size() <= 200;
+    }
+
+    function isNewCookbook(cookbook) {
+      return signedIn()
+        && cookbook.keys().hasOnly(['name', 'about', 'ownerId', 'memberIds', 'createdAt'])
+        && isCookbookDraft(cookbook)
+        && cookbook.ownerId == request.auth.uid
+        && cookbook.memberIds == [request.auth.uid]
+        && cookbook.createdAt == request.time;
+    }
+
     match /cooks/{cookId} {
       allow read: if signedIn();
       allow create: if isSelf(cookId)
@@ -281,6 +310,25 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['cookId'])
         && request.resource.data.cookId == request.auth.uid
         && getAfter(cookPath(request.auth.uid)).data.username == username;
+    }
+
+    match /cookbooks/{cookbookId} {
+      allow read: if signedIn() && request.auth.uid in resource.data.memberIds;
+      allow create: if isNewCookbook(request.resource.data);
+      allow update: if signedIn() && resource.data.ownerId == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'about'])
+        && isCookbookDraft(request.resource.data);
+      allow delete: if signedIn() && resource.data.ownerId == request.auth.uid;
+
+      match /entries/{recipeId} {
+        allow read: if isCookbookMember(cookbookId);
+        allow create: if isCookbookMember(cookbookId)
+          && request.resource.data.keys().hasOnly(['addedBy', 'addedAt'])
+          && request.resource.data.addedBy == request.auth.uid
+          && request.resource.data.addedAt == request.time
+          && get(recipePath(recipeId)).data.removed == false;
+        allow delete: if isCookbookOwner(cookbookId) || resource.data.addedBy == request.auth.uid;
+      }
     }
 
     match /recipes/{recipeId} {

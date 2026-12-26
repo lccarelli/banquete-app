@@ -5,6 +5,7 @@ import { GetSavedRecipes } from '../application/get-saved-recipes.use-case';
 import { INDEX_LETTERS, groupByInitial } from '../domain/initial-index';
 import { Recipe } from '../domain/recipe';
 import { GenericCover } from './generic-cover';
+import { SavedTabs } from './saved-tabs';
 
 const plain = (text: string): string =>
   text
@@ -14,7 +15,7 @@ const plain = (text: string): string =>
 
 @Component({
   selector: 'app-saved-recipes-page',
-  imports: [FormsModule, RouterLink, GenericCover],
+  imports: [FormsModule, RouterLink, GenericCover, SavedTabs],
   templateUrl: './saved-recipes.page.html',
 })
 export class SavedRecipesPage implements OnInit {

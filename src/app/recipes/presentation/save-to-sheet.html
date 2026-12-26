@@ -1,0 +1,76 @@
+@let current = recipe();
+<dialog #dialog class="modal hoja-guardar" aria-labelledby="guardar-titulo" (close)="closed.emit()">
+  <header class="hoja-guardar-encabezado">
+    @if (current.content.photoUrls[0]; as cover) {
+      <img class="hoja-guardar-foto" [src]="cover" alt="" />
+    }
+    <div>
+      <h2 id="guardar-titulo" class="titulo-seccion">Guardar en…</h2>
+      <p class="meta">{{ current.content.title }}</p>
+    </div>
+  </header>
+
+  @if (errorMessage(); as message) {
+    <p class="mensaje-error" role="alert">{{ message }}</p>
+  }
+
+  <ul class="opciones-guardar">
+    <li>
+      <label class="opcion-guardar">
+        <input
+          type="checkbox"
+          [checked]="current.savedByMe"
+          [disabled]="busy()"
+          (change)="toggleSaved()"
+        />
+        <span class="opcion-guardar-texto">
+          <span class="opcion-guardar-nombre">Guardadas</span>
+          <span class="meta">En la {{ letter() }} de tu recetario</span>
+        </span>
+      </label>
+    </li>
+    @for (cookbook of cookbooks() ?? []; track cookbook.id) {
+      <li>
+        <label class="opcion-guardar">
+          <input
+            type="checkbox"
+            [checked]="inside().has(cookbook.id)"
+            [disabled]="busy()"
+            (change)="toggle(cookbook.id)"
+          />
+          <span class="opcion-guardar-texto">
+            <span class="opcion-guardar-nombre">{{ cookbook.name }}</span>
+            @if (cookbook.about) {
+              <span class="meta">{{ cookbook.about }}</span>
+            }
+          </span>
+        </label>
+      </li>
+    }
+  </ul>
+
+  @if (naming()) {
+    <form class="nuevo-recetario-rapido" (ngSubmit)="create()">
+      <label class="caja">
+        <span class="etiqueta">Nombre del recetario</span>
+        <input
+          class="campo"
+          name="name"
+          placeholder="Fiestas 2026"
+          [maxlength]="nameMax"
+          [ngModel]="name()"
+          (ngModelChange)="name.set($event)"
+        />
+      </label>
+      <button type="submit" class="boton-secundario" [disabled]="busy() || !name().trim()">
+        Crear y sumar
+      </button>
+    </form>
+  } @else {
+    <button type="button" class="boton-nuevo-recetario" (click)="naming.set(true)">
+      <app-icon name="plus" [small]="true" /> Nuevo recetario
+    </button>
+  }
+
+  <button type="button" class="boton-principal" (click)="close()">Listo</button>
+</dialog>

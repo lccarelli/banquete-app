@@ -76,6 +76,16 @@ export const routes: Routes = [
           import('@recipes/presentation/saved-recipes.page').then((m) => m.SavedRecipesPage),
       },
       {
+        path: 'account/saved/cookbooks',
+        loadComponent: () =>
+          import('@recipes/presentation/cookbooks.page').then((m) => m.CookbooksPage),
+      },
+      {
+        path: 'account/saved/cookbooks/:cookbookId',
+        loadComponent: () =>
+          import('@recipes/presentation/cookbook.page').then((m) => m.CookbookPage),
+      },
+      {
         path: 'account/shared',
         loadComponent: () =>
           import('@recipes/presentation/shared-recipes.page').then((m) => m.SharedRecipesPage),
