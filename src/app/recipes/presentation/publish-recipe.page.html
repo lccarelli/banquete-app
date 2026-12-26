@@ -1,6 +1,21 @@
 <section class="pagina pagina-publicacion">
-  @if (previewing()) {
-    <button type="button" class="enlace" (click)="previewing.set(false)">← Seguir editando</button>
+  @if (stage() === 'start') {
+    <a class="enlace" routerLink="/recipes">← Volver</a>
+    <app-recipe-start
+      class="inicio-receta"
+      [draft]="pendingDraft()"
+      [canDictate]="canDictate()"
+      (chosen)="begin($event)"
+      (photosPicked)="beginWithPhotos($event)"
+    />
+  } @else if (stage() === 'paste') {
+    <button type="button" class="enlace" (click)="stage.set('start')">← Volver</button>
+    <app-recipe-paste class="inicio-receta" [text]="told()" (understood)="review($event)" />
+  } @else if (stage() === 'voice') {
+    <button type="button" class="enlace" (click)="stage.set('start')">← Volver</button>
+    <app-recipe-dictation class="inicio-receta" (told)="readTold($event)" />
+  } @else if (stage() === 'preview') {
+    <button type="button" class="enlace" (click)="stage.set('editing')">← Seguir editando</button>
     <app-recipe-preview class="vista-previa" [form]="form" [photos]="photos()" />
     @if (submission.errorMessage(); as message) {
       <app-notice title="No se pudo publicar" (closed)="submission.errorMessage.set(null)">{{
@@ -8,7 +23,7 @@
       }}</app-notice>
     }
     <div class="barra-publicar">
-      <button type="button" class="boton-secundario" (click)="previewing.set(false)">
+      <button type="button" class="boton-secundario" (click)="stage.set('editing')">
         Seguir editando
       </button>
       <button
@@ -21,19 +36,8 @@
       </button>
     </div>
   } @else {
-    <a class="enlace" routerLink="/recipes">← Volver</a>
+    <button type="button" class="enlace" (click)="stage.set('start')">← Volver</button>
     <h1 class="titulo">Nueva publicación</h1>
-
-    @if (draft.restored()) {
-      <app-notice title="Recuperamos tu borrador" (closed)="draft.dismiss()">
-        Seguís donde lo dejaste.
-        <span class="acciones mt-2">
-          <button type="button" class="boton-secundario" (click)="draft.startOver()">
-            Descartar borrador
-          </button>
-        </span>
-      </app-notice>
-    }
 
     @if (submission.errorMessage(); as message) {
       <app-notice title="Revisá la receta" (closed)="submission.errorMessage.set(null)">{{

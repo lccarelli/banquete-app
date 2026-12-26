@@ -1,0 +1,84 @@
+import { Ingredient } from '../domain/ingredient';
+import { NewRecipe } from '../domain/new-recipe';
+import { readIngredientLine } from './ingredient-line';
+import { timesIn } from './kitchen-times';
+
+type Section = 'intro' | 'ingredients' | 'steps';
+
+const INGREDIENT_HEADER = /^ingredientes?$/i;
+const STEP_HEADER =
+  /^(preparaci[oó]n|procedimiento|pasos|elaboraci[oó]n|instrucciones|modo de preparaci[oó]n)$/i;
+const BULLET = /^(?:[-*•·–]|\d+\s*[.)-](?!\d))\s*/;
+const QUANTITY_START = /^(?:\d|½|¼|¾|una?\s|uno\s|medi[oa]\s|pizca)/i;
+const YIELD = /\b(?:rinde|porciones|para)\s*:?\s*(\d+)/i;
+const TITLE_MAX_LENGTH = 55;
+
+const headerOf = (line: string): string => line.replace(/[:\s]+$/, '').replace(/^\W+/, '');
+const withoutBullet = (line: string): string => line.replace(BULLET, '').trim();
+const stepsOf = (line: string): string[] =>
+  BULLET.test(line) ? [withoutBullet(line)] : line.split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚÑ¿¡])/);
+const looksLikeIngredient = (line: string): boolean =>
+  QUANTITY_START.test(withoutBullet(line)) || /a gusto$/i.test(line);
+
+export interface ReadRecipe extends NewRecipe {
+  readonly minutes: number;
+}
+
+export function readRecipeText(text: string): ReadRecipe {
+  let section: Section = 'intro';
+  let title = '';
+  const notes: string[] = [];
+  const ingredients: Ingredient[] = [];
+  const steps: string[] = [];
+  let servings: number | undefined;
+  const addIngredient = (line: string) => {
+    const ingredient = readIngredientLine(withoutBullet(line));
+    if (ingredient) {
+      ingredients.push(ingredient);
+    }
+  };
+
+  for (const line of text.split(/\r?\n/).map((each) => each.trim())) {
+    const header = headerOf(line);
+    if (!header) {
+      continue;
+    }
+    if (INGREDIENT_HEADER.test(header)) {
+      section = 'ingredients';
+    } else if (STEP_HEADER.test(header)) {
+      section = 'steps';
+    } else if (line.endsWith(':')) {
+      continue;
+    } else if (section === 'intro' && servings === undefined && YIELD.test(line)) {
+      servings = Number(YIELD.exec(line)?.[1]);
+    } else if (section === 'ingredients' && looksLikeIngredient(line)) {
+      addIngredient(line);
+    } else if (section === 'ingredients' || section === 'steps') {
+      section = 'steps';
+      steps.push(...stepsOf(line));
+    } else if (!title && line.length <= TITLE_MAX_LENGTH && !looksLikeIngredient(line)) {
+      title = line;
+    } else if (looksLikeIngredient(line)) {
+      addIngredient(line);
+    } else if (ingredients.length) {
+      steps.push(...stepsOf(line));
+    } else {
+      notes.push(line);
+    }
+  }
+
+  const minutes = steps.flatMap(timesIn).reduce((sum, each) => sum + each, 0);
+  return {
+    kind: 'recipe',
+    title: title.slice(0, TITLE_MAX_LENGTH),
+    note: notes.join('\n'),
+    ingredients,
+    steps: steps.map((step) => ({ text: step })),
+    facts: {
+      yield: servings ? { amount: servings, per: 'servings' } : undefined,
+      preparationMinutes: minutes || undefined,
+    },
+    photos: [],
+    minutes,
+  };
+}
