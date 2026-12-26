@@ -28,6 +28,8 @@ const UNIT_WORDS: Record<string, MeasureUnit> = {
   cucharadas: 'tablespoon',
   cdta: 'teaspoon',
   cdtas: 'teaspoon',
+  cdita: 'teaspoon',
+  cditas: 'teaspoon',
   cucharadita: 'teaspoon',
   cucharaditas: 'teaspoon',
   pizca: 'pinch',
