@@ -13,8 +13,10 @@ const QUANTITY_START = /^(?:\d|½|¼|¾|una?\s|uno\s|medi[oa]\s|pizca)/i;
 const YIELD = /\b(?:rinde|porciones|para):? ?(\d+)/i;
 const TITLE_MAX_LENGTH = 55;
 const SHORT_ITEM_WORDS = 4;
-const INFINITIVE_START = /^\p{L}+(?:ar|er|ir)(?:l[oa]s?)?\b/iu;
+const INFINITIVE_ENDING = /(?:ar|er|ir)(?:l[oa]s?)?$/i;
 
+const startsWithInfinitive = (line: string): boolean =>
+  INFINITIVE_ENDING.test(line.split(/\s/, 1)[0].replace(/\P{L}/gu, ''));
 const headerOf = (line: string): string => line.replace(/[:\s]+$/, '').replace(/^\W+/, '');
 const withoutBullet = (line: string): string => line.replace(BULLET, '').trim();
 const stepsOf = (line: string): string[] =>
@@ -24,7 +26,7 @@ export const looksLikeIngredient = (line: string): boolean =>
 const looksLikeItem = (line: string): boolean =>
   withoutBullet(line).split(/\s+/).length <= SHORT_ITEM_WORDS &&
   !/[.!?]$/.test(line) &&
-  !INFINITIVE_START.test(withoutBullet(line));
+  !startsWithInfinitive(withoutBullet(line));
 
 export interface ReadRecipe extends NewRecipe {
   readonly minutes: number;
