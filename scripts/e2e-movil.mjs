@@ -1,7 +1,7 @@
 import { androidDeviceId, reachFirebaseEmulators } from './devices/android.mjs';
 import { resetFirebaseData } from './devices/firebase-emulators.mjs';
 import { iosDeviceId } from './devices/ios.mjs';
-import { ANDROID_HOME, read, runAsync } from './devices/processes.mjs';
+import { ANDROID_HOME, read, run, runAsync } from './devices/processes.mjs';
 
 const requested = process.argv[2];
 const platforms = requested ? [requested] : ['ios', 'android'];
@@ -18,6 +18,10 @@ const deviceIds = {
     return id;
   },
 };
+
+run('node', ['scripts/movil.mjs', ...(requested ? [requested] : [])], {
+  env: { ...process.env, ANDROID_HOME },
+});
 
 const failures = [];
 for (const platform of platforms) {
