@@ -1,0 +1,53 @@
+@layer components {
+  .logo-temporada {
+    @apply relative flex shrink-0;
+  }
+
+  .gorro-logo {
+    @apply pointer-events-none absolute -top-3 -left-1 w-8 md:-top-4 md:w-10;
+  }
+
+  .flyer-temporada {
+    @apply relative mb-6 block overflow-hidden rounded-3xl p-5 pr-32 text-white anillo-foco;
+    background: #2e6b4c;
+  }
+
+  .muerdago {
+    @apply pointer-events-none absolute top-2 right-3 w-28;
+  }
+
+  .flyer-fecha {
+    @apply text-xs font-semibold;
+    color: #dcefe3;
+  }
+
+  .temporada-cabecera .flyer-fecha {
+    color: #2e6b4c;
+  }
+
+  .flyer-titulo {
+    @apply mt-1 font-serif text-2xl leading-tight;
+  }
+
+  .flyer-texto {
+    @apply mt-2 max-w-xs text-sm leading-snug;
+    color: #eaf4ee;
+  }
+
+  .flyer-fotos {
+    @apply mt-4 -mr-28 flex gap-2;
+  }
+
+  .flyer-fotos img {
+    @apply size-16 rounded-2xl border-2 border-white object-cover;
+  }
+
+  .flyer-boton {
+    @apply mt-4 inline-block rounded-full bg-white px-4 py-2 text-sm font-bold;
+    color: #2e6b4c;
+  }
+
+  .temporada-cabecera {
+    @apply my-4 flex flex-col gap-1;
+  }
+}

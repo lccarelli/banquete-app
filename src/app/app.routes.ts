@@ -40,6 +40,10 @@ export const routes: Routes = [
           import('@recipes/presentation/publish-recipe.page').then((m) => m.PublishRecipePage),
       },
       {
+        path: 'recipes/temporada',
+        loadComponent: () => import('@recipes/presentation/season.page').then((m) => m.SeasonPage),
+      },
+      {
         path: 'recipes/cook/:username',
         loadComponent: () => import('./shell/cook.page').then((m) => m.CookPage),
       },
